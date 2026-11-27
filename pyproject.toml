@@ -1,0 +1,14 @@
+[project]
+name = "co3133-deep-learning"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.14.0",
+    "torchvision==0.29.0",
+    "numpy==2.4.3",
+    "matplotlib==3.11.2",
+    "PyYAML==6.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.2"]

@@ -117,11 +117,11 @@ before starting later analysis. Final promotion to `main`, snapshot `a1` and
 
 ## Validation before integration
 
-Activate the project Python environment from the repository root, then run:
+From the repository root, run:
 
 ```sh
-python -m compileall src
-pytest
+uv run python -m compileall src
+uv run pytest
 ```
 
 Keep existing M1 tests passing. Add model-specific forward/shape/finite-logit/loss

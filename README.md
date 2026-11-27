@@ -35,23 +35,19 @@ See [PROJECT_TREE.md](PROJECT_TREE.md) for the complete source tree and
 
 ## Environment and installation
 
-Use a standard CPython installation with PyTorch support (verified here with
-Python 3.12). Run commands from the repository root. On this Windows machine,
-`python` initially resolves to an MSYS installation without pip; select the
-standard Python interpreter or use its full path to create the environment.
+Use CPython 3.12, the version verified for this project. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run from the repository root:
 
 ```sh
-python -m venv .venv
-# Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
-# macOS/Linux instead: source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv sync --locked
 ```
 
-If activation is unavailable, run `.venv\Scripts\python.exe` directly on Windows.
-Dependencies are unpinned; record your environment with `python -m pip freeze`
-when finalizing experiments. Install an appropriate PyTorch build for your GPU
-if GPU acceleration is needed; the CPU path is sufficient for verification.
+The lockfile records the resolved versions. uv creates `.venv`; select that
+interpreter in your editor. Notebook users can select `.venv` as the interpreter
+and install an IPython kernel if their notebook frontend requires one.
+PyTorch uses the standard package index; GPU support depends on the platform and
+installed PyTorch build. The verified Windows build uses CPU.
+`requirements.txt` is a generated pip-compatible fallback including tests;
+regenerate it with `uv export --format requirements.txt --output-file requirements.txt`.
 
 ## Dataset and reproducibility
 
@@ -72,14 +68,14 @@ seed, preprocessing or split metadata. The test set never selects the checkpoint
 ## Commands
 
 ```sh
-python scripts/smoke_test.py
-python -m pytest
-python -m src.train --config configs/a1/linear.yaml
-python -m src.evaluate --config configs/a1/linear.yaml --checkpoint checkpoints/a1/linear/best.pt
+uv run python scripts/smoke_test.py
+uv run pytest
+uv run python -m src.train --config configs/a1/linear.yaml
+uv run python -m src.evaluate --config configs/a1/linear.yaml --checkpoint checkpoints/a1/linear/best.pt
 ```
 
 The smoke test downloads real Fashion-MNIST, then uses 128 samples per split for
-one CPU epoch for each of Linear and MLP. It removes its temporary output files. First-run download time
+one CPU epoch for each of the five A1 models. It removes its temporary output files. First-run download time
 is additional; unit tests use a mocked torchvision dataset and need no network.
 Smoke metrics are not meaningful performance results.
 
