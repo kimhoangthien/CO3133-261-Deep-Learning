@@ -121,3 +121,13 @@ being attributed to AI solely because they appear in Git history or local files.
   M1 completion is supplied by the user; historical MLP-failure provenance remains
   tracked for reproducibility review. The dated M1 website/verification records
   are preserved; final webpage updates are assigned in A1-M2-014.
+
+## A2/A3 source audit (2026-12-08)
+
+- Tool/model: Codex (GPT-6); requesting team member and reviewer: pending.
+- Purpose: inspect the candidate hosted data and prepare the shared foundation.
+- Prompt: user-provided A2/A3 RSICD foundation brief in this session.
+- Affected files: A2/A3 README and task boards, download and validation scripts,
+  and parser tests. Verification: archive audit, `uv sync --locked`, compileall,
+  and `uv run pytest` (55 passed). The mapping, semantic alignment and license
+  remain unverified; shared loaders, manifest and canonical split are unfinished.
