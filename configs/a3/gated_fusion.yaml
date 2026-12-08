@@ -1,0 +1,29 @@
+# Dataset/tokenizer integration pending; no class count or split assumed.
+assignment: a3
+checkpoint:
+  root: checkpoints
+dataset:
+  batch_size: 32
+  name: rsicd
+  num_workers: 0
+device: auto
+experiment_name: gated_fusion
+logging:
+  root: logs
+model:
+  name: gated
+  parameters:
+    image_dim: 256
+    text_dim: 256
+    fusion_dim: 256
+    image_pretrained: true
+    freeze_image: false
+    freeze_text: false
+results:
+  root: results
+seed: 42
+task: multimodal_classification
+training:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0

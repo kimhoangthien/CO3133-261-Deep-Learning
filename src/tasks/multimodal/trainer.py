@@ -1,0 +1,59 @@
+"""Train multimodal classification with the project's checkpoint convention."""
+from time import perf_counter
+import torch
+from src.core.checkpoint import save_checkpoint
+from src.core.config import output_dir
+from src.core.logger import write_json
+from .evaluator import evaluate, model_inputs
+
+
+def train_one_epoch(model, loader, optimizer, criterion, device):
+    model.train()
+    total, correct, count = 0.0, 0, 0
+    for batch in loader:
+        labels = batch["label"].to(device)
+        optimizer.zero_grad(set_to_none=True)
+        logits = model(**model_inputs(model, batch, device))
+        loss = criterion(logits, labels)
+        if not torch.isfinite(loss):
+            raise FloatingPointError("Nonfinite training loss")
+        loss.backward()
+        if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
+            raise FloatingPointError("Nonfinite training gradient")
+        optimizer.step()
+        if any(not torch.isfinite(p).all() for p in model.parameters()):
+            raise FloatingPointError("Nonfinite model parameter")
+        total += loss.item() * labels.size(0)
+        correct += (logits.argmax(1) == labels).sum().item()
+        count += labels.size(0)
+    if not count:
+        raise ValueError("Cannot train on an empty loader")
+    return {"loss": total / count, "accuracy": correct / count}
+
+
+def fit(model, bundle, config, device, logger):
+    settings = config["training"]
+    epochs = settings["epochs"]
+    if not isinstance(epochs, int) or isinstance(epochs, bool) or epochs < 1:
+        raise ValueError("epochs must be a positive integer")
+    optimizer = torch.optim.Adam(model.parameters(), lr=settings["learning_rate"],
+                                 weight_decay=settings.get("weight_decay", 0.0))
+    criterion = torch.nn.CrossEntropyLoss()
+    checkpoint = output_dir(config, "checkpoint") / "best.pt"
+    history, best = [], -1.0
+    start = perf_counter()
+    for epoch in range(1, epochs + 1):
+        train = train_one_epoch(model, bundle["loaders"]["train"], optimizer, criterion, device)
+        val = evaluate(model, bundle["loaders"]["val"], device, bundle["metadata"]["num_classes"],
+                       criterion, collect_predictions=False)
+        history.append({"epoch": epoch, "train_loss": train["loss"], "train_accuracy": train["accuracy"],
+                        "val_loss": val["loss"], "val_accuracy": val["accuracy"]})
+        logger.info("Epoch %s: %s", epoch, history[-1])
+        if val["accuracy"] > best:
+            best = val["accuracy"]
+            save_checkpoint(checkpoint, model, optimizer, epoch, best, config, bundle["metadata"])
+    result = {"history": history, "training_seconds": perf_counter() - start,
+              "best_validation_accuracy": best, "checkpoint": str(checkpoint),
+              "config": config, "dataset": bundle["metadata"], "device": str(device)}
+    write_json(output_dir(config, "results") / "training.json", result)
+    return result

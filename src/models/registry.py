@@ -49,7 +49,37 @@ def build_transformer(config, metadata):
     )
 
 
+def build_a2_cnn(config, metadata):
+    from .a2.simple_cnn import SimpleCNN
+    return SimpleCNN(metadata["input_shape"][0], metadata["num_classes"],
+                     **config["model"].get("parameters", {}))
+
+
+def build_a2_resnet(config, metadata):
+    from .a2.resnet18 import ResNet18Classifier
+    return ResNet18Classifier(metadata["num_classes"], **config["model"].get("parameters", {}))
+
+
+def build_a3(config, metadata):
+    from .a3.image_encoder import ImageEncoder
+    from .a3.text_encoder import TextEncoder
+    from .a3.multimodal_classifier import MultimodalClassifier
+    p = config["model"].get("parameters", {})
+    mode = config["model"]["name"]
+    image_dim, text_dim = p.get("image_dim", 256), p.get("text_dim", 256)
+    image = None if mode == "text_only" else ImageEncoder(
+        image_dim, p.get("image_pretrained", True), p.get("freeze_image", False))
+    text = None if mode == "image_only" else TextEncoder(
+        text_dim, p.get("text_model", "distilbert/distilbert-base-uncased"),
+        p.get("freeze_text", False))
+    return MultimodalClassifier(mode, metadata["num_classes"], image_dim, text_dim,
+                                p.get("fusion_dim", 256), image, text)
+
+
 MODELS = {
+    ("a2", "simple_cnn"): build_a2_cnn,
+    ("a2", "resnet18"): build_a2_resnet,
+    **{("a3", name): build_a3 for name in ("image_only", "text_only", "concat", "gated")},
     ("a1", "linear"): build_linear,
     ("a1", "mlp"): build_mlp,
     ("a1", "cnn"): build_cnn,

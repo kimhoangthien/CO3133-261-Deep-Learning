@@ -1,0 +1,25 @@
+# Dataset integration pending; not runnable until the shared data contract is merged.
+assignment: a2
+checkpoint:
+  root: checkpoints
+dataset:
+  batch_size: 32
+  name: rsicd
+  num_workers: 0
+device: auto
+experiment_name: resnet18_finetune
+logging:
+  root: logs
+model:
+  name: resnet18
+  parameters:
+    pretrained: true
+    freeze_backbone: false
+results:
+  root: results
+seed: 42
+task: classification
+training:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0

@@ -1,0 +1,23 @@
+# Dataset integration pending; not runnable until the shared data contract is merged.
+assignment: a2
+checkpoint:
+  root: checkpoints
+dataset:
+  batch_size: 32
+  name: rsicd
+  num_workers: 0
+device: auto
+experiment_name: simple_cnn
+logging:
+  root: logs
+model:
+  name: simple_cnn
+  parameters: {}
+results:
+  root: results
+seed: 42
+task: classification
+training:
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.0
