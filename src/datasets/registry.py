@@ -1,6 +1,7 @@
 from .fashion_mnist import build_fashion_mnist
+from .rsicd import build_rsicd
 
-DATASETS = {"fashion_mnist": build_fashion_mnist}
+DATASETS = {"fashion_mnist": build_fashion_mnist, "rsicd": build_rsicd}
 
 
 def build_dataset(config):

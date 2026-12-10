@@ -131,3 +131,14 @@ being attributed to AI solely because they appear in Git history or local files.
   and parser tests. Verification: archive audit, `uv sync --locked`, compileall,
   and `uv run pytest` (55 passed). The mapping, semantic alignment and license
   remain unverified; shared loaders, manifest and canonical split are unfinished.
+
+## A2/A3 in-place data contract (2026-12-09)
+
+- Tool/model: Codex (GPT-6); requesting team member and reviewer: pending.
+- Purpose: prepare image-level metadata, hosted splits, shared loader interfaces,
+  fixture tests, and EDA notebooks in the original repository.
+- Prompt: user-provided workspace correction and A2/A3 foundation request.
+- Verification: `uv sync --locked`, `uv run python -m compileall src scripts`,
+  `uv run pytest` (82 passed), deterministic synthetic preparation test and
+  the existing mirror audit. Scene labels, semantic alignment, license and
+  RSICD provenance remain unverified; multimodal tokenizer integration is pending.

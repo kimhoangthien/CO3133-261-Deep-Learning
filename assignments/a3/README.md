@@ -24,4 +24,15 @@ reveal target labels; measure this before interpreting multimodal results.
 Planned comparison: image-only, text-only, concatenation plus MLP, and gated
 fusion. Primary metrics: accuracy and macro-F1. Compute estimate: pending model,
 hardware, sequence length and batch-size decisions; measure training and
-inference times and parameter counts. No models are implemented here.
+inference times and parameter counts.
+
+## Shared data contract
+
+The image-level manifest and hosted split are described in the
+[A2 data contract](../a2/README.md#shared-data-contract). The multimodal dataset
+returns one image, its first source caption, label, and image ID; choosing the
+first caption is deterministic in all splits. Classification remains blocked
+until labels are verified. Tokenization and a batch adapter to produce
+`input_ids` and `attention_mask` are still needed before training. Image-text
+alignment must be assessed beyond file-level checks. The EDA notebook has not
+been executed as a course result. See [MODELS.md](MODELS.md) for the model foundation.

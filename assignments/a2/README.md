@@ -22,4 +22,21 @@ labels, and the split before preparing a shared manifest.
 Planned baseline: Simple CNN. Planned modern model: ImageNet-pretrained ResNet18.
 Controlled experiment: frozen backbone versus full fine-tuning. Primary metrics:
 accuracy and macro-F1. Record training time, inference time and parameter count.
-No model has been implemented in this task.
+
+
+## Shared data contract
+
+Run `uv run python scripts/validate_rsicd.py` then
+`uv run python scripts/prepare_rsicd.py`. Preparation audits the ZIP and writes
+ignored `data/rsicd/processed/manifest.csv` and `data/rsicd/splits/hosted_split.json`.
+The mirror's split is preserved at image level; it is not verified as the
+original RSICD official split. Manifest columns: `image_id`, relative
+`image_path` under `data/rsicd/raw`, `label`, `captions` (JSON string array),
+and `split` (`train`, `val`, `test`). No class names are inferred. Preparing
+metadata does not extract images; place the archive's images under `raw/`.
+Classification loaders reject missing labels. Any future mapping must be
+verified and documented independently before populating the manifest.
+Image-only loading uses a 224-pixel resize and documented ImageNet mean/std.
+Run the unexecuted EDA notebook after preparing metadata and images.
+
+The model foundation is present; see [MODELS.md](MODELS.md). Results remain pending.
