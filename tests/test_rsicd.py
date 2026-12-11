@@ -82,10 +82,61 @@ def test_preparation_is_deterministic(tmp_path):
             writer = csv.DictWriter(text, fieldnames=['captions', 'filepath']); writer.writeheader()
             writer.writerow({'captions': "['one caption' 'another caption']", 'filepath': path})
             z.writestr(split + '.csv', text.getvalue())
+    import json
+    class_dir = tmp_path / 'classes'; class_dir.mkdir()
+    (class_dir / 'Scene.txt').write_text('0.png\n1.png\n2.png\n', encoding='utf-8')
+    original = tmp_path / 'original.json'
+    original.write_text(json.dumps({'images': [{'filename': f'{i}.png', 'split': split,
+        'sentences': [{'raw': 'original caption'}, {'raw': 'another caption'}]}
+        for i, split in enumerate(('train', 'val', 'test'))]}), encoding='utf-8')
     manifest, split = tmp_path / 'manifest.csv', tmp_path / 'split.json'
     script = Path(__file__).resolve().parents[1] / 'scripts/prepare_rsicd.py'
-    command = [sys.executable, str(script), '--archive', str(archive), '--manifest', str(manifest), '--split', str(split)]
+    import hashlib
+    mapping = {f'{i}.png': 'Scene' for i in range(3)}
+    map_sha = hashlib.sha256(json.dumps(mapping, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    metadata_sha = hashlib.sha256(original.read_bytes()).hexdigest()
+    archive_sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+    command = [sys.executable, str(script), '--mirror-sha256', archive_sha, '--class-map-sha256', map_sha, '--metadata-sha256', metadata_sha, '--archive', str(archive), '--manifest', str(manifest), '--split', str(split), '--class-dir', str(class_dir), '--original-metadata', str(original)]
     subprocess.run(command, check=True, capture_output=True)
     first = (manifest.read_bytes(), split.read_bytes())
+    with manifest.open(encoding='utf-8', newline='') as handle:
+        prepared = list(csv.DictReader(handle))
+    assert {row['label'] for row in prepared} == {'Scene'}
+    assert json.loads(prepared[0]['captions'])[0] == 'original caption'
     subprocess.run(command, check=True, capture_output=True)
     assert first == (manifest.read_bytes(), split.read_bytes())
+    (class_dir / 'Scene.txt').write_text('0.png\n1.png\n', encoding='utf-8')
+    rejected = subprocess.run(command, capture_output=True, text=True)
+    assert rejected.returncode != 0
+    assert 'checksum' in rejected.stderr
+    assert first == (manifest.read_bytes(), split.read_bytes())
+
+
+def test_source_class_lists_reject_duplicate_ids(tmp_path, monkeypatch):
+    import sys
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from prepare_rsicd import read_labels
+    (tmp_path / 'one.txt').write_text('same.jpg\n', encoding='utf-8')
+    (tmp_path / 'two.txt').write_text('same.jpg\n', encoding='utf-8')
+    with pytest.raises(ValueError, match='Duplicate'):
+        read_labels(tmp_path)
+
+
+def test_archive_audit_detects_cross_split_identical_images(tmp_path):
+    import csv, io, zipfile
+    from PIL import Image
+    from scripts.validate_rsicd import audit
+    archive = tmp_path / 'source.zip'
+    picture = io.BytesIO(); Image.new('RGB', (4, 4)).save(picture, format='PNG')
+    with zipfile.ZipFile(archive, 'w') as z:
+        for i, split in enumerate(('train', 'valid', 'test')):
+            path = f'{split}/{i}.png'
+            z.writestr(path, picture.getvalue())
+            stream = io.StringIO(newline='')
+            writer = csv.DictWriter(stream, fieldnames=['captions', 'filepath']); writer.writeheader()
+            writer.writerow({'captions': "['caption text']", 'filepath': path})
+            z.writestr(split + '.csv', stream.getvalue())
+    result = audit(archive)
+    assert result['exact_image_hashes_across_splits'] == 1
+    assert result['duplicate_exact_image_records'] == 2

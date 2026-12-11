@@ -1,6 +1,6 @@
 # A2 task board
 
-Approval status: Pending. No experiments are claimed complete. Existing model code is a foundation to review, not a final submission. The local mirror has no verified class labels; source/version/license, mapping, extracted-image integrity and approval remain unresolved. Do not infer labels from captions or undocumented filenames.
+Approval status: Pending. No experiments are claimed complete. Existing model code is a foundation to review, not a final submission. Original per-class filename lists now map all local image IDs; original release version/license, original-versus-mirror image byte identity and approval remain unresolved. Do not infer labels from captions or undocumented filenames.
 
 Status vocabulary: **FOUNDATION IMPLEMENTED**, **REVIEW REQUIRED**, **PARTIAL**, **BLOCKED**, **NOT STARTED**, **COMPLETED**. A synthetic test does not by itself complete an assignment task.
 
@@ -10,7 +10,7 @@ Status vocabulary: **FOUNDATION IMPLEMENTED**, **REVIEW REQUIRED**, **PARTIAL**,
 
 - **Owner:** Ho?ng Thi?n Kim
 - **Feature branch:** `feature/a2-kim-data-baseline`
-- **Status:** PARTIAL; existing code is a foundation where noted.
+- **Status:** PARTIAL ? mapping verified; usage terms and full image provenance pending; existing code is a foundation where noted.
 - **Priority:** Critical
 - **Existing implementation:** Foundation/scaffold exists; review and validate against this task.
 - **Primary files:** scripts/download_rsicd.py, scripts/prepare_rsicd.py, scripts/validate_rsicd.py, src/datasets/rsicd.py
@@ -56,7 +56,7 @@ tests/test_rsicd.py
 
 - **Owner:** Ho?ng Thi?n Kim
 - **Feature branch:** `feature/a2-kim-data-baseline`
-- **Status:** PARTIAL; existing code is a foundation where noted.
+- **Status:** PARTIAL ? source-matched split and extracted integrity validated; original image byte equivalence still unverified; existing code is a foundation where noted.
 - **Priority:** High
 - **Existing implementation:** Foundation/scaffold exists; review and validate against this task.
 - **Primary files:** scripts/prepare_rsicd.py, scripts/validate_rsicd.py, src/datasets/rsicd.py

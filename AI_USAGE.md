@@ -154,3 +154,15 @@ being attributed to AI solely because they appear in Git history or local files.
 - Verification: `uv sync --locked`, `uv run python -m compileall src scripts`,
   and `uv run pytest` (82 passed); Python ASTs of annotated files were unchanged.
   Team review remains pending. No experiments, dataset approval, or results claimed.
+
+## A2 RSICD source mapping (2026-12-12)
+
+- Tool/model: Codex; requesting member and responsible reviewer: pending confirmation.
+- Purpose: match the local image identifiers to original RSICD class lists and
+  caption metadata, validate the hosted split and extracted files, and document
+  the provenance and remaining limitations.
+- Prompt: user-provided A2-KIM-01/02 dataset foundation brief.
+- Verification: pinned source and mirror checksums, filename/split matching,
+  extracted-image SHA-256 comparisons, synthetic tests and real loader smoke checks.
+  Original-vs-mirror image byte identity, semantic pair quality, usage terms and
+  dataset approval remain unverified; no training results are claimed.
