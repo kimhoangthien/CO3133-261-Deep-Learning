@@ -2,6 +2,7 @@
 from torch import nn
 
 
+# TODO(A3, Khoa): Verify pretrained text pooling, freezing and tokenizer compatibility.
 class TextEncoder(nn.Module):
     def __init__(self, embedding_dim, model_name="distilbert/distilbert-base-uncased",
                  freeze_backbone=False, backbone=None):

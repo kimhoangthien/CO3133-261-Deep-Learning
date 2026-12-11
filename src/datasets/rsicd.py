@@ -7,6 +7,8 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 
+# TODO(A2, Kim): Verify authoritative labels, split provenance and extracted image integrity.
+# TODO(A3, Kim): Integrate stable caption IDs and tokenized batches with the multimodal trainer.
 class RSICDBase(Dataset):
     """One row per image; labels must come from a verified external mapping."""
     def __init__(self, manifest, image_root, split, transform=None):

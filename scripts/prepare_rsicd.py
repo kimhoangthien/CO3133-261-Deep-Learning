@@ -9,6 +9,7 @@ import zipfile
 from validate_rsicd import audit, captions
 
 
+# TODO(A2, Kim): Finalize the shared manifest and split only after source and labels are verified.
 def prepare(archive, output, split_path):
     report = audit(archive)
     for key in ('missing_images', 'missing_captions', 'orphan_images', 'duplicate_paths',

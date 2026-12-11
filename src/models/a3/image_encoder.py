@@ -3,6 +3,7 @@ from torch import nn
 from src.models.a2.resnet18 import ResNet18Features
 
 
+# TODO(A3, Kim): Review the image encoder and image-only baseline against the verified data protocol.
 class ImageEncoder(nn.Module):
     def __init__(self, embedding_dim, pretrained=True, freeze_backbone=False):
         super().__init__()

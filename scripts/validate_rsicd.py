@@ -32,6 +32,7 @@ def captions(value):
     return found
 
 
+# TODO(A3, Kim): Measure caption-label overlap after authoritative labels are available.
 def audit(archive):
     with zipfile.ZipFile(archive) as z:
         names = z.namelist()

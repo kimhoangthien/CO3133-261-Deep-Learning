@@ -3,6 +3,7 @@ import torch
 from torch import nn
 
 
+# TODO(A3, Antoine): Verify gate behavior and compare it with concatenation under fixed factors.
 class GatedFusion(nn.Module):
     def __init__(self, image_dim, text_dim, hidden_dim, num_classes):
         super().__init__()

@@ -31,6 +31,7 @@ def train_one_epoch(model, loader, optimizer, criterion, device):
     return {"loss": loss_sum / count, "accuracy": correct / count}
 
 
+# TODO(A2, Khoa): Review optimizer, checkpoints and training cost against the controlled protocol.
 def fit(model, bundle, config, device, logger):
     """Train with shared loaders; save the first checkpoint with maximal val accuracy."""
     settings = config["training"]

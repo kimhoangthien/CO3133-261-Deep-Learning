@@ -3,6 +3,7 @@ from torch import nn
 from torchvision.models import resnet18, ResNet18_Weights
 
 
+# TODO(A2, Khoa): Verify frozen backbone and BatchNorm behavior for the controlled experiment.
 class ResNet18Features(nn.Module):
     def __init__(self, pretrained=True, freeze_backbone=False):
         super().__init__()

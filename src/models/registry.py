@@ -76,6 +76,7 @@ def build_a3(config, metadata):
                                 p.get("fusion_dim", 256), image, text)
 
 
+# TODO(A23-INTEGRATION): Coordinate model registry changes across member branches.
 MODELS = {
     ("a2", "simple_cnn"): build_a2_cnn,
     ("a2", "resnet18"): build_a2_resnet,

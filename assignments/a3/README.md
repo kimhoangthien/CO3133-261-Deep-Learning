@@ -36,3 +36,5 @@ until labels are verified. Tokenization and a batch adapter to produce
 `input_ids` and `attention_mask` are still needed before training. Image-text
 alignment must be assessed beyond file-level checks. The EDA notebook has not
 been executed as a course result. See [MODELS.md](MODELS.md) for the model foundation.
+
+Team workflow: see [START_HERE.md](START_HERE.md) and [TASKS.md](TASKS.md).

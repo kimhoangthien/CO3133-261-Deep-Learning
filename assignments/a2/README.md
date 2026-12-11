@@ -17,7 +17,7 @@ FOUNDATION: BLOCKED.** Do not infer classes from captions or filenames.
 The hosted train/valid/test directories contain 8,734/1,094/1,093 rows;
 these are not yet an approved canonical split. Image names and exact image
 hashes did not overlap across those splits. Review source provenance, class
-labels, and the split before preparing a shared manifest.
+labels, and the split before approving the prepared shared manifest.
 
 Planned baseline: Simple CNN. Planned modern model: ImageNet-pretrained ResNet18.
 Controlled experiment: frozen backbone versus full fine-tuning. Primary metrics:
@@ -40,3 +40,5 @@ Image-only loading uses a 224-pixel resize and documented ImageNet mean/std.
 Run the unexecuted EDA notebook after preparing metadata and images.
 
 The model foundation is present; see [MODELS.md](MODELS.md). Results remain pending.
+
+Team workflow: see [START_HERE.md](START_HERE.md) and [TASKS.md](TASKS.md).

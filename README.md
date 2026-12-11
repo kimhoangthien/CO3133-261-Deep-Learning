@@ -28,7 +28,7 @@ NaN failure remains unexplained in that historical record. M1 Draft is now compl
 and merged, as confirmed on 30 September; M2 Final development is in progress.
 The RNN implementation is registered on its feature branch; CNN and Transformer
 remain interface-only skeletons. Start with the [M2 guide](assignments/a1/START_HERE.md).
-A2/A3 are placeholders, with no speculative implementations.
+A2/A3 model and data foundations are implemented and under review; verified dataset labels, provenance, approval and multimodal integration are pending. See [A2 start](assignments/a2/START_HERE.md) and [A3 start](assignments/a3/START_HERE.md).
 
 See [PROJECT_TREE.md](PROJECT_TREE.md) for the complete source tree and
 [VERIFICATION.md](VERIFICATION.md) for checks actually performed.
@@ -104,16 +104,9 @@ finish the report/slides, presentation, website and team-reviewed AI records.
 
 ## Extending the same foundation
 
-**A2:** add the selected dataset factory in `src/datasets`, models in
-`src/models/a2`, and a task package in `src/tasks` only when needed. Register
-factories and task train/evaluate functions, then add a config in `configs/a2`.
-Task functions receive model, dataset bundle, config and device; they own the
-loss, metrics and batch unpacking. Existing A1 code need not be restructured.
+**A2:** the dataset interface, Simple CNN, ResNet18 and shared classification pipeline exist. The mirror lacks verified scene labels and dataset approval remains pending. The team must review the foundation, validate the dataset, then execute the controlled experiments.
 
-**A3:** add paired-data loading, encoders/fusion models in `src/models/a3`, and
-appropriate task behavior. Structured dictionaries and modality-specific outputs
-belong to that task; shared seed/device/config/log/checkpoint utilities remain
-unchanged. No multimodal functionality is claimed at this stage.
+**A3:** image/text encoders, fusion and multimodal training foundations exist. The shared dataset still returns raw text and needs tokenizer/batch integration; labels, alignment and approval also require verification. See the separate assignment task boards for ownership and dependencies.
 
 ## Assignment 1 collaboration and Git workflow
 
@@ -148,7 +141,7 @@ TODOs and coordinate shared integration. Final snapshot/tag creation waits for M
 ## GitHub Pages
 
 `docs/index.html` is the landing page; `docs/assignments/a1/index.html` is the A1
-progress and baseline-results page; A2/A3 pages clearly say not started. All use shared
+progress and baseline-results page; A2/A3 pages record foundation work and pending integration. All use shared
 `docs/assets/css/style.css` and relative navigation suitable for repository subpaths.
 
 After the foundation is reviewed and committed on `main`, configure GitHub:

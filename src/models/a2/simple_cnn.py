@@ -2,6 +2,7 @@
 from torch import nn
 
 
+# TODO(A2, Kim): Review and test this baseline with the approved data contract before real training.
 class SimpleCNN(nn.Module):
     def __init__(self, in_channels, num_classes):
         super().__init__()

@@ -142,3 +142,15 @@ being attributed to AI solely because they appear in Git history or local files.
   `uv run pytest` (82 passed), deterministic synthetic preparation test and
   the existing mirror audit. Scene labels, semantic alignment, license and
   RSICD provenance remain unverified; multimodal tokenizer integration is pending.
+
+## A2/A3 team preparation (2026-12-12)
+
+- Tool/model: Codex; requesting member and responsible reviewer: pending confirmation.
+- Purpose: inspect the current foundation and prepare separate task ownership,
+  onboarding, coordination annotations and project status for A2/A3.
+- Prompt: user-provided A2/A3 final project preparation and team assignment brief.
+- Affected files: task boards, onboarding guides, project status pages, source
+  annotations and this record.
+- Verification: `uv sync --locked`, `uv run python -m compileall src scripts`,
+  and `uv run pytest` (82 passed); Python ASTs of annotated files were unchanged.
+  Team review remains pending. No experiments, dataset approval, or results claimed.

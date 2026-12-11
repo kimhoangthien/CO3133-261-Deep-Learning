@@ -4,6 +4,7 @@ from src.core.device import synchronize
 from .metrics import classification_metrics, count_parameters
 
 
+# TODO(A2, Antoine): Export predictions with stable image IDs, confidence and per-class metrics.
 @torch.inference_mode()
 def evaluate(model, loader, device, num_classes, criterion=None, *, collect_predictions=False):
     """Evaluate logits with an optional per-sample mean loss.

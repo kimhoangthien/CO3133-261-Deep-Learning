@@ -12,6 +12,7 @@ def model_inputs(model, batch, device):
     return {key: batch[key].to(device) for key in keys}
 
 
+# TODO(A3, Antoine): Preserve image and caption IDs for aligned modality and error analysis.
 @torch.inference_mode()
 def evaluate(model, loader, device, num_classes, criterion=None, *, collect_predictions=True):
     device = torch.device(device)

@@ -31,6 +31,7 @@ def train_one_epoch(model, loader, optimizer, criterion, device):
     return {"loss": total / count, "accuracy": correct / count}
 
 
+# TODO(A3, Khoa): Validate all four training modes with real tokenized multimodal batches.
 def fit(model, bundle, config, device, logger):
     settings = config["training"]
     epochs = settings["epochs"]
