@@ -27,7 +27,7 @@ records 34 passing tests and smoke checks for both baselines, but an earlier MLP
 NaN failure remains unexplained in that historical record. M1 Draft is now completed
 and merged, as confirmed on 30 September; M2 Final development is in progress.
 The RNN implementation is registered on its feature branch; CNN and Transformer
-remain interface-only skeletons. Start with the [M2 guide](assignments/a1/START_HERE.md).
+are implemented and registered, but their full-data experiments remain unverified. See the [A1 audit](assignments/a1/AUDIT.md) and [M2 guide](assignments/a1/START_HERE.md).
 A2/A3 model and data foundations are implemented and under review; verified dataset labels, provenance, approval and multimodal integration are pending. See [A2 start](assignments/a2/START_HERE.md) and [A3 start](assignments/a3/START_HERE.md).
 
 See [PROJECT_TREE.md](PROJECT_TREE.md) for the complete source tree and

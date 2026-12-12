@@ -1,5 +1,11 @@
  # Assignment 1 task allocation
 
+> **Audit update (13 December 2026):** This file preserves historical allocation
+> and plans; its dated status claims are not a current inventory. All five
+> architectures are now present and registered. Full experiment evidence was
+> found only for Linear and MLP. See [AUDIT.md](AUDIT.md) for current evidence.
+> Allocations do not prove that every assigned task has been completed.
+
 CO3133 – Deep Learning and Its Applications · Semester 261 · Group G-08
 
 Updated 30 September 2026. Operational counterpart to the externally maintained

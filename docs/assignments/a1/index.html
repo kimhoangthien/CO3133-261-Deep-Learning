@@ -14,9 +14,16 @@
 </header>
 
 <main id="main" class="wrap">
+<section><h2>Evidence audit — 13 December 2026</h2>
+<p>Five model implementations are integrated, but retained full-data runs were found only for Linear and MLP. The five-model comparison, qualitative analysis, report and presentation remain incomplete.</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Test accuracy</th><th>Macro-F1</th><th>Parameters</th></tr></thead><tbody><tr><td>Linear</td><td>84.06%</td><td>0.83934</td><td>7,850</td></tr><tr><td>MLP</td><td>87.59%</td><td>0.87549</td><td>101,770</td></tr><tr><td>CNN, LSTM, Transformer</td><td>Not available</td><td>Not available</td><td>Not verified</td></tr></tbody></table></div>
+<p>The two historical runs used the same seeded split and validation checkpoint selection. They are single CPU runs; an earlier MLP attempt produced nonfinite values for an unknown reason. Their checkpoints and raw results are not published here.</p>
+<figure><img src="../../assets/a1/training-curves.png" alt="Linear and MLP training and validation loss and accuracy by epoch"><figcaption>Historical training histories.</figcaption></figure>
+<figure><img src="../../assets/a1/confusion-matrices.png" alt="Test confusion matrices for Linear and MLP"><figcaption>Historical test confusion matrices; rows are true classes.</figcaption></figure>
+<p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/feature/final-audit-website-reports/assignments/a1/AUDIT.md">Audit and outstanding work</a></p></section>
 <h1>Assignment 1: Foundations of Deep Learning Pipelines and Architectures</h1>
 
-<p class="status">M1 implemented; review open &middot; Updated 23 September 2026</p>
+<p class="status">Five architectures integrated; final experiments and review open &middot; Updated 13 December 2026</p>
 
 <p>Instructor: Lê Thành Sách · <a href="../../index.html#team">G-08</a></p>
 
@@ -98,7 +105,7 @@
 <section>
 <h2>Methodology</h2>
 
-<p>Linear flattens each image into 784 features and maps them to ten raw logits. MLP uses 784 &rarr; 128 &rarr; 10 with ReLU after the hidden layer and no dropout. Both use the shared trainer/evaluator. CNN, LSTM/GRU and Transformer remain TODO.</p>
+<p>Linear flattens each image into 784 features and maps them to ten raw logits. MLP uses 784 &rarr; 128 &rarr; 10 with ReLU after the hidden layer and no dropout. CNN uses convolutions and pooling; LSTM processes image rows; Transformer uses projected row tokens and attention. All are registered, but full experimental evidence for the latter three remains outstanding.</p>
 </section>
 
 <section>

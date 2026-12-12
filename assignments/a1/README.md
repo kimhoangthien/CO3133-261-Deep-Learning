@@ -1,5 +1,10 @@
 # Assignment 1: image classification
 
+> **Audit update (13 December 2026):** All five architectures are now present
+> and registered. Only Linear and MLP full-data runs were found locally; the
+> five-model comparison and submission remain incomplete. The dated inventory
+> below is historical. See [AUDIT.md](AUDIT.md) for current evidence and issues.
+
 Main dataset: Fashion-MNIST. MNIST is debugging-only; CIFAR-10 is optional.
 Linear, MLP, a row-sequence LSTM/GRU, and the shared training/evaluation pipeline are implemented.
 CNN and Transformer remain TODO. Keep seed, split, normalization and evaluation

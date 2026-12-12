@@ -166,3 +166,10 @@ being attributed to AI solely because they appear in Git history or local files.
   extracted-image SHA-256 comparisons, synthetic tests and real loader smoke checks.
   Original-vs-mirror image byte identity, semantic pair quality, usage terms and
   dataset approval remain unverified; no training results are claimed.
+# 13 December 2026 audit assistance
+
+Codex assisted with repository inspection, evidence consolidation and drafting
+audit and submission documentation. The students remain responsible for checking
+the evidence, correcting errors, completing missing experiments and approving all
+submitted work. This entry does not attribute the assisted work to an individual
+member without evidence.
