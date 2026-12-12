@@ -74,3 +74,7 @@ The preparer checks pinned hashes of the mirror ZIP, original JSON and normalize
 The local audit found no missing labels, extracted images, corrupt archive images or extracted-file hash mismatches. There is one exact duplicate image pair **within** a split and no exact image hashes shared across splits. The original-caption manifest has 396 distinct caption strings repeated across splits; generic repeated text does not alone prove image leakage. `validation_summary.json` distinguishes statistics of the mirror CSV from those of the original-caption manifest. A2 structural loading succeeds; A3 raw samples load, but semantic image-caption alignment, original-vs-mirror image byte identity, license, caption-label overlap, multimodal tokenization, and instructor approval remain unresolved. Do not treat the structural validation status as approval.
 
 Team workflow: see [START_HERE.md](START_HERE.md) and [TASKS.md](TASKS.md).
+
+## Report
+
+[HCMUT report skeleton](report/README.md) ? writing in progress; not a final report.

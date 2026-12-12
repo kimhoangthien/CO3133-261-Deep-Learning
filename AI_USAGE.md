@@ -173,3 +173,7 @@ audit and submission documentation. The students remain responsible for checking
 the evidence, correcting errors, completing missing experiments and approving all
 submitted work. This entry does not attribute the assisted work to an individual
 member without evidence.
+
+## Report skeleton integration (2026-12-13)
+
+Codex assisted with importing supplied HCMUT report sources, preparing verified A1 evidence, scripts and documentation. Students must review all content, contributions, citations and resulting reports.

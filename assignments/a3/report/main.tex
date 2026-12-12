@@ -1,0 +1,93 @@
+\documentclass[a4paper]{article}
+\newcommand{\reportType}{Assignment 3 -- Final Report}
+\newcommand{\reportName}{Multimodal Remote Sensing Scene Classification Using Image and Text}
+\input{preamble}
+\begin{document}
+\begin{titlepage}
+\color{black}
+\begin{center}
+\Large VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\\
+\Large HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY \\
+\Large \facultyName
+\end{center}
+
+\vspace{1cm}
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=4cm]{hcmut.png}
+\end{center}
+\end{figure}
+
+\vspace{1cm}
+
+
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\centering
+{\LARGE\bfseries \subjectName\ (\subjectCode)\par}
+\vspace{0.35cm}
+\hrule
+\vspace{0.45cm}
+{\Large\bfseries \reportType\par}
+\vspace{0.35cm}
+{\Huge\bfseries \reportName\par}
+\vspace{0.45cm}
+\hrule
+\end{minipage}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+\begin{tabular}{rl}
+Instructor: & Lê Thành Sách, CSE-HCMUT \\
+Group: & G-08\\
+Students: & Hoàng Thiên Kim - 2352660\\
+& Phạm Hồ Minh Khoa - 2352585\\
+& Antoine Ansou Wu - 2660057\\
+\end{tabular}
+\end{center}
+\vspace{1cm}
+\begin{center}
+{\footnotesize Ho Chi Minh City, December 2026}
+\end{center}
+\end{titlepage}
+\clearpage
+{\small\tableofcontents\thispagestyle{fancy}}
+\clearpage
+\noindent\textbf{Official assignment:} Multimodal Deep Learning\par
+\noindent\textit{Report skeleton. Complete and verify all pending content before submission.}\par
+\section{Problem and Data Description}
+\input{sections/01_problem.tex}
+\input{sections/02_dataset.tex}
+\input{sections/03_proposal.tex}
+\input{sections/04_eda.tex}
+\input{sections/05_alignment.tex}
+\input{sections/06_data_pipeline.tex}
+\section{Methodology}
+\input{sections/07_pipeline.tex}
+\input{sections/08_image_encoder.tex}
+\input{sections/09_text_encoder.tex}
+\input{sections/10_concat_fusion.tex}
+\input{sections/11_gated_fusion.tex}
+\input{sections/12_loss.tex}
+\input{sections/13_training_setup.tex}
+\input{sections/14_experimental_design.tex}
+\section{Implementation Results}
+\input{sections/15_training_behavior.tex}
+\input{sections/16_quantitative_results.tex}
+\input{sections/17_qualitative_results.tex}
+\input{sections/18_comparison.tex}
+\input{sections/19_ablation.tex}
+\input{sections/20_modality_interaction.tex}
+\input{sections/21_error_analysis.tex}
+\input{sections/22_compute_analysis.tex}
+\input{sections/23_conclusion.tex}
+\input{sections/24_reproducibility.tex}
+\input{sections/25_contributions.tex}
+\input{sections/26_ai_disclosure.tex}
+% When verified citations are added, replace the next line with
+% \bibliographystyle{IEEEtran} and \bibliography{references}.
+\input{references_placeholder}
+\end{document}

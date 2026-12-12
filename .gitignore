@@ -14,3 +14,15 @@ data/
 checkpoints/
 logs/
 results/
+dist/reports/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.xdv
+assignments/*/report/*.log
+assignments/*/report/*.out
+assignments/*/report/main.pdf

@@ -37,3 +37,7 @@ tracked in M2 reproducibility/QA. The RNN is implemented and registered on
 - Write limitations, report/slides and presentation; update the website and AI log.
 
 Smoke-test measurements are infrastructure checks, not assignment results.
+
+## Report
+
+[HCMUT report skeleton](report/README.md) ? writing in progress; not a final report.

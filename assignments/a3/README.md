@@ -38,3 +38,7 @@ alignment must be assessed beyond file-level checks. The EDA notebook has not
 been executed as a course result. See [MODELS.md](MODELS.md) for the model foundation.
 
 Team workflow: see [START_HERE.md](START_HERE.md) and [TASKS.md](TASKS.md).
+
+## Report
+
+[HCMUT report skeleton](report/README.md) ? writing in progress; not a final report.

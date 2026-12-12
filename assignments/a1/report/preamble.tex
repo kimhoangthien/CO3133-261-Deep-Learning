@@ -1,0 +1,104 @@
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{vntex}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf,
+    ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf
+  ]
+\fi
+\usepackage{amsmath}
+\usepackage[english]{babel}
+\usepackage{comment}
+\usepackage{a4wide,amssymb,epsfig,latexsym,multicol,array,hhline,fancyhdr}
+\usepackage{booktabs}
+\usepackage{lastpage}
+\usepackage{enumerate}
+\usepackage{makecell}
+\usepackage{color}
+\usepackage{svg}
+\usepackage{graphicx}
+\graphicspath{{assets/}{figures/}}
+\usepackage{enumitem}
+\usepackage{tabularx, caption}
+\usepackage{multirow}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage{rotating}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{float}
+\renewcommand\arraystretch{1.25}
+\setlength{\emergencystretch}{3em}
+\hypersetup{
+    urlcolor=blue,
+    linkcolor=black,
+    citecolor=black,
+    colorlinks=true
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% INFO CHANGEABLE
+\providecommand{\facultyName}{FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
+\providecommand{\subjectName}{Deep Learning and Its Applications}
+\providecommand{\subjectCode}{CO3133}
+\providecommand{\reportType}{Final Report}
+\providecommand{\reportName}{Course Project}
+
+
+
+\setlength{\headheight}{40pt}
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[width=8mm, height=8mm]{hcmut.png}}
+   \end{picture}&
+	\begin{tabular}{l}
+		\textbf{\bf \ttfamily Ho Chi Minh City University of Technology}\\
+		\textbf{\bf \ttfamily Faculty of Computer Science and Engineering}
+	\end{tabular}
+ \end{tabular}
+}
+\fancyhead[R]{
+	\begin{tabular}{l}
+		\tiny \bf \\
+		\tiny \bf
+	\end{tabular}
+}
+\fancyfoot{}
+\fancyfoot[L]{\scriptsize \ttfamily \textcolor{blue}{\subjectName (\subjectCode) \reportType, Semester 261}}
+\fancyfoot[R]{\scriptsize \ttfamily Page {\thepage}/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+
+
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+\makeatletter
+\newcounter {subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection .\@alph\c@subsubsubsection}
+\newcommand\subsubsubsection{\@startsection{subsubsubsection}{4}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\bfseries}}
+\newcommand*\l@subsubsubsection{\@dottedtocline{3}{10.0em}{4.1em}}
+\newcommand*{\subsubsubsectionmark}[1]{}
+\makeatother
+
+
+% Draft text, figures and tables are intentionally incomplete until verified.
+\newcommand{\pending}{\textit{Pending verified content.}\par}
+\newcommand{\missingvalue}{\textemdash}
+\newcommand{\figureplaceholder}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{\includegraphics[width=0.88\linewidth]{#1}}{%
+      \fbox{\parbox[c][1.6cm][c]{0.82\linewidth}{\centering\small Figure pending: #2}}}
+    \caption{#2}\label{#3}
+  \end{figure}}

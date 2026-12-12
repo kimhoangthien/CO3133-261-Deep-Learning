@@ -154,3 +154,7 @@ links and real results before submission. Source links refer to the known reposi
 [AI_USAGE.md](AI_USAGE.md) contains a template, the initialization record, and evidence-based
 updates through 30 September 2026. Complete student identity, responsible reviewer and verification references.
 The website also includes shared and assignment-specific AI disclosure sections.
+
+## Report skeletons
+
+HCMUT report skeletons are prepared for [A1](assignments/a1/report/README.md), [A2](assignments/a2/report/README.md), and [A3](assignments/a3/report/README.md); writing is in progress. See each report README for ownership and XeLaTeX build and export instructions.
