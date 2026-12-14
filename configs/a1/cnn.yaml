@@ -1,4 +1,4 @@
-# NOTE(A1): Preparation config; cnn remains unregistered until implementation and integration.
+# Self-designed CNN; dropout is applied in the classification head.
 assignment: a1
 task: classification
 experiment_name: cnn

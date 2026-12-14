@@ -1,4 +1,4 @@
-"""M2 interface skeleton owned by Khoa; intentionally not registered yet.
+"""Convolutional classifier for Fashion-MNIST.
 
 Input: [B, 1, 28, 28]. Output: [B, num_classes] raw logits.
 """
@@ -29,6 +29,7 @@ class CNNClassifier(nn.Module):
         self.classifier = nn.Sequential(
             nn.Linear(flattened_size, fc_size),
             nn.ReLU(),
+            nn.Dropout(dropout_rate),
             nn.Linear(fc_size, num_classes)
         )
         
