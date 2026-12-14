@@ -1,6 +1,6 @@
 # Assignment 1 report
 
-The modular HCMUT report sources are in this directory; `main.tex` is the entry point. They contain the five-model study, figures, tables and BibTeX references. The report has not been compiled or visually reviewed in the current environment because XeLaTeX and latexmk are unavailable. Team review of contributions, AI disclosure and the full report is still required.
+The modular HCMUT report sources are in this directory; `main.tex` is the entry point. They contain the five-model study, figures, tables and BibTeX references. The team-provided [final report PDF](https://drive.google.com/file/d/1LrzInsjYIlsdy-Mb_kYOZGYlSgx4vjZw/view?usp=drive_link) and [presentation slides](https://docs.google.com/presentation/d/1TSp8pWgp8iuFj_7BQ3zgcUCquAJEDIue/edit?usp=sharing&ouid=105361347404675345751&rtpof=true&sd=true) are the official A1 deliverables. The local XeLaTeX build was not verified in the earlier environment.
 
 ## Compile and export
 

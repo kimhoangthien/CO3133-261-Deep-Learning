@@ -87,7 +87,7 @@ measurements for the final compute-cost comparison.
 
 ## Remaining Assignment 1 work
 
-Review the unexplained historical MLP failure, independently reproduce the runs, and finish the report, slides, presentation and team-reviewed AI disclosure. See the [A1 README](assignments/a1/README.md) for all five training and evaluation commands.
+A1 academic work is complete: [final report](https://drive.google.com/file/d/1LrzInsjYIlsdy-Mb_kYOZGYlSgx4vjZw/view?usp=drive_link) and [presentation slides](https://docs.google.com/presentation/d/1TSp8pWgp8iuFj_7BQ3zgcUCquAJEDIue/edit?usp=sharing&ouid=105361347404675345751&rtpof=true&sd=true). The YouTube presentation and LMS submission remain outstanding. See the [A1 README](assignments/a1/README.md) for checkpoint reconstruction; the historical MLP failure remains an experimental limitation.
 
 ## Extending the same foundation
 
@@ -133,8 +133,7 @@ progress and baseline-results page; A2/A3 pages record foundation work and pendi
 
 After the foundation is reviewed and committed on `main`, configure GitHub:
 **Settings → Pages → Deploy from a branch → Branch: main → Folder: /docs → Save**.
-No remote settings have been changed. Fill team information, reports, presentation
-links and real results before submission. Source links refer to the known repository; the AI-log link targets `main`.
+The A1 pages link to the final report and presentation slides. The YouTube presentation and LMS submission remain outstanding. Source links refer to the known repository; the AI-log link targets `main`.
 
 ## AI disclosure
 
@@ -144,4 +143,4 @@ The website also includes shared and assignment-specific AI disclosure sections.
 
 ## Report skeletons
 
-The [A1 report source](assignments/a1/report/README.md) contains the written study; PDF compilation, visual inspection and team approval remain pending. HCMUT skeletons are also prepared for [A2](assignments/a2/report/README.md) and [A3](assignments/a3/report/README.md). See each report README for XeLaTeX build and export instructions.
+The [A1 report source](assignments/a1/report/README.md) accompanies the final report PDF and slides. HCMUT skeletons are also prepared for [A2](assignments/a2/report/README.md) and [A3](assignments/a3/report/README.md). See each report README for XeLaTeX build and export instructions.

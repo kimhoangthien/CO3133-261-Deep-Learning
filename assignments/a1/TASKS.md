@@ -1,5 +1,7 @@
  # Assignment 1 task allocation
 
+**Current status (15 December 2026):** A1 implementation, experiments, analysis, final report and slides are complete. The historical task statuses below document earlier planning; the YouTube presentation and LMS submission remain outstanding. [Final report](https://drive.google.com/file/d/1LrzInsjYIlsdy-Mb_kYOZGYlSgx4vjZw/view?usp=drive_link) | [Presentation slides](https://docs.google.com/presentation/d/1TSp8pWgp8iuFj_7BQ3zgcUCquAJEDIue/edit?usp=sharing&ouid=105361347404675345751&rtpof=true&sd=true).
+
 > **Audit update (13 December 2026):** This file preserves historical allocation
 > and plans; its dated status claims are not a current inventory. All five
 > architectures are now present and registered. Full experiment evidence was
@@ -297,4 +299,4 @@ slides, YouTube video and the final reproducibility check.
 
 ## Experimental follow-up (14 December 2026)
 
-All five full-data runs have test evaluations and shared split metadata. New MLP, CNN, LSTM and Transformer runs and the recovered Linear run are summarized in [evidence](evidence/); see [AUDIT.md](AUDIT.md) for provenance, costs and limitations. Assigned ownership above is historical and does not establish who completed each subsequent action. Independent reproduction, report compilation and visual inspection, slides, presentation and team review remain open.
+All five full-data runs have test evaluations and shared split metadata. New MLP, CNN, LSTM and Transformer runs and the recovered Linear run are summarized in [evidence](evidence/); see [AUDIT.md](AUDIT.md) for provenance, costs and limitations. Assigned ownership above is historical and does not establish who completed each subsequent action. The final report and slides are complete; the YouTube presentation and LMS submission remain outstanding.

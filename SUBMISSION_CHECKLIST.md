@@ -1,6 +1,6 @@
 # Submission tracking
 
-Evidence status updated 14 December 2026 for A1; A2/A3 remain subject to review. Unchecked means not verified or unfinished.
+Evidence status updated 15 December 2026 for A1; A2/A3 remain subject to review. Unchecked means not verified or unfinished.
 
 ## Assignment 1
 
@@ -8,9 +8,11 @@ Evidence status updated 14 December 2026 for A1; A2/A3 remain subject to review.
 - [x] Five full-data experiments and locally retained validation-selected checkpoints; tracked summaries include hashes.
 - [x] EDA findings and figures prepared from the common split.
 - [x] Five-model evaluation, qualitative error analysis and warmed CPU forward benchmarks prepared; fit times are not controlled comparisons.
-- [ ] Reproduce all runs and publish checkpoints or reconstruction instructions.
-- [ ] Complete and verify assignment website.
-- [ ] Final report, slides and accessible video.
+- [x] Provide checkpoint reconstruction instructions in the A1 README.
+- [x] Prepare the A1 website and official deliverable links.
+- [ ] Integrate into main and verify the published GitHub Pages site.
+- [x] [Final report (PDF)](https://drive.google.com/file/d/1LrzInsjYIlsdy-Mb_kYOZGYlSgx4vjZw/view?usp=drive_link) and [presentation slides](https://docs.google.com/presentation/d/1TSp8pWgp8iuFj_7BQ3zgcUCquAJEDIue/edit?usp=sharing&ouid=105361347404675345751&rtpof=true&sd=true).
+- [ ] Publish and link the YouTube presentation.
 - [ ] Review AI disclosure and verify student contributions.
 - [ ] Verify all deliverables and LMS submission.
 
@@ -34,11 +36,7 @@ Evidence status updated 14 December 2026 for A1; A2/A3 remain subject to review.
 
 ## Report skeleton workflow
 
-- [ ] Complete and review all three [report skeletons](assignments/a1/report/README.md); verify citations, ownership, figures and final PDFs.
-- [ ] Compile independently with XeLaTeX and visually inspect covers, tables, references and page numbering.
+- [x] Final A1 report and slides supplied.
+- [ ] Complete and review A2/A3 report skeletons and final PDFs.
+- [ ] Compile and inspect A2/A3 reports when ready.
 - [ ] Confirm A2/A3 dataset approval and complete outstanding experiments before reporting results.
-
-## A1 written report (14 December 2026)
-
-- [ ] Compile the [A1 report source](assignments/a1/report/README.md) with XeLaTeX and BibTeX, inspect all PDF pages and resolve any layout or reference issues.
-- [ ] Team confirms contributions, AI disclosure, citations and results; complete slides, presentation and course submission.
