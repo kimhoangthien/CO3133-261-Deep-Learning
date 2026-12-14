@@ -2,4 +2,8 @@
 % TODO: Report hardware/software, total/trainable parameters, training time, inference timing units/protocol and accuracy-cost trade-offs.
 \subsection{Compute-Cost Analysis}
 \label{sec:compute_analysis}
-\pending
+% Fit includes validation and checkpoint writes; runs had differing background activity.
+% Forward benchmark: CPU, one thread, batch 64, 10 warm-up and 50 measured batches.
+\figureplaceholder{figures/parameter-counts.png}{Model parameter counts}{fig:parameters}
+\figureplaceholder{figures/training-time.png}{Recorded fit time (not a controlled comparison)}{fig:training_time}
+\figureplaceholder{figures/inference-time.png}{Warmed CPU forward latency}{fig:inference_time}

@@ -1,53 +1,19 @@
 # Assignment 1: image classification
 
-> **Audit update (13 December 2026):** All five architectures are now present
-> and registered. Only Linear and MLP full-data runs were found locally; the
-> five-model comparison and submission remain incomplete. The dated inventory
-> below is historical. See [AUDIT.md](AUDIT.md) for current evidence and issues.
+Fashion-MNIST is the primary dataset. All five architectures are implemented and registered: Linear, MLP, CNN, LSTM and Transformer. All five models have full-data evaluations; the results and remaining limitations are documented below. The training split, preprocessing and checkpoint rule are shared. See [AUDIT.md](AUDIT.md) for evidence and historical limitations, and [TASKS.md](TASKS.md) for team responsibilities.
 
-Main dataset: Fashion-MNIST. MNIST is debugging-only; CIFAR-10 is optional.
-Linear, MLP, a row-sequence LSTM/GRU, and the shared training/evaluation pipeline are implemented.
-CNN and Transformer remain TODO. Keep seed, split, normalization and evaluation
-protocol identical for the main comparison.
-
-**30 September 2026: M1 Draft completed and merged; M2 Final in progress.**
-Start at [START_HERE.md](START_HERE.md). [TASKS.md](TASKS.md) defines the 17 M2
-tasks: Kim owns RNN/reproducibility, Khoa CNN/training analysis, and Antoine
-Transformer/error analysis. The existing feature branches use `dev` as their
-integration source. Model skeletons are intentionally unimplemented/unregistered.
-
-As of 23 September 2026, the local integration review records executed EDA,
-34 passing tests, both-model smoke checks, and full-data CPU test accuracy of
-84.06% (Linear) and 87.59% (MLP). An earlier MLP NaN failure remains unexplained;
-finite-value guards and successful reruns do not resolve its cause. Submission
-review was open in that historical record; remaining provenance questions are
-tracked in M2 reproducibility/QA. The RNN is implemented and registered on
-`feature/a1-rnn`. See [verification](../../VERIFICATION.md) and the
-[A1 page](../../docs/assignments/a1/index.html).
-
-## Remaining work
-
-- Incorporate findings from the executed EDA copy into `notebooks/eda.ipynb`: split, class-balance, and
-  representative-sample findings in its final section.
-- Investigate the initial MLP nonfinite run and complete team review.
-- Implement the three remaining model families and tune using validation data only.
-- Extend full experiments beyond Linear/MLP and repeat timing measurements.
-- Plot saved training/validation history and confusion matrices outside training.
-- Collect correct/incorrect examples and explain representations/inductive biases.
-- Write limitations, report/slides and presentation; update the website and AI log.
-
-Smoke-test measurements are infrastructure checks, not assignment results.
+The executed EDA covers class balance, dimensions, samples and leakage checks. The initial historical MLP nonfinite run remains unexplained; subsequent runs use finite-value guards. Report writing, slides and presentation remain pending.
 
 ## Report
 
-[HCMUT report skeleton](report/README.md) ? writing in progress; not a final report.
+[HCMUT report skeleton](report/README.md) - writing in progress; not a final report.
 
 ## Full-data reconstruction commands
 
-Run from the repository root after `uv sync --locked`. The default configurations use the full Fashion-MNIST split and select the best validation-accuracy checkpoint. These commands will train new models; published checkpoints are not currently available. The `mlp_final` name keeps the current two-hidden-layer run separate from the historical one-hidden-layer artifacts.
+Run from the repository root after `uv sync --locked`. The new CPU training runs used `OMP_NUM_THREADS=4` and `MKL_NUM_THREADS=4`; device and thread settings affect timing. The default configurations use the full Fashion-MNIST split and select the best validation-accuracy checkpoint. These commands will train new models; published checkpoints are not currently available. The `linear_final` and `mlp_final` names keep current runs separate from historical artifacts.
 
 ```powershell
-uv run python -m src.train --config configs/a1/linear.yaml
+uv run python -m src.train --config configs/a1/linear_final.yaml
 uv run python -m src.train --config configs/a1/mlp_final.yaml
 uv run python -m src.train --config configs/a1/cnn.yaml
 uv run python -m src.train --config configs/a1/rnn.yaml
@@ -61,3 +27,11 @@ uv run python -m src.evaluate --config configs/a1/cnn.yaml --checkpoint checkpoi
 ```
 
 The commands write local checkpoints, logs and result JSON in the ignored `checkpoints/a1/`, `logs/a1/` and `results/a1/` directories. Replace `cnn` with the corresponding config and experiment name (use `mlp_final` for the current MLP). Existing historical runs must be preserved before reusing their names. CUDA availability depends on the installed PyTorch build.
+
+The current Linear run reproduced 84.06% accuracy and 0.83934 macro-F1; its history and provenance are in [the Linear summary](evidence/linear_final_run.json). The new CNN full-data run achieved 91.62% test accuracy and 0.91614 macro-F1 (421,642 parameters; best validation epoch 9). Its recorded training and validation history and test evaluation are in [the CNN evidence summary](evidence/cnn_full_run.json). This is one run. The LSTM achieved 88.75% test accuracy and 0.88776 macro-F1; its recorded run is in [the LSTM summary](evidence/rnn_full_run.json). The Transformer achieved 88.15% test accuracy and 0.88061 macro-F1; its recorded run is in [the Transformer summary](evidence/transformer_full_run.json). Warmed one-thread CPU forward benchmarks are recorded in [the comparison](evidence/comparison.csv). The current two-hidden-layer MLP achieved 88.27% test accuracy and 0.88267 macro-F1; its evidence is in [the MLP summary](evidence/mlp_final_run.json). The earlier MLP result was produced by a different one-hidden-layer implementation. Generate the split and sample figures with `uv run python -m scripts.plot_a1_eda`, and history and confusion-matrix figures with `uv run python -m scripts.plot_a1_audit`.
+
+For per-sample predictions and a repeatable single-thread CPU forward-pass benchmark, run `uv run python -m scripts.analyze_a1_predictions --model cnn` for each completed checkpoint (`linear_final`, `mlp_final`, `cnn`, `rnn`, or `transformer`). It verifies checkpoint and split metadata and writes indexed predictions with confidence to `results/a1/final_analysis/`. Run `uv run python -m scripts.plot_a1_predictions` to plot the lowest-confidence correct and highest-confidence wrong examples for each available model. Run benchmarks without concurrent training or other heavy work for meaningful comparisons.
+
+Regenerate the consolidated table and accuracy, cost and per-class figures after exporting every model: `uv run python -m scripts.summarize_a1_results` and `uv run python -m scripts.plot_a1_per_class`. Execute and save the error-analysis notebook with `uv run python -m scripts.run_a1_error_analysis`. The comparison checks that split metadata and confusion matrices agree. Timing is hardware-specific; the runs had differing background activity.
+
+The EDA notebook is `assignments/a1/notebooks/eda.ipynb`; it contains saved outputs and can be rerun from an editor using the project environment and a configured notebook kernel. Fashion-MNIST downloads automatically on the first training or EDA run if absent. The error-analysis notebook can be executed without Jupyter using the command above.

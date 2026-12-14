@@ -1,13 +1,13 @@
 # Submission tracking
 
-Evidence status as of 13 December 2026. Unchecked means not verified or unfinished.
+Evidence status updated 14 December 2026 for A1; A2/A3 remain subject to review. Unchecked means not verified or unfinished.
 
 ## Assignment 1
 
 - [x] Five architecture implementations present in integrated source.
-- [ ] Five controlled full-data experiments and retained checkpoints.
-- [ ] EDA findings and figures reconciled and published.
-- [ ] Complete evaluation, qualitative error analysis and comparable compute costs.
+- [x] Five full-data experiments and locally retained validation-selected checkpoints; tracked summaries include hashes.
+- [x] EDA findings and figures prepared from the common split.
+- [x] Five-model evaluation, qualitative error analysis and warmed CPU forward benchmarks prepared; fit times are not controlled comparisons.
 - [ ] Reproduce all runs and publish checkpoints or reconstruction instructions.
 - [ ] Complete and verify assignment website.
 - [ ] Final report, slides and accessible video.

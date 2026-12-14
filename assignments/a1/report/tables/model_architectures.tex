@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering\small
+\caption{Configured architectures for the Fashion-MNIST experiments}
+\label{tab:architectures}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Model & Representation and classifier \\
+\midrule
+Linear & Flatten 784 pixels; affine projection to 10 logits. \\
+MLP & Flatten pixels; 256 and 128 ReLU units; 10 logits. \\
+CNN & 32- and 64-channel convolutions and pooling; 128-unit head with dropout 0.5; 10 logits. \\
+LSTM & 28 row timesteps of 28 pixels; 128-unit final hidden state; 10 logits. \\
+Transformer & Row tokens projected to 64 dimensions; sinusoidal positions; two four-head encoder layers; CLS pooling and 10 logits. \\
+\bottomrule
+\end{tabularx}
+\end{table}

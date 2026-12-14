@@ -294,3 +294,7 @@ slides, YouTube video and the final reproducibility check.
 | Khoa | Training setup; MLP; CNN; training behavior |
 | Antoine | Metrics/evaluation; Transformer; quantitative comparison support; confusion matrix; error analysis |
 | All | Five-model comparison; representation/inductive-bias discussion; limitations; conclusion; slides; video; final webpage |
+
+## Experimental follow-up (14 December 2026)
+
+All five full-data runs have test evaluations and shared split metadata. New MLP, CNN, LSTM and Transformer runs and the recovered Linear run are summarized in [evidence](evidence/); see [AUDIT.md](AUDIT.md) for provenance, costs and limitations. Assigned ownership above is historical and does not establish who completed each subsequent action. Independent reproduction, report writing, slides, presentation and team review remain open.

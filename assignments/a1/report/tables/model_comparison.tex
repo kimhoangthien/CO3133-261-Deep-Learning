@@ -1,16 +1,16 @@
 \begin{table}[H]
 \centering\small
-\caption{Historical runs: inference milliseconds per sample (single CPU measurement)}
+\caption{Five-model comparison: warmed CPU forward milliseconds per sample; fit times are not controlled}
 \label{tab:comparison}
 \begin{tabular}{lccccc}
 \toprule
-Model & Acc. & Macro-F1 & Params & Train (s) & Infer. \\
+Model & Acc. & Macro-F1 & Params & Fit (s) & Infer. \\
 \midrule
-Linear & 0.8406 & 0.839342 & 7,850 & 192.199 & 0.003811 \\
-MLP & 0.8759 & 0.875494 & 101,770 & 171.455 & 0.006577 \\
-CNN & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-LSTM & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-Transformer & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+Linear & 0.8406 & 0.839342 & 7,850 & 108.639 & 0.001100 \\
+MLP & 0.8827 & 0.882673 & 235,146 & 234.549 & 0.006445 \\
+CNN & 0.9162 & 0.916139 & 421,642 & 523.117 & 0.426337 \\
+LSTM & 0.8875 & 0.887759 & 82,186 & 317.749 & 0.085822 \\
+Transformer & 0.8815 & 0.880607 & 69,642 & 625.597 & 0.134446 \\
 \bottomrule
 \end{tabular}
 \end{table}

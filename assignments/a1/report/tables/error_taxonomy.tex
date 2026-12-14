@@ -1,14 +1,15 @@
 \begin{table}[H]
 \centering\small
-\caption{Error taxonomy}
+\caption{Selected CNN test errors; each true class has 1,000 samples}
 \label{tab:errors}
-\begin{tabular}{lccc}
+\begin{tabularx}{\linewidth}{lrrX}
 \toprule
-Error group & Count & Rate & Cause / evidence \\
+True $\rightarrow$ predicted & Count & Example ID & Hypothesis / possible follow-up \\
 \midrule
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+Shirt $\rightarrow$ T-shirt/top & 96 & 474 & Similar outlines; examine shape-focused augmentation. \\
+Pullover $\rightarrow$ coat & 62 & 74 & Similar silhouettes; investigate collar and sleeve details. \\
+Ankle boot $\rightarrow$ sneaker & 45 & 68 & Footwear overlap; examine ankle-region features. \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
+% Counts and example IDs are observed; causes and improvements are hypotheses.

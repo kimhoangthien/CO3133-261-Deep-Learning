@@ -18,16 +18,7 @@ Repository: https://github.com/kimhoangthien/CO3133-261-Deep-Learning
 - `assignments`: notes, notebooks and analysis; reusable code stays in `src`.
 - `docs`: plain HTML/CSS GitHub Pages website; no build step or JavaScript needed.
 
-**Implemented:** Linear, MLP and row-sequence LSTM/GRU raw-logit classifiers, Adam/CrossEntropy training, validation,
-best-accuracy checkpoint, official-test evaluation, accuracy, macro-F1 (all ten
-classes, zero for undefined class F1), parameter count, confusion-matrix data,
-training history and timing. Full-data Linear and MLP CPU runs are recorded: test accuracy 84.06% and 87.59%,
-respectively. EDA was executed in a local review copy. The 23 September review
-records 34 passing tests and smoke checks for both baselines, but an earlier MLP
-NaN failure remains unexplained in that historical record. M1 Draft is now completed
-and merged, as confirmed on 30 September; M2 Final development is in progress.
-The RNN implementation is registered on its feature branch; CNN and Transformer
-are implemented and registered, but their full-data experiments remain unverified. See the [A1 audit](assignments/a1/AUDIT.md) and [M2 guide](assignments/a1/START_HERE.md).
+**A1:** Linear, MLP, CNN, row-sequence LSTM and Transformer are registered. Full-data test results are available for all five architectures. The earlier MLP run used a different architecture, and its initial nonfinite failure remains unexplained. See the [A1 README](assignments/a1/README.md) and [audit](assignments/a1/AUDIT.md) for configurations, evidence and remaining work.
 A2/A3 model and data foundations are implemented and under review; verified dataset labels, provenance, approval and multimodal integration are pending. See [A2 start](assignments/a2/START_HERE.md) and [A3 start](assignments/a3/START_HERE.md).
 
 See [PROJECT_TREE.md](PROJECT_TREE.md) for the complete source tree and
@@ -70,8 +61,8 @@ seed, preprocessing or split metadata. The test set never selects the checkpoint
 ```sh
 uv run python scripts/smoke_test.py
 uv run pytest
-uv run python -m src.train --config configs/a1/linear.yaml
-uv run python -m src.evaluate --config configs/a1/linear.yaml --checkpoint checkpoints/a1/linear/best.pt
+uv run python -m src.train --config configs/a1/linear_final.yaml
+uv run python -m src.evaluate --config configs/a1/linear_final.yaml --checkpoint checkpoints/a1/linear_final/best.pt
 ```
 
 The smoke test downloads real Fashion-MNIST, then uses 128 samples per split for
@@ -81,10 +72,10 @@ Smoke metrics are not meaningful performance results.
 
 Output paths are `<root>/<assignment>/<experiment_name>/`:
 
-- `checkpoints/a1/linear/best.pt`: first checkpoint attaining the best validation accuracy.
-- `logs/a1/linear/`: selected device, epoch metrics and evaluation log.
-- `results/a1/linear/training.json`: history, elapsed fit time and provenance.
-- `results/a1/linear/evaluation.json`: test metrics, confusion matrix and provenance.
+- `checkpoints/a1/linear_final/best.pt`: first checkpoint attaining the best validation accuracy.
+- `logs/a1/linear_final/`: selected device, epoch metrics and evaluation log.
+- `results/a1/linear_final/training.json`: history, elapsed fit time and provenance.
+- `results/a1/linear_final/evaluation.json`: test metrics, confusion matrix and provenance.
 
 Use a distinct `experiment_name` for each retained run; repeating a name overwrites
 its checkpoint/results and appends logs. `dataset.max_samples` is an optional
@@ -96,11 +87,7 @@ measurements for the final compute-cost comparison.
 
 ## Remaining Assignment 1 work
 
-Investigate the initial MLP nonfinite run; implement CNN and Transformer;
-incorporate executed EDA findings into `assignments/a1/notebooks/eda.ipynb`;
-extend controlled full-data experiments beyond the two baselines; plot training/validation curves and confusion matrices; collect
-correct/incorrect examples; analyze representation, inductive bias and limitations;
-finish the report/slides, presentation, website and team-reviewed AI records.
+Review the unexplained historical MLP failure, independently reproduce the runs, and finish the report, slides, presentation and team-reviewed AI disclosure. See the [A1 README](assignments/a1/README.md) for all five training and evaluation commands.
 
 ## Extending the same foundation
 

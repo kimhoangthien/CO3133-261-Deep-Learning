@@ -181,3 +181,7 @@ Codex assisted with importing supplied HCMUT report sources, preparing verified 
 ## Website refinement (2026-12-14)
 
 Codex assisted with the project overview, A1 presentation and responsive CSS using existing repository evidence. The team remains responsible for reviewing the content, experimental claims and final deliverables.
+
+## A1 experimental follow-up (2026-12-14)
+
+Codex inspected implementations and prior artifacts, fixed the unused CNN dropout configuration, ran model smoke and regression tests, trained and evaluated all five current models and reproduced the historical Linear evaluation, and prepared figures and reproducibility documentation. Students remain responsible for reviewing the evidence, completing remaining experiments and approving all submitted work.
