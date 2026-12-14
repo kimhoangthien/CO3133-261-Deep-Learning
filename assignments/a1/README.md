@@ -41,3 +41,23 @@ Smoke-test measurements are infrastructure checks, not assignment results.
 ## Report
 
 [HCMUT report skeleton](report/README.md) ? writing in progress; not a final report.
+
+## Full-data reconstruction commands
+
+Run from the repository root after `uv sync --locked`. The default configurations use the full Fashion-MNIST split and select the best validation-accuracy checkpoint. These commands will train new models; published checkpoints are not currently available. The `mlp_final` name keeps the current two-hidden-layer run separate from the historical one-hidden-layer artifacts.
+
+```powershell
+uv run python -m src.train --config configs/a1/linear.yaml
+uv run python -m src.train --config configs/a1/mlp_final.yaml
+uv run python -m src.train --config configs/a1/cnn.yaml
+uv run python -m src.train --config configs/a1/rnn.yaml
+uv run python -m src.train --config configs/a1/transformer.yaml
+```
+
+Evaluate each checkpoint using its matching configuration and run name, for example:
+
+```powershell
+uv run python -m src.evaluate --config configs/a1/cnn.yaml --checkpoint checkpoints/a1/cnn/best.pt
+```
+
+The commands write local checkpoints, logs and result JSON in the ignored `checkpoints/a1/`, `logs/a1/` and `results/a1/` directories. Replace `cnn` with the corresponding config and experiment name (use `mlp_final` for the current MLP). Existing historical runs must be preserved before reusing their names. CUDA availability depends on the installed PyTorch build.

@@ -47,7 +47,7 @@
 </section>
 <section>
 <h2>Methodology and Model Architectures</h2>
-<p>A shared PyTorch pipeline evaluates five architectures. Linear maps 784 flattened pixels to ten logits. The MLP adds a 128-unit ReLU hidden layer. The CNN uses convolutions and pooling; the LSTM processes image rows as a sequence; and the Transformer uses projected row tokens, position information and attention. The latter three require full experiments before their performance can be compared.</p>
+<p>A shared PyTorch pipeline evaluates five architectures. Linear maps 784 flattened pixels to ten logits. The current MLP has 256- and 128-unit ReLU hidden layers. The historical MLP result below used an earlier one-hidden-layer implementation. The CNN uses convolutions and pooling; the LSTM processes image rows as a sequence; and the Transformer uses projected row tokens, position information and attention. The latter three require full experiments before their performance can be compared.</p>
 </section>
 <section>
 <h2>Experimental Setup</h2>
