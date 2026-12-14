@@ -115,7 +115,7 @@ def test_best_checkpoint_keeps_first_maximum(config, fake_fashion, monkeypatch):
 
     def controlled_validation(model, *args):
         snapshots.append({key: value.clone() for key, value in model.state_dict().items()})
-        return {"accuracy": next(scores), "loss": 1.0}
+        return {"accuracy": next(scores), "loss": 1.0, "macro_f1": 0.45}
 
     monkeypatch.setattr("src.tasks.classification.trainer.validate", controlled_validation)
     result = fit(model, bundle, config, "cpu", logging.getLogger(__name__))
@@ -160,3 +160,55 @@ def test_nonfinite_optimizer_result_is_rejected():
     with pytest.raises(FloatingPointError, match="parameter after optimizer"):
         train_one_epoch(model, loader, torch.optim.SGD(model.parameters(), lr=float("inf")),
                         torch.nn.CrossEntropyLoss(), "cpu")
+        
+def test_training_result_contains_cost_metrics(config, fake_fashion):
+    config["training"]["epochs"] = 1
+
+    bundle = build_dataset(config)
+    model = build_model(config, bundle["metadata"])
+
+    result = fit(
+        model,
+        bundle,
+        config,
+        "cpu",
+        logging.getLogger(__name__),
+    )
+
+    assert result["training_seconds"] >= 0
+    assert result["validation_seconds"] >= 0
+    assert result["total_seconds"] >= 0
+
+    assert 0 <= result["best_validation_accuracy"] <= 1
+    assert 0 <= result["best_validation_macro_f1"] <= 1
+
+    assert "val_macro_f1" in result["history"][0]
+
+def test_optimizer_uses_only_trainable_parameters():
+    model = torch.nn.Sequential(
+        torch.nn.Linear(4, 8),
+        torch.nn.Linear(8, 2),
+    )
+
+    model[0].requires_grad_(False)
+
+    trainable = [
+        parameter
+        for parameter in model.parameters()
+        if parameter.requires_grad
+    ]
+
+    optimizer = torch.optim.Adam(trainable, lr=0.001)
+
+    optimized_ids = {
+        id(parameter)
+        for group in optimizer.param_groups
+        for parameter in group["params"]
+    }
+
+    frozen_ids = {
+        id(parameter)
+        for parameter in model[0].parameters()
+    }
+
+    assert optimized_ids.isdisjoint(frozen_ids)
