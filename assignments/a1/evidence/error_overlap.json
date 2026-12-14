@@ -1,0 +1,16 @@
+{
+  "shared_errors": 403,
+  "error_counts": {
+    "Linear": 1594,
+    "MLP": 1173,
+    "CNN": 838,
+    "LSTM": 1125,
+    "Transformer": 1185
+  },
+  "linear_errors_corrected": {
+    "MLP": 672,
+    "CNN": 957,
+    "LSTM": 771,
+    "Transformer": 696
+  }
+}

@@ -1,0 +1,11 @@
+model,selection,test_index,true_class,predicted_class,confidence
+Linear,lowest-confidence correct,2838,Shirt,Shirt,0.24596549570560455
+Linear,highest-confidence error,6565,Bag,Sneaker,0.9996757507324219
+MLP,lowest-confidence correct,6012,Dress,Dress,0.22643448412418365
+MLP,highest-confidence error,9574,Pullover,Shirt,0.9999768733978271
+CNN,lowest-confidence correct,5966,T-shirt/top,T-shirt/top,0.2965470552444458
+CNN,highest-confidence error,5806,Shirt,T-shirt/top,0.9999462366104126
+LSTM,lowest-confidence correct,222,Pullover,Pullover,0.322562575340271
+LSTM,highest-confidence error,887,Dress,Trouser,0.9997320771217346
+Transformer,lowest-confidence correct,3165,Shirt,Shirt,0.3265727758407593
+Transformer,highest-confidence error,5763,Dress,Trouser,0.9993513226509094

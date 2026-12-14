@@ -18,9 +18,7 @@ def test_cnn_uses_configured_dropout(config):
     model.eval()
     assert not dropout.training
 
-# TODO(A1-M2, Khoa): Add CNN forward tests for [B, 10], finite raw logits and CrossEntropyLoss/backward, plus configurable class count and invalid arguments.
-# TODO(A1-M2, Antoine): Test token/projection/attention shapes and Transformer forward [B, 10], finite raw logits, CrossEntropyLoss/backward and invalid dimensions.
-# TODO(A1-M2-INTEGRATION): Once all models are ready, extend registry-driven coverage using valid agreed parameters for each model; retain Linear/MLP coverage.
+# Registry-driven tests below exercise each available A1 model's logits and gradients.
 
 
 @pytest.mark.parametrize("name", A1_MODELS)

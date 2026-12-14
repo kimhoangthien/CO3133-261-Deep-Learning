@@ -1,0 +1,370 @@
+{
+  "source_note": "Historical integration review records this base commit plus then-uncommitted guards; the base alone is not the complete source snapshot. Re-evaluation with the current model reproduced the test confusion matrix.",
+  "runtime_and_source": {
+    "base_commit": "64e3912d417a760b3e4db82c00783611b2d49567",
+    "branch": "fix/a1-m1-integration",
+    "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+    "torch": "2.14.0+cpu",
+    "torchvision": "0.29.0+cpu",
+    "cuda": null,
+    "torch_threads": 6,
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "file_sha256": {
+      "src/tasks/classification/trainer.py": "6f9a59d970708e6c91204275f63d953ed4e2a2ff3ee148198428fae2cb92bb79",
+      "src/tasks/classification/evaluator.py": "e1eae2e5505e7ee8a57ecc4da4fd33aea0b117c3c3dbcaed9b3612e86f59fbff",
+      "tests/test_training.py": "d471ed1f257c97104c8f6bb83a20725d3acd8cd8a93288388c090dfcd29dea28",
+      "tests/test_evaluation.py": "672a7197ba2d001db6d1f3e4f596b36928149b078a352ea303e5edccb5662bc5",
+      "configs/a1/linear.yaml": "6f6b363b07fbffdf3e3ddea8a933286db99c4622596aba3ed53b2edf54cc4596",
+      "configs/a1/mlp.yaml": "129d9009f165efb9cfbbfe9acbd48f71152ef8c2e241a0ef7fb9f165ec7a9be6"
+    }
+  },
+  "checkpoint_sha256": "0938b5342172a47ea7fe7de9b397acb9129aaabc6c8dd51076297b41dc945c47",
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5653950145332901,
+        "train_accuracy": 0.8033888888888889,
+        "val_loss": 0.4780429884592692,
+        "val_accuracy": 0.8361666666666666
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.45541917246359365,
+        "train_accuracy": 0.8415,
+        "val_loss": 0.4557418009440104,
+        "val_accuracy": 0.8393333333333334
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.43653876459157026,
+        "train_accuracy": 0.8493148148148149,
+        "val_loss": 0.4627920030752818,
+        "val_accuracy": 0.8336666666666667
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.42477307604860376,
+        "train_accuracy": 0.8516296296296296,
+        "val_loss": 0.45912485925356544,
+        "val_accuracy": 0.84
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.4170676222200747,
+        "train_accuracy": 0.8552222222222222,
+        "val_loss": 0.4521765689055125,
+        "val_accuracy": 0.8466666666666667
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.4106211864153544,
+        "train_accuracy": 0.8580555555555556,
+        "val_loss": 0.4492653415997823,
+        "val_accuracy": 0.8436666666666667
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.40702814411233973,
+        "train_accuracy": 0.8583148148148149,
+        "val_loss": 0.4456649300257365,
+        "val_accuracy": 0.8453333333333334
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.4033717668498004,
+        "train_accuracy": 0.8586296296296296,
+        "val_loss": 0.4754616452852885,
+        "val_accuracy": 0.8358333333333333
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.39989267089631825,
+        "train_accuracy": 0.8596666666666667,
+        "val_loss": 0.4611415817737579,
+        "val_accuracy": 0.8366666666666667
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.39783053896162246,
+        "train_accuracy": 0.8606481481481482,
+        "val_loss": 0.44112089228630064,
+        "val_accuracy": 0.8473333333333334
+      }
+    ],
+    "training_seconds": 192.19926160000068,
+    "best_validation_accuracy": 0.8473333333333334,
+    "checkpoint": "checkpoints\\a1\\linear\\best.pt",
+    "config": {
+      "assignment": "a1",
+      "task": "classification",
+      "experiment_name": "linear",
+      "seed": 42,
+      "device": "auto",
+      "dataset": {
+        "name": "fashion_mnist",
+        "root": "data",
+        "download": true,
+        "batch_size": 64,
+        "num_workers": 0,
+        "val_ratio": 0.1,
+        "normalization": true
+      },
+      "model": {
+        "name": "linear"
+      },
+      "training": {
+        "epochs": 10,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0
+      },
+      "checkpoint": {
+        "root": "checkpoints"
+      },
+      "logging": {
+        "root": "logs"
+      },
+      "results": {
+        "root": "results"
+      }
+    },
+    "dataset": {
+      "name": "fashion_mnist",
+      "task": "classification",
+      "num_classes": 10,
+      "class_names": [
+        "T-shirt/top",
+        "Trouser",
+        "Pullover",
+        "Dress",
+        "Coat",
+        "Sandal",
+        "Shirt",
+        "Sneaker",
+        "Bag",
+        "Ankle boot"
+      ],
+      "input_shape": [
+        1,
+        28,
+        28
+      ],
+      "split_seed": 42,
+      "val_ratio": 0.1,
+      "split_sha256": "fe639a0534bdcc0b5427f37a5b89b2a8755a9104a055a0bbfdc037537b439360",
+      "sizes": {
+        "train": 54000,
+        "val": 6000,
+        "test": 10000
+      },
+      "max_samples": null,
+      "normalization": true,
+      "train_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.5,), std=(0.5,))\n)",
+      "eval_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.5,), std=(0.5,))\n)"
+    },
+    "device": "cpu"
+  },
+  "evaluation": {
+    "metrics": {
+      "accuracy": 0.8406,
+      "macro_f1": 0.8393415212631226,
+      "confusion_matrix": [
+        [
+          842,
+          1,
+          16,
+          41,
+          2,
+          2,
+          85,
+          0,
+          11,
+          0
+        ],
+        [
+          4,
+          958,
+          3,
+          24,
+          5,
+          0,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          27,
+          4,
+          760,
+          8,
+          97,
+          1,
+          93,
+          0,
+          10,
+          0
+        ],
+        [
+          46,
+          11,
+          16,
+          857,
+          32,
+          0,
+          34,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          152,
+          35,
+          704,
+          1,
+          99,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          924,
+          0,
+          50,
+          5,
+          20
+        ],
+        [
+          179,
+          2,
+          128,
+          33,
+          86,
+          1,
+          542,
+          0,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          31,
+          0,
+          959,
+          0,
+          10
+        ],
+        [
+          7,
+          1,
+          7,
+          10,
+          3,
+          7,
+          17,
+          7,
+          941,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          13,
+          0,
+          67,
+          1,
+          919
+        ]
+      ],
+      "num_parameters": 7850,
+      "inference_seconds": 0.03811310001583479,
+      "inference_ms_per_sample": 0.003811310001583479,
+      "num_samples": 10000,
+      "loss": 0.4531639190196991
+    },
+    "config": {
+      "assignment": "a1",
+      "task": "classification",
+      "experiment_name": "linear",
+      "seed": 42,
+      "device": "auto",
+      "dataset": {
+        "name": "fashion_mnist",
+        "root": "data",
+        "download": true,
+        "batch_size": 64,
+        "num_workers": 0,
+        "val_ratio": 0.1,
+        "normalization": true
+      },
+      "model": {
+        "name": "linear"
+      },
+      "training": {
+        "epochs": 10,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0
+      },
+      "checkpoint": {
+        "root": "checkpoints"
+      },
+      "logging": {
+        "root": "logs"
+      },
+      "results": {
+        "root": "results"
+      }
+    },
+    "dataset": {
+      "name": "fashion_mnist",
+      "task": "classification",
+      "num_classes": 10,
+      "class_names": [
+        "T-shirt/top",
+        "Trouser",
+        "Pullover",
+        "Dress",
+        "Coat",
+        "Sandal",
+        "Shirt",
+        "Sneaker",
+        "Bag",
+        "Ankle boot"
+      ],
+      "input_shape": [
+        1,
+        28,
+        28
+      ],
+      "split_seed": 42,
+      "val_ratio": 0.1,
+      "split_sha256": "fe639a0534bdcc0b5427f37a5b89b2a8755a9104a055a0bbfdc037537b439360",
+      "sizes": {
+        "train": 54000,
+        "val": 6000,
+        "test": 10000
+      },
+      "max_samples": null,
+      "normalization": true,
+      "train_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.5,), std=(0.5,))\n)",
+      "eval_transform": "Compose(\n    ToTensor()\n    Normalize(mean=(0.5,), std=(0.5,))\n)"
+    },
+    "checkpoint": "checkpoints/a1/linear/best.pt",
+    "checkpoint_epoch": 10,
+    "device": "cpu"
+  }
+}
