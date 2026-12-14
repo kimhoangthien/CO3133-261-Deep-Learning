@@ -1,10 +1,7 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Show actual predictions and ground truth for correct, difficult-but-correct and failed cases.
-\subsection{Qualitative Results}
-\label{sec:qualitative_results}
-\pending
-\figureplaceholder{figures/examples_linear_final.png}{Selected Linear predictions}{fig:predictions_linear}
-\figureplaceholder{figures/examples_mlp_final.png}{Selected MLP predictions}{fig:predictions_mlp}
-\figureplaceholder{figures/examples_cnn.png}{Selected CNN predictions}{fig:predictions_cnn}
-\figureplaceholder{figures/examples_rnn.png}{Selected LSTM predictions}{fig:predictions_rnn}
-\figureplaceholder{figures/examples_transformer.png}{Selected Transformer predictions}{fig:predictions_transformer}
+\subsection{Qualitative Results}\label{sec:qualitative_results}
+Figures~\ref{fig:predictions_linear}--\ref{fig:predictions_transformer} show, for each model, its lowest-confidence correct prediction and highest-confidence error, selected deterministically from the test predictions. Labels and confidence appear with each image. These deliberately difficult or overconfident examples are not representative samples. For example, the CNN correctly classified a T-shirt/top at confidence 0.297 (test index 5966), but misclassified a shirt as T-shirt/top at confidence 0.99995 (index 5806). Confidence is a softmax score, not a demonstrated calibration guarantee; small or similar garment outlines can make the examples difficult, although individual causes were not tested.
+\reportfigure{figures/examples_linear_final.png}{Selected Linear correct and incorrect test predictions.}{fig:predictions_linear}
+\reportfigure{figures/examples_mlp_final.png}{Selected MLP correct and incorrect test predictions.}{fig:predictions_mlp}
+\reportfigure{figures/examples_cnn.png}{Selected CNN correct and incorrect test predictions.}{fig:predictions_cnn}
+\reportfigure{figures/examples_rnn.png}{Selected LSTM correct and incorrect test predictions.}{fig:predictions_rnn}
+\reportfigure{figures/examples_transformer.png}{Selected Transformer correct and incorrect test predictions.}{fig:predictions_transformer}

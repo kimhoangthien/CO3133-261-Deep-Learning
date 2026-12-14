@@ -1,7 +1,5 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Document source, version, license, collection/annotation, sample counts, formats, storage, bias and limitations. Use actual verified data.
-\subsection{Dataset Description}
-\label{sec:dataset}
-\pending
-% Fashion-MNIST is the required primary dataset. MNIST may be used for debugging only; CIFAR-10 is optional. Confirm the actual experiment artifacts.
+\subsection{Dataset Description}\label{sec:dataset}
+Fashion-MNIST contains 70,000 grayscale Zalando article images, each with one integer class label; the original release has 60,000 training and 10,000 test images \cite{xiao2017}. Its categories are T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag and Ankle boot. The upstream repository identifies an MIT license \cite{fashionrepo}; this study uses the torchvision distribution of the original benchmark, without a separately recorded dataset version. Table~\ref{tab:data} summarizes the data.
+
+Images are standardized product views at low resolution, so results do not establish performance on varied viewpoints, lighting, backgrounds or populations of garments outside this dataset. The limited image content can obscure fine distinctions between related classes.
 \input{tables/dataset_statistics}

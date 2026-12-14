@@ -1,8 +1,4 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Insert actual EDA figures, counts and observations.
-\subsection{Exploratory Data Analysis}
-\label{sec:eda}
-\pending
-% Required EDA: Class distribution, input size, imbalance and representative samples.
-\figureplaceholder{figures/eda.png}{Exploratory data analysis}{fig:eda}
-\figureplaceholder{figures/samples.png}{Representative dataset samples}{fig:samples}
+\subsection{Exploratory Data Analysis}\label{sec:eda}
+The original training and test sets contain 6,000 and 1,000 images per class respectively. The non-stratified development split has small class-count variation (Figure~\ref{fig:eda}): validation counts range from 555 dresses to 647 pullovers. Images have a single $28\times28$ channel; pixel intensities depict foreground objects against mostly dark backgrounds. Figure~\ref{fig:samples} illustrates the ten categories and the similar silhouettes of shirts, tops, pullovers and coats. Equal test support helps interpret the macro-averaged scores, but does not eliminate class-specific difficulty.
+\reportfigure{figures/eda.png}{Class counts in the actual training, validation and test splits.}{fig:eda}
+\reportfigure{figures/samples.png}{Representative Fashion-MNIST images from the ten classes.}{fig:samples}

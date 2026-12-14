@@ -1,5 +1,2 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Explain flattened pixels, linear logits and cross-entropy; no softmax before CrossEntropyLoss.
-\subsection{Linear / Softmax Classifier}
-\label{sec:linear}
-\pending
+\subsection{Linear Classifier}\label{sec:linear}
+The baseline flattens $x$ to $v\in\mathbb{R}^{784}$ and computes $z=Wv+b$, with $W\in\mathbb{R}^{10\times784}$. It has $784\cdot10+10=7{,}850$ trainable parameters. Its class boundaries are linear in the normalized pixels; the baseline is simple but cannot learn nonlinear feature interactions. Raw logits go directly to PyTorch cross-entropy, which incorporates log-softmax internally \cite{pytorchce}; applying softmax first would change the loss computation.

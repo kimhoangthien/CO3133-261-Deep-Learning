@@ -1,5 +1,4 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Define real-world motivation, research question, prediction unit, input and output, mathematical notation and main difficulties.
-\subsection{Problem Formulation}
-\label{sec:problem}
-\pending
+\subsection{Problem Formulation}\label{sec:problem}
+Image classification assigns a semantic category to an image and provides a controlled setting for studying representation learning. Fashion-MNIST offers a compact common benchmark for comparing architectures, not a production fashion-recognition task. We investigate how five representations affect accuracy, class-level errors and measured computational cost under a shared data and evaluation protocol.
+
+For an image $x\in\mathbb{R}^{1\times28\times28}$ and label $y\in\{0,\ldots,9\}$, a classifier $f_\theta(x)\in\mathbb{R}^{10}$ produces logits and predicts $\hat y=\arg\max_k f_\theta(x)_k$. Each prediction concerns one image. Low resolution and visual overlap between garment categories make the task nontrivial.

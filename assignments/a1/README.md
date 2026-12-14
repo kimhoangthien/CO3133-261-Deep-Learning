@@ -2,11 +2,11 @@
 
 Fashion-MNIST is the primary dataset. All five architectures are implemented and registered: Linear, MLP, CNN, LSTM and Transformer. All five models have full-data evaluations; the results and remaining limitations are documented below. The training split, preprocessing and checkpoint rule are shared. See [AUDIT.md](AUDIT.md) for evidence and historical limitations, and [TASKS.md](TASKS.md) for team responsibilities.
 
-The executed EDA covers class balance, dimensions, samples and leakage checks. The initial historical MLP nonfinite run remains unexplained; subsequent runs use finite-value guards. Report writing, slides and presentation remain pending.
+The executed EDA covers class balance, dimensions, samples and leakage checks. The initial historical MLP nonfinite run remains unexplained; subsequent runs use finite-value guards. Report compilation, visual and team review, slides and presentation remain pending.
 
 ## Report
 
-[HCMUT report skeleton](report/README.md) - writing in progress; not a final report.
+[HCMUT report source](report/README.md) contains the written five-model report. Compilation, visual inspection and team approval remain pending.
 
 ## Full-data reconstruction commands
 

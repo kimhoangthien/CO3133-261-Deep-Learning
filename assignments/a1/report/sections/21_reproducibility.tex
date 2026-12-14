@@ -1,7 +1,25 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Give exact installation (uv), dataset preparation, train/evaluate commands, configs, seed, split, hardware/software, checkpoint access/reconstruction and commit/tag. Link source, report and website.
-\section{Reproducibility}
-\label{sec:reproducibility}
-\pending
-\noindent Repository: \href{https://github.com/kimhoangthien/CO3133-261-Deep-Learning}{CO3133 GitHub repository}\par
-\noindent Assignment page: \href{https://kimhoangthien.github.io/CO3133-261-Deep-Learning/assignments/a1/}{Assignment page on GitHub Pages}\par
+\section{Reproducibility}\label{sec:reproducibility}
+The repository contains source, configs, plots and compact run evidence; checkpoints and full logs are ignored and are not published. The tracked run summaries record source commits and split/checkpoint hashes. To reconstruct the runs from the repository root, install the locked environment and execute the following; Fashion-MNIST downloads automatically if absent. CPU, library versions and background load may affect exact results and timing. These commands train new checkpoints and require substantial compute.
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,breaklines=true]
+uv sync --locked
+uv run python -m src.train --config configs/a1/linear_final.yaml
+uv run python -m src.train --config configs/a1/mlp_final.yaml
+uv run python -m src.train --config configs/a1/cnn.yaml
+uv run python -m src.train --config configs/a1/rnn.yaml
+uv run python -m src.train --config configs/a1/transformer.yaml
+\end{lstlisting}
+Evaluate each checkpoint using its matching config and experiment name; for example:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,breaklines=true]
+uv run python -m src.evaluate --config configs/a1/cnn.yaml --checkpoint checkpoints/a1/cnn/best.pt
+uv run python -m scripts.analyze_a1_predictions --model cnn
+\end{lstlisting}
+Repeat the last two commands for \texttt{linear\_final}, \texttt{mlp\_final}, \texttt{cnn}, \texttt{rnn} and \texttt{transformer}, substituting the matching paths. After all predictions are available, regenerate assets and the executed analysis notebook:
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,breaklines=true]
+uv run python -m scripts.plot_a1_eda
+uv run python -m scripts.plot_a1_audit
+uv run python -m scripts.plot_a1_predictions
+uv run python -m scripts.summarize_a1_results
+uv run python -m scripts.plot_a1_per_class
+uv run python -m scripts.run_a1_error_analysis
+\end{lstlisting}
+The EDA notebook \texttt{assignments/a1/notebooks/eda.ipynb} can be executed with the project kernel. See the \href{https://github.com/kimhoangthien/CO3133-261-Deep-Learning}{repository}, its A1 README and \href{https://kimhoangthien.github.io/CO3133-261-Deep-Learning/assignments/a1/}{assignment website} for detailed commands and provenance.

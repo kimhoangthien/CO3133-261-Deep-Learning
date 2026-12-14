@@ -1,13 +1,2 @@
-\begin{table}[H]
-\centering\small
-\caption{Controlled experimental design}
-\label{tab:design}
-\begin{tabular}{lccc}
-\toprule
-Experiment & Changed factor & Fixed factors & Criterion \\
-\midrule
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small\caption{Architecture comparison design.}\label{tab:design}
+\begin{tabularx}{\linewidth}{lX}\toprule Factor & Treatment \\ \midrule Independent variable & Five architecture families \\ Common controls & Split, seed, preprocessing, optimizer, epoch budget, validation and test protocol \\ Differing factors & Capacity, representation, model-specific dropout and computation \\ Selection and outcomes & First best validation accuracy; held-out accuracy, macro-F1, errors and cost \\ Replication & One run per model; no optional ablation \\ \bottomrule\end{tabularx}\end{table}

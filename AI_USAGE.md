@@ -185,3 +185,7 @@ Codex assisted with the project overview, A1 presentation and responsive CSS usi
 ## A1 experimental follow-up (2026-12-14)
 
 Codex inspected implementations and prior artifacts, fixed the unused CNN dropout configuration, ran model smoke and regression tests, trained and evaluated all five current models and reproduced the historical Linear evaluation, and prepared figures and reproducibility documentation. Students remain responsible for reviewing the evidence, completing remaining experiments and approving all submitted work.
+
+## A1 final report writing (2026-12-14)
+
+Codex (GPT-6) used the user-provided A1 final-report brief to inspect the tracked experiment summaries and implementations, draft the modular report, tables and bibliography, and update report status documentation. The requesting member and responsible reviewer have not been confirmed. Verification: compared report values with `assignments/a1/evidence/` and inspected model sources and primary references; the report build could not run because `latexmk` was unavailable. No student approval or visual PDF review is claimed. Students must review and correct the report and record their verification.

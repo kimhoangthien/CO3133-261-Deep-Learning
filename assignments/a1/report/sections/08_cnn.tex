@@ -1,5 +1,5 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Describe self-designed convolutions, pooling, feature maps and spatial inductive bias.
-\subsection{Convolutional Neural Network}
-\label{sec:cnn}
-\pending
+\subsection{Convolutional Neural Network}\label{sec:cnn}
+The CNN uses two $3\times3$ padded convolutions, ReLU activations and $2\times2$ max pooling, followed by a 128-unit ReLU head, dropout 0.5 and ten logits. Table~\ref{tab:cnnshape} shows the feature shapes; there are 421,642 trainable parameters. Convolution shares filters across spatial locations and builds features from local receptive fields, providing an inductive bias associated with hierarchical spatial feature extraction \cite{lecun1998}. The configured head dropout was applied in the final implementation before these experiments.
+\begin{table}[H]\centering\small\caption{CNN major stages; $B$ is batch size.}\label{tab:cnnshape}
+\begin{tabular}{ll}\toprule Stage & Output shape \\ \midrule
+Input & $B\times1\times28\times28$ \\ Conv 1 + ReLU & $B\times32\times28\times28$ \\ Pool 1 & $B\times32\times14\times14$ \\ Conv 2 + ReLU & $B\times64\times14\times14$ \\ Pool 2 & $B\times64\times7\times7$ \\ Flatten, hidden, logits & $B\times3136$, $B\times128$, $B\times10$ \\ \bottomrule\end{tabular}\end{table}

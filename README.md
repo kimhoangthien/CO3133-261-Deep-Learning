@@ -144,4 +144,4 @@ The website also includes shared and assignment-specific AI disclosure sections.
 
 ## Report skeletons
 
-HCMUT report skeletons are prepared for [A1](assignments/a1/report/README.md), [A2](assignments/a2/report/README.md), and [A3](assignments/a3/report/README.md); writing is in progress. See each report README for ownership and XeLaTeX build and export instructions.
+The [A1 report source](assignments/a1/report/README.md) contains the written study; PDF compilation, visual inspection and team approval remain pending. HCMUT skeletons are also prepared for [A2](assignments/a2/report/README.md) and [A3](assignments/a3/report/README.md). See each report README for XeLaTeX build and export instructions.

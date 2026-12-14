@@ -57,7 +57,9 @@ Students: & Hoàng Thiên Kim - 2352660\\
 {\small\tableofcontents\thispagestyle{fancy}}
 \clearpage
 \noindent\textbf{Official assignment:} Foundations of Deep Learning Pipelines and Architectures\par
-\noindent\textit{Report skeleton. Complete and verify all pending content before submission.}\par
+\begin{abstract}
+This study compares Linear, multilayer perceptron, convolutional, LSTM and Transformer classifiers on Fashion-MNIST under a common seeded split and training protocol. One ten-epoch run per architecture is evaluated on 10,000 held-out images. The CNN achieves 91.62\% accuracy and 0.916139 macro-F1, compared with 84.06\% and 0.839342 for the Linear baseline; the other models achieve 88.15--88.75\% accuracy. The CNN has the largest parameter count and highest measured warmed CPU forward latency in this setup. Confusions between related garments persist across architectures. The results illustrate a dataset-specific performance and cost trade-off, while single-run evaluation and differing model capacities limit causal and general conclusions.
+\end{abstract}
 \section{Problem and Data Description}
 \input{sections/01_problem.tex}
 \input{sections/02_dataset.tex}
@@ -84,7 +86,6 @@ Students: & Hoàng Thiên Kim - 2352660\\
 \input{sections/21_reproducibility.tex}
 \input{sections/22_contributions.tex}
 \input{sections/23_ai_disclosure.tex}
-% When verified citations are added, replace the next line with
-% \bibliographystyle{IEEEtran} and \bibliography{references}.
-\input{references_placeholder}
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

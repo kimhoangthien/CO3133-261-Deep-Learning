@@ -1,7 +1,8 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Insert an end-to-end diagram matching actual implementation: raw data, preprocessing, loader, model, loss, optimization, prediction and evaluation.
-\subsection{Pipeline Overview}
-\label{sec:pipeline}
-\pending
-\figureplaceholder{figures/pipeline.pdf}{End-to-end learning pipeline}{fig:pipeline}
+\subsection{Pipeline Overview}\label{sec:pipeline}
+Figure~\ref{fig:pipeline} summarizes the shared pipeline. Configuration files specify the model, seed, dataset, optimization and output locations. The training program seeds execution, selects an available device, logs epoch metrics and saves the best validation checkpoint. All five runs reported here used CPU. Shared data, optimizer and checkpoint rules support comparison, although architecture-specific size and regularization remain different (Table~\ref{tab:architectures}).
+\begin{figure}[H]\centering\small
+\fbox{Raw data} $\rightarrow$ \fbox{Normalize} $\rightarrow$ \fbox{Dataset / loader} $\rightarrow$ \fbox{Model}\\[1ex]
+$\rightarrow$ \fbox{Logits / loss} $\rightarrow$ \fbox{Adam update} $\rightarrow$ \fbox{Validation / checkpoint} $\rightarrow$ \fbox{Test}
+\caption{Shared training and evaluation pipeline. Optimization uses training batches; the selected checkpoint is evaluated on held-out test data.}\label{fig:pipeline}
+\end{figure}
 \input{tables/model_architectures}

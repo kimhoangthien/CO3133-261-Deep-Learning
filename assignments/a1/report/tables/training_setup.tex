@@ -1,19 +1,2 @@
-\begin{table}[H]
-\centering\small
-\caption{Training configuration}
-\label{tab:setup}
-\begin{tabular}{lc}
-\toprule
-Setting & Value \\
-\midrule
-Seed & 42 \\
-Batch size & 64 \\
-Epochs & 10 \\
-Learning rate & 0.001 \\
-Optimizer & Adam \\
-Scheduler & \missingvalue \\
-Checkpoint rule & Best validation accuracy (first maximum) \\
-Hardware / software & CPU; PyTorch 2.14.0+cpu \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{table}[H]\centering\small\caption{Final-run configuration and recorded environment.}\label{tab:setup}
+\begin{tabularx}{\linewidth}{lX}\toprule Setting & Value \\ \midrule Dataset / split & Fashion-MNIST; 54,000 / 6,000 / 10,000 \\ Seed / batch / epochs & 42 / 64 / 10 \\ Optimizer / learning rate & Adam / 0.001; weight decay 0 \\ Scheduler / early stopping & None / none \\ Regularization & CNN dropout 0.5; Transformer dropout 0.1; other models no dropout \\ Checkpoint & First maximum validation accuracy \\ Best epoch & CNN 9; Linear, MLP, LSTM, Transformer 10 \\ Device / precision & CPU; no mixed precision \\ Training threads & OMP and MKL: 4 each \\ Platform / processor & Windows 11; AMD64 Family 23 Model 96 Stepping 1 \\ Software & Python 3.12.7, PyTorch 2.14.0+cpu, torchvision 0.29.0+cpu \\ \bottomrule\end{tabularx}\end{table}

@@ -1,5 +1,2 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Identify actual recurrent model, image sequence construction, timestep, hidden state and classifier.
-\subsection{LSTM or GRU}
-\label{sec:sequence}
-\pending
+\subsection{Long Short-Term Memory}\label{sec:sequence}
+The recurrent model reads each image as 28 ordered row vectors $x_t\in\mathbb{R}^{28}$. A single LSTM layer with 128 hidden units updates hidden and cell states $(h_t,c_t)=\operatorname{LSTM}(x_t,h_{t-1},c_{t-1})$ using input, forget and output gates \cite{hochreiter1997}. The final hidden state $h_{28}$ feeds a linear ten-class head. The model has 82,186 trainable parameters and no recurrent dropout. This sequential scan models row dependencies but does not use the two-dimensional convolutional locality of the CNN.

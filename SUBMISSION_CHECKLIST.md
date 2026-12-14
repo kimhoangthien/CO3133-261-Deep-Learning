@@ -37,3 +37,8 @@ Evidence status updated 14 December 2026 for A1; A2/A3 remain subject to review.
 - [ ] Complete and review all three [report skeletons](assignments/a1/report/README.md); verify citations, ownership, figures and final PDFs.
 - [ ] Compile independently with XeLaTeX and visually inspect covers, tables, references and page numbering.
 - [ ] Confirm A2/A3 dataset approval and complete outstanding experiments before reporting results.
+
+## A1 written report (14 December 2026)
+
+- [ ] Compile the [A1 report source](assignments/a1/report/README.md) with XeLaTeX and BibTeX, inspect all PDF pages and resolve any layout or reference issues.
+- [ ] Team confirms contributions, AI disclosure, citations and results; complete slides, presentation and course submission.

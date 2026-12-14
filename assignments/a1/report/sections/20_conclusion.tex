@@ -1,5 +1,4 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Discuss data, methods, experiment limitations, generalization, future work and answer the research question.
-\subsection{Limitations and Conclusion}
-\label{sec:conclusion}
-\pending
+\subsection{Limitations and Conclusion}\label{sec:conclusion}
+This comparison is limited to a low-resolution grayscale product-image benchmark, one seed per model and a short fixed training budget. The configurations differ in capacity and regularization, no systematic hyperparameter search or ablation was performed, and the timing protocol does not measure production inference. Historical MLP instability remains unexplained. The reported comparisons cannot establish behavior on real-world imagery or statistical reliability across runs.
+
+Within these conditions, the CNN achieved the highest test accuracy (91.62\%) while the Linear model was smallest and fastest in the recorded forward benchmark. All models retained errors on visually related clothing classes. Repeated seeds, matched-capacity or dropout ablations, calibration analysis and a controlled timing study would test the proposed explanations and trade-offs.

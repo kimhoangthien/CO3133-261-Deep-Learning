@@ -1,9 +1,7 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Report hardware/software, total/trainable parameters, training time, inference timing units/protocol and accuracy-cost trade-offs.
-\subsection{Compute-Cost Analysis}
-\label{sec:compute_analysis}
-% Fit includes validation and checkpoint writes; runs had differing background activity.
-% Forward benchmark: CPU, one thread, batch 64, 10 warm-up and 50 measured batches.
-\figureplaceholder{figures/parameter-counts.png}{Model parameter counts}{fig:parameters}
-\figureplaceholder{figures/training-time.png}{Recorded fit time (not a controlled comparison)}{fig:training_time}
-\figureplaceholder{figures/inference-time.png}{Warmed CPU forward latency}{fig:inference_time}
+\subsection{Compute-Cost Analysis}\label{sec:compute_analysis}
+Table~\ref{tab:comparison} and Figures~\ref{fig:parameters}--\ref{fig:inference_time} report parameter counts, elapsed fit times and warmed CPU forward times. Total and trainable parameter counts coincide. The forward benchmark used a batch of 64, evaluation mode, no gradients, one CPU thread, ten warm-up batches and 50 timed repeated forwards on the same batch; milliseconds are divided by batch size. CPU timing requires no accelerator synchronization. Loading, preprocessing and transfers are excluded, so these values are not end-to-end latency.
+
+Training used four OMP/MKL threads on the recorded Windows CPU environment, but background activity differed between runs. Fit times include validation and checkpoint writes and must not be ranked as controlled hardware benchmarks. The forward timings are specific to this machine and protocol and are not comparable to historical measurements made under other conditions.
+\reportfigure{figures/parameter-counts.png}{Total and trainable parameter counts (equal for these models).}{fig:parameters}
+\reportfigure{figures/training-time.png}{Recorded fit times; background load was not controlled.}{fig:training_time}
+\reportfigure{figures/inference-time.png}{Warmed single-thread CPU forward time per sample.}{fig:inference_time}

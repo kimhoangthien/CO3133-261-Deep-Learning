@@ -1,5 +1,2 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Describe hidden layers, activation, regularization and nonlinear global representation.
-\subsection{Multilayer Perceptron}
-\label{sec:mlp}
-\pending
+\subsection{Multilayer Perceptron}\label{sec:mlp}
+The MLP uses flattened inputs and two fully connected hidden layers: $h_1=\operatorname{ReLU}(W_1v+b_1)$ with 256 units, $h_2=\operatorname{ReLU}(W_2h_1+b_2)$ with 128, and $z=W_3h_2+b_3$ with ten outputs. It has 235,146 trainable parameters and no dropout. Nonlinear activations allow interactions unavailable to the affine baseline, but flattening supplies no explicit spatial locality or weight sharing.

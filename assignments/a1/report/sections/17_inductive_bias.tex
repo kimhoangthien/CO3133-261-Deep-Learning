@@ -1,5 +1,2 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Compare flattened, spatial, recurrent and attention-based representations using actual results. Optional ablation if conducted; not required for A1.
-\subsection{Representation and Inductive Bias}
-\label{sec:inductive_bias}
-\pending
+\subsection{Representation and Inductive Bias}\label{sec:inductive_bias}
+The Linear classifier combines all pixels through fixed affine class scores; MLP nonlinearities enable global interactions without encoding spatial neighborhoods. CNN filters reuse local operations throughout the image; LSTM processes rows in order and compresses them into a final state, while self-attention mixes row-token information across positions. The CNN's leading score is consistent with a useful spatial bias on this dataset, but the experiment does not isolate that cause from capacity or regularization. The recurrent and attention-based models are relatively compact yet do not exceed the CNN here. Class-level differences in Figure~\ref{fig:per_class_f1} and the error matrices motivate targeted follow-up rather than an architecture-wide generalization.

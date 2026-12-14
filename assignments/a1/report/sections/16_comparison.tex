@@ -1,5 +1,2 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Compare performance, parameter counts and speed; explain differences using evidence; evaluate hypotheses and note conclusions that cannot be drawn.
-\subsection{Comparison and Discussion}
-\label{sec:comparison}
-\pending
+\subsection{Comparison and Discussion}\label{sec:comparison}
+All nonlinear models outperform the Linear baseline in these runs. The CNN gains 2.87 percentage points over LSTM and 3.35 over MLP, while using 421,642 parameters versus 82,186 and 235,146. The Transformer obtains 88.15\% with 69,642 parameters. Parameter count alone does not determine measured latency: the CNN's warmed CPU forward pass is slower than the smaller models in this environment. Different widths, dropout and optimization trajectories confound explanations, and a single seed cannot establish a robust ranking.

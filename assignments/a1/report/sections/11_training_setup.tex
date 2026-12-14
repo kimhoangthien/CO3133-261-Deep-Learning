@@ -1,6 +1,5 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Document loss, optimizer, learning rate, batch size, epochs, scheduler, regularization, early stopping, checkpoint criterion, seed, hardware/software, mixed precision and hyperparameter selection. Define accuracy and macro-F1, timing protocol and parameter counts.
-\subsection{Training Setup and Evaluation Protocol}
-\label{sec:training_setup}
-\pending
+\subsection{Training Setup and Evaluation Protocol}\label{sec:training_setup}
+All models minimize mean multiclass cross-entropy using Adam \cite{kingma2015}. For label $y_i$ and logits $z_i$, the loss is $L=-N^{-1}\sum_i\log(\exp z_{i,y_i}/\sum_k\exp z_{i,k})$. Accuracy is $N^{-1}\sum_i\mathbf{1}[\hat y_i=y_i]$. For class $k$, precision $P_k=TP_k/(TP_k+FP_k)$ and recall $R_k=TP_k/(TP_k+FN_k)$ give $F1_k=2P_kR_k/(P_k+R_k)$; macro-F1 is the unweighted mean over ten classes. Zero denominators are handled as zero by the metric implementation.
+
+Parameter count measures stored model complexity; fit time and forward latency measure different aspects of execution, not predictive quality. Fit includes training, validation and checkpoint writes. Latency is measured per sample from repeated forward passes, as detailed in Section~\ref{sec:compute_analysis}. Table~\ref{tab:setup} records the common settings and environment. All parameters were trainable.
 \input{tables/training_setup}

@@ -1,8 +1,5 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Use the verified main runs only. Trace every value to config, split, checkpoint, log/experiment ID and commit. Include mean and SD for multiple runs if feasible.
-\subsection{Quantitative Results}
-\label{sec:quantitative_results}
-\pending
+\subsection{Quantitative Results}\label{sec:quantitative_results}
+Table~\ref{tab:comparison} reports one held-out test evaluation per model. CNN achieved 91.62\% accuracy and 0.916139 macro-F1, 7.56 percentage points above Linear's 84.06\%. LSTM, MLP and Transformer reached 88.75\%, 88.27\% and 88.15\%, respectively. The score differences in Figure~\ref{fig:overall_scores} are descriptive single-run observations, not significance estimates. Figure~\ref{fig:per_class_f1} shows substantial class variation.
 \input{tables/model_comparison}
-\figureplaceholder{figures/model-scores.png}{Accuracy and macro-F1 on the held-out test set}{fig:overall_scores}
-\figureplaceholder{figures/per_class_f1.png}{Per-class F1 on the held-out test set}{fig:per_class_f1}
+\reportfigure{figures/model-scores.png}{Held-out test accuracy and macro-F1 for each architecture.}{fig:overall_scores}
+\reportfigure{figures/per_class_f1.png}{Test-set F1 by class and architecture.}{fig:per_class_f1}

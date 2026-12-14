@@ -1,11 +1,10 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Report confusion matrices, per-class metrics, error groups, frequencies when available, examples, plausible causes and improvement ideas.
-\subsection{Error Analysis}
-\label{sec:error_analysis}
-\pending
-\figureplaceholder{figures/confusion_linear_final.png}{Linear test confusion matrix}{fig:confusion_linear}
-\figureplaceholder{figures/confusion_mlp_final.png}{MLP test confusion matrix}{fig:confusion_mlp}
-\figureplaceholder{figures/confusion_cnn.png}{CNN test confusion matrix}{fig:confusion_cnn}
-\figureplaceholder{figures/confusion_rnn.png}{LSTM test confusion matrix}{fig:confusion_rnn}
-\figureplaceholder{figures/confusion_transformer.png}{Transformer test confusion matrix}{fig:confusion_transformer}
+\subsection{Error Analysis}\label{sec:error_analysis}
+The test confusion matrices in Figures~\ref{fig:confusion_linear}--\ref{fig:confusion_transformer} show errors across all five models. Class precision, recall and F1 are recorded for every class in the accompanying evidence; for example, Linear Shirt precision is 0.6194, recall 0.5420 and F1 0.5781, versus Linear Trouser F1 0.9687. The class-level F1 comparison appears in Figure~\ref{fig:per_class_f1}.
+
+Across all five prediction sets, 403 test images are misclassified by every model. CNN makes 838 errors and correctly classifies 957 images misclassified by Linear; these sets are not complements. Table~\ref{tab:errors} identifies observed CNN confusion groups, example indices and hypotheses for investigation. Similar clothing contours are plausible explanations, not demonstrated causes. All counts are from the 10,000-image held-out set with 1,000 examples per true class.
+\reportfigure{figures/confusion_linear_final.png}{Linear test confusion matrix.}{fig:confusion_linear}
+\reportfigure{figures/confusion_mlp_final.png}{MLP test confusion matrix.}{fig:confusion_mlp}
+\reportfigure{figures/confusion_cnn.png}{CNN test confusion matrix.}{fig:confusion_cnn}
+\reportfigure{figures/confusion_rnn.png}{LSTM test confusion matrix.}{fig:confusion_rnn}
+\reportfigure{figures/confusion_transformer.png}{Transformer test confusion matrix.}{fig:confusion_transformer}
 \input{tables/error_taxonomy}

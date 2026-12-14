@@ -1,6 +1,5 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Present training/validation curves, best epoch, checkpoint, convergence, overfitting/underfitting, training time and implementation issues/fixes.
-\subsection{Training Behavior}
-\label{sec:training_behavior}
-\pending
-\figureplaceholder{figures/learning_curves.png}{Training and validation learning curves}{fig:curves}
+\subsection{Training Behavior}\label{sec:training_behavior}
+Figure~\ref{fig:curves} shows the recorded training and validation losses and accuracies. CNN validation accuracy rose from 0.8662 at epoch 1 to 0.9100 at epoch 5; its first best validation checkpoint was epoch 9. The other models selected epoch 10. Thus several models were still improving at the budget boundary, and the curves alone do not establish convergence. Training and validation curves should be interpreted with dropout active only in training; their gaps do not by themselves prove overfitting or underfitting.
+
+An earlier historical MLP run produced nonfinite values for an unresolved reason. The reported current run is a different, finite two-hidden-layer implementation, with finite-value guards; its result does not explain the historical failure.
+\reportfigure{figures/learning_curves.png}{Training and validation loss and accuracy histories for the five recorded runs.}{fig:curves}

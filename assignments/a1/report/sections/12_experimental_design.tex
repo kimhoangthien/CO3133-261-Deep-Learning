@@ -1,6 +1,3 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: For each experiment: hypothesis, changed factor, fixed factors, evaluation metrics and decision criterion. Use validation for selection and held-out test for final evaluation.
-\subsection{Experimental Design}
-\label{sec:experimental_design}
-\pending
+\subsection{Experimental Design}\label{sec:experimental_design}
+The independent variable is architecture family. We hypothesize that nonlinear models improve on the affine baseline and that spatial structure may benefit the CNN. The same split, preprocessing, seed, batch size, optimizer, learning rate, epoch budget, checkpoint criterion and test metrics are used. Model dimensions, parameter counts and dropout differ; therefore this comparison cannot isolate architecture alone as a causal factor. Each mandatory architecture has one run. No optional ablation or repeated-seed uncertainty study was performed. Table~\ref{tab:design} summarizes the design.
 \input{tables/experimental_design}

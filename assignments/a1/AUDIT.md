@@ -68,3 +68,7 @@ The CNN head now applies its configured dropout; a regression test verifies its 
 Final validation: `uv sync --locked` and `uv run python -m compileall src scripts` passed; `uv run pytest` passed 90 tests and targeted model/training/evaluation tests passed 43. Local HTML links, assets and report input files resolved, and report and website values matched the consolidated CSV. Local HTTP requests returned 200 for the overview, A1 page and sampled assets. Browser and native computer-use services were unavailable, so viewport rendering was not verified. The A1 report build stopped because `latexmk` was absent; XeLaTeX was also not on PATH.
 
 A new `linear_final` full-data run at commit `a44e5c7` removes the historical source-snapshot uncertainty from the current comparison. It selected epoch 10 and reproduced 0.8406 accuracy and 0.839342 macro-F1; its configuration, full history, evaluation and checkpoint hash are in `evidence/linear_final_run.json`. All five warmed benchmarks and the consolidated tables were regenerated after training stopped. The original historical artifacts remain preserved.
+
+## 14 December 2026: report writing
+
+The modular A1 report now contains the five-model narrative, source references and tracked figures. The build was attempted but `latexmk` was unavailable; no compiled or visually inspected PDF is claimed. Team review of attribution and report claims remains outstanding. Earlier audit notes are historical snapshots.

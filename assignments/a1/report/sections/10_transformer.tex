@@ -1,5 +1,6 @@
-% Owner: Verify ownership from A1 TASKS.md and actual contributions
-% TODO: Describe tokens/projection, positional encoding, attention, aggregation and classifier.
-\subsection{Transformer}
-\label{sec:transformer}
-\pending
+\subsection{Transformer Encoder}\label{sec:transformer}
+The implemented model projects each of 28 image rows from 28 to 64 dimensions, prepends a learned classification token and adds sinusoidal positional encodings. Two encoder layers use four attention heads, feed-forward width 128 and dropout 0.1; the encoded classification token passes through layer normalization and a ten-logit head. There are 69,642 trainable parameters. These are row tokens, not image patches.
+
+Following the Transformer attention mechanism \cite{vaswani2017}, each head computes
+\[\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(QK^\top/\sqrt{d_k}\right)V.\]
+It can combine information across row positions without recurrent processing. This image classifier adapts the encoder idea to row tokens; the original work addressed sequence transduction.
