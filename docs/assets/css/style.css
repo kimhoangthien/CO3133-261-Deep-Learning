@@ -62,3 +62,15 @@ nav{gap:.8rem}
 @media(max-width:850px){.assignment-grid{grid-template-columns:minmax(0,1fr)}
 .assignment-grid section{grid-template-rows:auto;grid-row:auto}
 }
+
+/* Keep academic figures and wide tables within the reading column. */
+img{max-width:100%;height:auto}
+figure{max-width:100%;min-width:0;margin:1.5rem 0}
+.academic-figure img{display:block;width:100%;height:auto;object-fit:contain}
+figcaption{margin-top:.5rem;color:#475569;font-size:.9rem}
+.table-wrap{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+th,td{vertical-align:top}
+.assignment-grid section{display:flex;flex-direction:column;gap:.75rem}
+.assignment-grid section>p,.assignment-grid section>ul{margin:0}
+.project-title{font-weight:650;color:#142e42}
+.assignment-grid .milestones{color:#475569}

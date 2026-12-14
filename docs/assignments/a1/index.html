@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 1 | CO3133</title><link rel="stylesheet" href="../../assets/css/style.css?v=4"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 1 | CO3133</title><link rel="stylesheet" href="../../assets/css/style.css?v=15"></head>
 
 
 <body><a class="skip" href="#main">Skip to content</a>
@@ -14,16 +14,9 @@
 </header>
 
 <main id="main" class="wrap">
-<section><h2>Evidence audit — 13 December 2026</h2>
-<p>Five model implementations are integrated, but retained full-data runs were found only for Linear and MLP. The five-model comparison, qualitative analysis, report and presentation remain incomplete.</p>
-<div class="table-wrap"><table><thead><tr><th>Model</th><th>Test accuracy</th><th>Macro-F1</th><th>Parameters</th></tr></thead><tbody><tr><td>Linear</td><td>84.06%</td><td>0.83934</td><td>7,850</td></tr><tr><td>MLP</td><td>87.59%</td><td>0.87549</td><td>101,770</td></tr><tr><td>CNN, LSTM, Transformer</td><td>Not available</td><td>Not available</td><td>Not verified</td></tr></tbody></table></div>
-<p>The two historical runs used the same seeded split and validation checkpoint selection. They are single CPU runs; an earlier MLP attempt produced nonfinite values for an unknown reason. Their checkpoints and raw results are not published here.</p>
-<figure><img src="../../assets/a1/training-curves.png" alt="Linear and MLP training and validation loss and accuracy by epoch"><figcaption>Historical training histories.</figcaption></figure>
-<figure><img src="../../assets/a1/confusion-matrices.png" alt="Test confusion matrices for Linear and MLP"><figcaption>Historical test confusion matrices; rows are true classes.</figcaption></figure>
-<p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/feature/final-audit-website-reports/assignments/a1/AUDIT.md">Audit and outstanding work</a></p></section>
 <h1>Assignment 1: Foundations of Deep Learning Pipelines and Architectures</h1>
 
-<p class="status">Five architectures integrated; final experiments and review open &middot; Updated 13 December 2026</p>
+<p class="project-title">A Comparative Study of Deep Learning Architectures for Fashion-MNIST Classification</p>
 
 <p>Instructor: Lê Thành Sách · <a href="../../index.html#team">G-08</a></p>
 
@@ -38,58 +31,6 @@
 </ul>
 </section>
 
-<section id="contributions">
-<h2 id="contributions-heading">Group Members &amp; Contributions</h2>
-
-<div class="table-wrap" role="region" aria-labelledby="contributions-heading" tabindex="0">
-<table aria-labelledby="contributions-heading">
-<thead>
-<tr>
-<th scope="col">Member</th>
-<th scope="col">Student ID</th>
-<th scope="col">Main Role</th>
-<th scope="col">M1 Draft Responsibilities</th>
-<th scope="col">M2 Final Responsibilities</th>
-<th scope="col">Report / Website / Presentation</th>
-<th scope="col">Verification / Review</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Hoàng Thiên Kim</th>
-<td>2352660</td>
-<td>Data &amp; Reproducibility: Data Pipeline, EDA, Linear, LSTM/GRU, Reproducibility</td>
-<td>A1-002: Fashion-MNIST and deterministic splits; A1-003: EDA; A1-004: Linear. Dataset metadata, relevant configuration and seed consistency.</td>
-<td>LSTM/GRU, image-to-sequence representation, representation / inductive-bias analysis, final reproducibility audit.</td>
-<td>Shared M1 documentation; report / slides / presentation allocation to be agreed.</td>
-<td>Data/split and seed reproducibility; shared integration and final QA.</td>
-</tr>
-<tr>
-<th scope="row">Phạm Hồ Minh Khoa</th>
-<td>2352585</td>
-<td>Training &amp; CNN Models: Training Pipeline, MLP, CNN, Training Analysis</td>
-<td>A1-005: shared training/validation, loss/accuracy, optimizer/criterion and best checkpoints; A1-006: MLP.</td>
-<td>CNN, CNN tuning, training behavior, training-time and parameter comparison.</td>
-<td>Shared M1 documentation; report / slides / presentation allocation to be agreed.</td>
-<td>Training and checkpoint flow; shared integration and final QA.</td>
-</tr>
-<tr>
-<th scope="row">Antoine Ansou Wu</th>
-<td>2660057</td>
-<td>Evaluation &amp; Transformer: Evaluation, Transformer, Testing, Error Analysis</td>
-<td>A1-007: accuracy, macro-F1, parameter count, basic inference timing; A1-008: data/model/loss/optimizer, training smoke and checkpoint tests.</td>
-<td>Transformer, evaluation, confusion matrix, correct/incorrect examples, difficult cases, error taxonomy and qualitative analysis.</td>
-<td>Shared M1 documentation; report / slides / presentation allocation to be agreed.</td>
-<td>Evaluation and test coverage; coordinate training tests with Khoa; shared final QA.</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>These are assigned responsibilities, not claims of completion. Shared tasks: A1-001 interfaces, A1-009 integration, A1-010 Linear + MLP verification, A1-011 page/documentation, and A1-012 final QA/submission preparation. See the <a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/dev/assignments/a1/TASKS.md">operational task plan</a>.</p>
-<p>M1 schedule: 17–18 Sep interface agreement; 18–20 Sep parallel foundations; 21 Sep integration; 21–22 Sep verification/documentation; 23 Sep submission. M1 requires EDA, Dataset/DataLoader, training/validation, Linear and MLP. CNN is optional; LSTM/GRU and Transformer are required for Final.</p>
-</section>
-
 <section>
 <h2>Problem Statement</h2>
 
@@ -98,71 +39,38 @@
 
 <section>
 <h2>Dataset Description and EDA</h2>
-
-<p>Fashion-MNIST uses 54,000 training, 6,000 validation and 10,000 official test images with seed 42. The local integration review executed all 11 EDA code cells without errors: training classes contain 5,353&ndash;5,445 images, validation classes 555&ndash;647, and test classes exactly 1,000 each. Images have shape [1, 28, 28] and normalize to [-1, 1]. The executed notebook and figures are local ignored artifacts; findings still need incorporation into the submitted notebook/report.</p>
+<p>Fashion-MNIST contains 70,000 grayscale images across ten clothing classes. Each image has shape 1 &times; 28 &times; 28. In the executed EDA, training class counts range from 5,353 to 5,445 and validation counts from 555 to 647; the official test set has 1,000 images per class.</p>
 </section>
-
 <section>
-<h2>Methodology</h2>
-
-<p>Linear flattens each image into 784 features and maps them to ten raw logits. MLP uses 784 &rarr; 128 &rarr; 10 with ReLU after the hidden layer and no dropout. CNN uses convolutions and pooling; LSTM processes image rows; Transformer uses projected row tokens and attention. All are registered, but full experimental evidence for the latter three remains outstanding.</p>
+<h2>Data Splitting and Preprocessing</h2>
+<p>The official 60,000-image training set is split randomly into 54,000 training and 6,000 validation images with seed 42; the official 10,000-image test set is held out. The split is not stratified. Images are normalized with mean and standard deviation 0.5; no augmentation is used.</p>
 </section>
-
+<section>
+<h2>Methodology and Model Architectures</h2>
+<p>A shared PyTorch pipeline evaluates five architectures. Linear maps 784 flattened pixels to ten logits. The MLP adds a 128-unit ReLU hidden layer. The CNN uses convolutions and pooling; the LSTM processes image rows as a sequence; and the Transformer uses projected row tokens, position information and attention. The latter three require full experiments before their performance can be compared.</p>
+</section>
 <section>
 <h2>Experimental Setup</h2>
-
-<p>Default configuration: seed 42, 10% validation split, batch size 64, Adam, learning rate 0.001, 10 epochs. Normalize with fixed mean 0.5 and standard deviation 0.5. Both recorded full-data CPU runs used this protocol for ten epochs with no sample limit, identical split hashes, and checkpoint selection by best validation accuracy (epoch 10 for both).</p>
+<p>The two historical full-data runs used seed 42, batch size 64, Adam at 0.001, and ten epochs on CPU. The checkpoint with the best validation accuracy was selected (epoch 10 for both). Accuracy and macro-F1 are measured on the held-out test set.</p>
 </section>
-
 <section>
-<h2>Results</h2>
-
-<p>Recorded local full-data results, reviewed on 23 September 2026:</p>
-<div class="table-wrap"><table><caption>Fashion-MNIST official test set: 10,000 images</caption><thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th><th scope="col">Parameters</th></tr></thead><tbody><tr><th scope="row">Linear</th><td>84.06%</td><td>0.83934</td><td>7,850</td></tr><tr><th scope="row">MLP</th><td>87.59%</td><td>0.87549</td><td>101,770</td></tr></tbody></table></div>
-<p>Source: local <code>results/a1/{linear,mlp}/evaluation.json</code> and the integration review. These generated artifacts are ignored by Git and must be included through the submission channel. This is a single-seed baseline comparison; remaining architectures and final analysis are pending.</p>
+<h2>Training Behavior</h2>
+<p>These histories show the available Linear and MLP runs. Further runs are needed to compare convergence across all architectures.</p>
+<figure class="academic-figure"><img src="../../assets/a1/training-curves.png" alt="Linear and MLP training and validation loss and accuracy by epoch"><figcaption>Training and validation histories for the two recorded runs.</figcaption></figure>
 </section>
-
 <section>
-<h2>Comparison and Discussion</h2>
-
-<p>Representation and inductive-bias analysis will follow the controlled experiments.</p>
+<h2>Quantitative Results</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Model results"><table><caption>Fashion-MNIST test set (10,000 images); one historical run per available model</caption><thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th><th scope="col">Parameters</th></tr></thead><tbody><tr><th scope="row">Linear</th><td>84.06%</td><td>0.83934</td><td>7,850</td></tr><tr><th scope="row">MLP</th><td>87.59%</td><td>0.87549</td><td>101,770</td></tr><tr><th scope="row">CNN</th><td>Pending</td><td>Pending</td><td>Pending</td></tr><tr><th scope="row">LSTM</th><td>Pending</td><td>Pending</td><td>Pending</td></tr><tr><th scope="row">Transformer</th><td>Pending</td><td>Pending</td><td>Pending</td></tr></tbody></table></div>
+<p>Values come from the retained local evaluation files; the full five-model comparison is not yet available.</p>
 </section>
-
-<section>
-<h2>Error Analysis</h2>
-
-<p>Confusion matrices and correct/incorrect prediction examples will be discussed after experiments.</p>
-</section>
-
-<section>
-<h2>Limitations and Conclusion</h2>
-
-<p>The integration review records 34 passing tests and successful real-data smoke checks for both models. However, the first full MLP attempt produced NaN losses and nonfinite checkpoint weights for an unresolved reason. Finite-value guards now reject invalid training/evaluation, and subsequent full runs succeeded. M1 submission readiness remains blocked by that investigation; team sign-off and final documentation are also pending.</p>
-</section>
-
-<section>
-<h2>Source Code</h2>
-
-<p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning">Group Repository</a></p>
-</section>
-
-<section>
-<h2>Checkpoint Reconstruction</h2>
-
-<p>Run <code>uv sync --locked</code>, then <code>uv run python -m src.train --config configs/a1/linear.yaml</code> from the repository root. The best validation checkpoint is written to <code>checkpoints/a1/linear/best.pt</code>. No final checkpoint is published yet.</p>
-</section>
-
-<section>
-<h2>Report / Slides</h2>
-
-<p>To be added after the work is completed.</p>
-</section>
-
-<section>
-<h2>YouTube Presentation</h2>
-
-<p>To be added after the work is completed.</p>
-</section>
+<section><h2>Qualitative Results</h2><p>Representative correct and incorrect predictions are pending.</p></section>
+<section><h2>Model Comparison and Discussion</h2><p>In these individual runs the MLP exceeds the Linear baseline on both reported metrics. Multiple seeds and completed experiments are needed before drawing broader conclusions about architecture.</p></section>
+<section><h2>Error Analysis</h2><p>The matrices show test-set errors for the available models; a class-level error analysis and prediction examples remain to be completed.</p>
+<figure class="academic-figure"><img src="../../assets/a1/confusion-matrices.png" alt="Test confusion matrices for Linear and MLP"><figcaption>Test confusion matrices; rows are true classes.</figcaption></figure></section>
+<section><h2>Compute-Cost Analysis</h2><p>The Linear and MLP runs took 192.199 and 171.455 seconds to train respectively, including validation and checkpoint writes. Their measured forward-pass inference times were 0.003811 and 0.006577 milliseconds per sample. These single, unwarmed CPU measurements are insufficient for a reliable speed ranking; parameter counts appear in the results table.</p></section>
+<section><h2>Limitations and Conclusion</h2><p>Only two full-data runs are currently evidenced. The first MLP attempt produced nonfinite values for an unresolved reason; subsequent runs succeeded. Further experiments, independent reproduction and analysis are needed before final conclusions.</p></section>
+<section><h2>Reproducibility</h2><p>The recorded results and checkpoints are local ignored artifacts and are not published. From the repository root, run <code>uv sync --locked</code> and <code>uv run python -m src.train --config configs/a1/linear.yaml</code> to reconstruct a Linear checkpoint; the MLP configuration is <code>configs/a1/mlp.yaml</code>. Reproduction and provenance review remain necessary.</p></section>
+<section><h2>Deliverables</h2><ul><li><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning">Source code repository</a></li><li><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/tree/dev/assignments/a1/report">Report source skeleton</a> &mdash; writing in progress; final report pending.</li><li>Slides and YouTube presentation: pending.</li><li>Checkpoints: unpublished; reconstruction instructions are above.</li></ul></section>
 
 <section>
 <h2>AI Usage Disclosure</h2>
@@ -170,7 +78,7 @@
 <p>Codex assisted with initialization and the current documentation update. Commit history also attributes test coverage and ignore-rule changes to Claude Opus 5. Other implementation and integration-review AI provenance requires team confirmation. See the AI log for evidence and pending reviewer fields.</p>
 <p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/main/AI_USAGE.md">View details →</a></p>
 </section>
-<section><h2>Report skeleton</h2><p>Report Skeleton Prepared ? Writing in Progress. <a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/tree/feature/final-audit-website-reports/assignments/a1/report">View report sources</a>.</p></section>
+
 </main>
 
 <footer>

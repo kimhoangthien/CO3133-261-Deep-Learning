@@ -177,3 +177,7 @@ member without evidence.
 ## Report skeleton integration (2026-12-13)
 
 Codex assisted with importing supplied HCMUT report sources, preparing verified A1 evidence, scripts and documentation. Students must review all content, contributions, citations and resulting reports.
+
+## Website refinement (2026-12-14)
+
+Codex assisted with the project overview, A1 presentation and responsive CSS using existing repository evidence. The team remains responsible for reviewing the content, experimental claims and final deliverables.
