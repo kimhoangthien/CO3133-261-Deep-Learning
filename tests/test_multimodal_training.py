@@ -1,6 +1,9 @@
 import pytest
 import torch
+import logging
 from torch import nn
+from src.core.checkpoint import load_checkpoint
+from src.tasks.multimodal import trainer
 from src.models.a2.simple_cnn import SimpleCNN
 from src.models.a3.multimodal_classifier import MultimodalClassifier
 from src.tasks.multimodal.trainer import train_one_epoch
@@ -42,3 +45,33 @@ def test_cnn_optimizer_step():
     loss=nn.CrossEntropyLoss()(model(torch.randn(2,3,32,32)), torch.tensor([0,1]))
     loss.backward(); opt.step()
     assert not torch.equal(before, model.classifier.weight)
+
+
+def test_fit_restores_first_best_validation_epoch(tmp_path, monkeypatch):
+    model = MultimodalClassifier("text_only", 2, 6, 5, 8, text_encoder=Text())
+    batch = {"input_ids": torch.tensor([[1, 2], [3, 4]]),
+             "attention_mask": torch.ones(2, 2, dtype=torch.long),
+             "label": torch.tensor([0, 1])}
+    bundle = {"loaders": {"train": [batch], "val": [batch]},
+              "metadata": {"num_classes": 2}}
+    config = {"assignment": "a3", "experiment_name": "checkpoint_test",
+              "training": {"epochs": 4, "learning_rate": 0.01},
+              "checkpoint": {"root": str(tmp_path / "checkpoints")},
+              "results": {"root": str(tmp_path / "results")}}
+    scores = iter([0.5, 1.0, 1.0, 0.0])
+    states = []
+
+    def controlled_validation(model, *args, **kwargs):
+        states.append({key: value.detach().clone() for key, value in model.state_dict().items()})
+        return {"accuracy": next(scores), "loss": 1 / len(states)}
+
+    monkeypatch.setattr(trainer, "evaluate", controlled_validation)
+    result = trainer.fit(model, bundle, config, "cpu", logging.getLogger(__name__))
+    final_weight = model.head.weight.detach().clone()
+    checkpoint = load_checkpoint(result["checkpoint"], model)
+    assert checkpoint["epoch"] == 2
+    assert checkpoint["best_metric"] == result["best_validation_accuracy"] == 1.0
+    assert not torch.equal(final_weight, model.head.weight)
+    for key, value in model.state_dict().items():
+        assert torch.equal(value, states[1][key])
+    assert all(state["step"].item() == 2 for state in checkpoint["optimizer_state"]["state"].values())
