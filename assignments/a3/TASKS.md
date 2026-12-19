@@ -1,6 +1,6 @@
 # A3 task board
 
-Approval status: Pending. No experiments are claimed complete. Existing model code is a foundation to review, not a final submission. The local mirror has no verified class labels; source/version/license, mapping, extracted-image integrity and approval remain unresolved. Do not infer labels from captions or undocumented filenames.
+The team confirmed RSICD dataset approval for A3. The training manifest uses source-mapped scene labels. License and semantic pair review remain separate checks.
 
 Status vocabulary: **FOUNDATION IMPLEMENTED**, **REVIEW REQUIRED**, **PARTIAL**, **BLOCKED**, **NOT STARTED**, **COMPLETED**. A synthetic test does not by itself complete an assignment task.
 
@@ -649,8 +649,8 @@ Explain why multimodal performance improves or fails to improve.
 
 ## Final Deliverables and Handbook Checks
 
-- Dataset Proposal and approval: **Pending**. Verify source, version and usage terms. Classification requires at least five classes and 5,000 training samples for A2, and approximately 5,000 aligned pairs for A3, unless an exception is approved; verify against the official handbook and proposal.
+- RSICD dataset approval for A3 is confirmed. Record source, version and usage terms in the proposal.
 - Complete EDA, leakage-aware split, metrics (accuracy and macro-F1), quantitative/qualitative evaluation, errors, compute analysis and reproduction. A2 needs a simple baseline, pretrained model and controlled experiment. A3 needs genuine modality alignment, pair quality, missing modalities, text length, unimodal baselines, simple/improved fusion, controlled ablation and modality support/conflict analysis.
-- Deliver assignment page, source, approved proposal, report, slides, video, checkpoints or reconstruction instructions, accurate AI disclosure and LMS submission. No approval, results or submission are claimed.
+- Deliver assignment page, source, approved proposal, report, slides, video, checkpoints or reconstruction instructions, accurate AI disclosure and LMS submission.
 
 **Report ownership:** Kim ? data, alignment, EDA, tokenization, image encoder/baseline and reproduction; Khoa ? text encoder/baseline, training, setup and training cost; Antoine ? fusion, comparison, ablation, support/conflict, errors and inference cost; all ? discussion, limitations, conclusion, slides and video.

@@ -50,4 +50,4 @@ From the repository root, run `powershell -NoProfile -ExecutionPolicy Bypass -Fi
 
 Training cost is Khoa?s responsibility; inference cost is Antoine?s. Quantitative results and experimental conclusions remain pending. RSICD proposal approval and license remain unverified; see the A2 dataset provenance documentation for verified counts and split.
 
-The split table uses the image-level counts and 31 source classes documented in the A2 data audit. Dataset approval, license and semantic image-caption alignment remain pending; check the A2 audit before interpreting the counts. No experimental results are claimed.
+The team confirmed RSICD dataset approval for A3. The split table uses the image-level counts and 31 source classes documented in the A2 data audit. License and semantic alignment review remain open.
