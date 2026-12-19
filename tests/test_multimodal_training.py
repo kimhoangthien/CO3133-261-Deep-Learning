@@ -117,3 +117,45 @@ def test_prediction_export_rejects_duplicate_ids(tmp_path):
     with pytest.raises(ValueError, match="unique"):
         evaluate_bundle(model, bundle, config, "cpu")
     assert not (tmp_path / "a3/example/predictions.csv").exists()
+
+
+@pytest.mark.parametrize("mode", ["concat", "gated"])
+@pytest.mark.parametrize("freeze", [False, True])
+def test_fusion_optimizer_uses_backbone_and_head_rates(mode, freeze):
+    from src.models.a3.image_encoder import ImageEncoder
+    from src.models.a3.text_encoder import TextEncoder
+    from types import SimpleNamespace
+
+    class TinyBackbone(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.config = SimpleNamespace(hidden_size=5)
+            self.embedding = nn.Embedding(12, 5)
+
+        def forward(self, input_ids, attention_mask):
+            return SimpleNamespace(last_hidden_state=self.embedding(input_ids))
+
+    image = ImageEncoder(6, pretrained=False, freeze_backbone=freeze)
+    text = TextEncoder(5, freeze_backbone=freeze, backbone=TinyBackbone())
+    model = MultimodalClassifier(mode, 7, 6, 5, 8, image, text)
+    settings = {"learning_rate": 0.001, "text_backbone_learning_rate": 0.00002,
+                "image_backbone_learning_rate": 0.0001}
+    optimizer = trainer.build_optimizer(model, settings)
+    rates = {id(p): group["lr"] for group in optimizer.param_groups for p in group["params"]}
+    for name, parameter in model.named_parameters():
+        if not parameter.requires_grad:
+            assert id(parameter) not in rates
+        elif name.startswith("text_encoder.backbone."):
+            assert rates[id(parameter)] == pytest.approx(0.00002)
+        elif name.startswith("image_encoder.features.backbone."):
+            assert rates[id(parameter)] == pytest.approx(0.0001)
+        else:
+            assert rates[id(parameter)] == pytest.approx(0.001)
+    assert len(rates) == sum(p.requires_grad for p in model.parameters())
+
+
+def test_optimizer_rejects_unmatched_backbone_configuration():
+    model = MultimodalClassifier("text_only", 2, 6, 5, 8, text_encoder=Text())
+    with pytest.raises(ValueError, match="Configured backbone not found"):
+        trainer.build_optimizer(model, {"learning_rate": 0.001,
+                                        "text_backbone_learning_rate": 0.00002})
