@@ -20,3 +20,16 @@ and targets, plus per-class metrics and trainable parameter counts. Experiment
 name and seed are in config. Record training time from training.json. The
 caption-overlap audit and semantic pair-quality review remain important for
 interpretation.
+
+## Fusion optimizer settings
+
+Both fusion configurations use Adam with the same three learning rates:
+`2e-5` for the pretrained DistilBERT backbone, `1e-4` for the pretrained
+ResNet18 backbone, and `1e-3` for the randomly initialized image and text
+projection layers and the fusion classification head. The smaller backbone
+rates limit updates to pretrained representations, while the new layers can
+learn more quickly. These are starting settings, not tuned optimal values.
+Frozen backbone parameters are omitted from the optimizer. The text-only
+configuration keeps its existing single learning rate and checkpoint behavior.
+Antoine should use the same settings for concat and gated runs, record any
+changes, and compare choices on validation data rather than the test set.
