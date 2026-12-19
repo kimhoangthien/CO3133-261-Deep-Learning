@@ -1,6 +1,5 @@
 import pytest
 import torch
-import logging
 from torch import nn
 from src.core.checkpoint import load_checkpoint
 from src.tasks.multimodal import trainer
@@ -48,6 +47,8 @@ def test_cnn_optimizer_step():
 
 
 def test_fit_restores_first_best_validation_epoch(tmp_path, monkeypatch):
+    import json
+    from unittest.mock import Mock
     model = MultimodalClassifier("text_only", 2, 6, 5, 8, text_encoder=Text())
     batch = {"input_ids": torch.tensor([[1, 2], [3, 4]]),
              "attention_mask": torch.ones(2, 2, dtype=torch.long),
@@ -59,18 +60,24 @@ def test_fit_restores_first_best_validation_epoch(tmp_path, monkeypatch):
               "checkpoint": {"root": str(tmp_path / "checkpoints")},
               "results": {"root": str(tmp_path / "results")}}
     scores = iter([0.5, 1.0, 1.0, 0.0])
+    f1_scores = iter([0.4, 0.6, 0.9, 0.2])
     states = []
 
     def controlled_validation(model, *args, **kwargs):
         states.append({key: value.detach().clone() for key, value in model.state_dict().items()})
-        return {"accuracy": next(scores), "loss": 1 / len(states)}
+        return {"accuracy": next(scores), "macro_f1": next(f1_scores), "loss": 1 / len(states)}
 
     monkeypatch.setattr(trainer, "evaluate", controlled_validation)
-    result = trainer.fit(model, bundle, config, "cpu", logging.getLogger(__name__))
+    logger = Mock()
+    result = trainer.fit(model, bundle, config, "cpu", logger)
     final_weight = model.head.weight.detach().clone()
     checkpoint = load_checkpoint(result["checkpoint"], model)
     assert checkpoint["epoch"] == 2
     assert checkpoint["best_metric"] == result["best_validation_accuracy"] == 1.0
+    assert [row["val_macro_f1"] for row in result["history"]] == [0.4, 0.6, 0.9, 0.2]
+    saved_history = json.loads((tmp_path / "results/a3/checkpoint_test/training.json").read_text())["history"]
+    assert saved_history == result["history"]
+    assert [call.args[2]["val_macro_f1"] for call in logger.info.call_args_list] == [0.4, 0.6, 0.9, 0.2]
     assert not torch.equal(final_weight, model.head.weight)
     for key, value in model.state_dict().items():
         assert torch.equal(value, states[1][key])
