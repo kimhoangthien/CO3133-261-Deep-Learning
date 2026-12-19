@@ -75,3 +75,45 @@ def test_fit_restores_first_best_validation_epoch(tmp_path, monkeypatch):
     for key, value in model.state_dict().items():
         assert torch.equal(value, states[1][key])
     assert all(state["step"].item() == 2 for state in checkpoint["optimizer_state"]["state"].values())
+
+
+def test_prediction_export_preserves_ids_with_shuffled_batches(tmp_path):
+    import csv
+    from src.tasks.multimodal.evaluator import evaluate_bundle
+
+    model = MultimodalClassifier("text_only", 2, 6, 5, 8, text_encoder=Text())
+    batch = {"input_ids": torch.tensor([[1, 2], [3, 4]]),
+             "attention_mask": torch.ones(2, 2, dtype=torch.long),
+             "label": torch.tensor([1, 0]),
+             "image_id": ["image-b", "image-a"], "caption_id": ["b:0", "a:0"]}
+    bundle = {"loaders": {"test": [batch]},
+              "metadata": {"num_classes": 2, "class_names": ["a", "b"]}}
+    config = {"assignment": "a3", "experiment_name": "example",
+              "results": {"root": str(tmp_path)}}
+    result = evaluate_bundle(model, bundle, config, "cpu")
+    with (tmp_path / "a3/example/predictions.csv").open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert [(r["image_id"], r["caption_id"], int(r["y_true"])) for r in rows] == [
+        ("image-b", "b:0", 1), ("image-a", "a:0", 0)]
+    assert all(0 <= float(r["confidence"]) <= 1 and r["model_name"] == "text_only" for r in rows)
+    with (tmp_path / "a3/example/per_class_metrics.csv").open(newline="") as handle:
+        classes = list(csv.DictReader(handle))
+    assert sum(int(row["support"]) for row in classes) == result["num_samples"] == 2
+    assert result["num_trainable_parameters"] > 0
+
+
+def test_prediction_export_rejects_duplicate_ids(tmp_path):
+    from src.tasks.multimodal.evaluator import evaluate_bundle
+
+    model = MultimodalClassifier("text_only", 2, 6, 5, 8, text_encoder=Text())
+    batch = {"input_ids": torch.ones(2, 2, dtype=torch.long),
+             "attention_mask": torch.ones(2, 2, dtype=torch.long),
+             "label": torch.tensor([0, 1]), "image_id": ["same", "same"],
+             "caption_id": ["same:0", "same:0"]}
+    bundle = {"loaders": {"test": [batch]},
+              "metadata": {"num_classes": 2, "class_names": ["a", "b"]}}
+    config = {"assignment": "a3", "experiment_name": "example",
+              "results": {"root": str(tmp_path)}}
+    with pytest.raises(ValueError, match="unique"):
+        evaluate_bundle(model, bundle, config, "cpu")
+    assert not (tmp_path / "a3/example/predictions.csv").exists()
