@@ -1028,10 +1028,10 @@
       ]
     ],
     "num_parameters": 66567711,
-    "inference_seconds": 32.21097480000208,
-    "inference_ms_per_sample": 29.470242268986347,
+    "inference_seconds": 0.9920995730000186,
+    "inference_ms_per_sample": 0.90768487923149,
     "num_samples": 1093,
-    "loss": 0.5939431169768157,
+    "loss": 0.593943088946818,
     "predictions": [
       30,
       30,
@@ -3221,8 +3221,7 @@
       29,
       29,
       29
-    ],
-    "num_trainable_parameters": 66567711
+    ]
   },
   "config": {
     "assignment": "a3",
@@ -3235,8 +3234,8 @@
       "name": "rsicd",
       "num_workers": 0
     },
-    "device": "auto",
-    "experiment_name": "text_only",
+    "device": "cuda",
+    "experiment_name": "text_only_macro_f1",
     "logging": {
       "root": "logs"
     },
@@ -3316,7 +3315,7 @@
     "tokenizer": "distilbert/distilbert-base-uncased",
     "max_length": 64
   },
-  "checkpoint": "checkpoints/a3/text_only/best.pt",
+  "checkpoint": "/kaggle/working/rsicd-project/checkpoints/a3/text_only_macro_f1/best.pt",
   "checkpoint_epoch": 7,
-  "device": "cpu"
+  "device": "cuda"
 }

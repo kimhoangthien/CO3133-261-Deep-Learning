@@ -1,7 +1,7 @@
 # A3 text-only baseline
 
-The text-only model was trained on Kaggle using a Tesla T4 and evaluated on
-the held-out test split locally on CPU. The training run used the shared
+The text-only model was trained and evaluated on the held-out test split on
+Kaggle using a Tesla T4. The training run used the shared
 image-level RSICD manifest (SHA-256
 `77271203e0e09d299b120cc40785b8ca9c942b46e9cfc04308eae5e2ba11b91a`),
 the first source caption for each image, seed 42, and 31 scene classes.
@@ -12,14 +12,14 @@ classification head. The tokenizer uses a maximum length of 64. Training used
 batch size 32, Adam, a learning rate of 0.00002, weight decay 0 and a single
 cross-entropy classification loss with no auxiliary losses. The model has
 66,567,711 total and trainable parameters. The training loop, including
-validation and checkpoint writing, took 291.15 seconds for 10 epochs.
+validation and checkpoint writing, took 324.99 seconds for 10 epochs.
 
 The checkpoint was selected by highest validation accuracy, with the first
 epoch kept on a tie. Epoch 7 achieved 84.46% validation accuracy. Validation
 loss was lowest at epoch 2. On the test split, the selected checkpoint achieved
-**86.37% accuracy** and **85.57% macro-F1**. Local CPU inference time was
-32.21 seconds for 1,093 samples (29.47 ms per sample), measured over model
-forward passes only. It is not directly comparable with GPU training time.
+**86.37% accuracy** and **85.57% macro-F1**. Inference time was
+0.99 seconds for 1,093 samples (0.91 ms per sample) on GPU, measured over
+model forward passes only. Timing depends on hardware and measurement protocol.
 
 Local outputs:
 
@@ -32,6 +32,10 @@ The predictions include stable image and caption IDs, target, prediction,
 confidence and model mode. The evaluation verifies the checkpoint config and
 dataset metadata before running. The downloaded checkpoint should be backed up
 and shared through an appropriate external storage location.
+The archived files retain the original experiment name `text_only_macro_f1`
+and original checkpoint path in their metadata, although they are stored locally
+under `text_only`. Run evaluation with an explicit local checkpoint path; the
+config's experiment name directs any new outputs to `text_only_macro_f1`.
 
 ## Caption-label overlap
 
