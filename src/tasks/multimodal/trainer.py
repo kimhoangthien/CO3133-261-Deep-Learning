@@ -84,7 +84,8 @@ def fit(model, bundle, config, device, logger):
         val = evaluate(model, bundle["loaders"]["val"], device, bundle["metadata"]["num_classes"],
                        criterion, collect_predictions=False)
         history.append({"epoch": epoch, "train_loss": train["loss"], "train_accuracy": train["accuracy"],
-                        "val_loss": val["loss"], "val_accuracy": val["accuracy"]})
+                        "val_loss": val["loss"], "val_accuracy": val["accuracy"],
+                        "val_macro_f1": val["macro_f1"]})
         logger.info("Epoch %s: %s", epoch, history[-1])
         if val["accuracy"] > best:
             best = val["accuracy"]
