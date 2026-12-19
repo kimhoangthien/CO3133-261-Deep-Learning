@@ -1,0 +1,170 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.348153144946927,
+      "train_accuracy": 0.754980535836959,
+      "val_loss": 0.7163513471701027,
+      "val_accuracy": 0.8327239488117002
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.36837309719032846,
+      "train_accuracy": 0.927524616441493,
+      "val_loss": 0.6671608069697071,
+      "val_accuracy": 0.8409506398537477
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.2533782434357381,
+      "train_accuracy": 0.9475612548660408,
+      "val_loss": 0.6714452146612094,
+      "val_accuracy": 0.8354661791590493
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.19514237687193012,
+      "train_accuracy": 0.9569498511564003,
+      "val_loss": 0.6898857130646924,
+      "val_accuracy": 0.8336380255941499
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.14967077748881125,
+      "train_accuracy": 0.9677123883673002,
+      "val_loss": 0.7352387949524676,
+      "val_accuracy": 0.8281535648994516
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.12255107099584892,
+      "train_accuracy": 0.9718342111289214,
+      "val_loss": 0.7033744626550832,
+      "val_accuracy": 0.8409506398537477
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0953513624034404,
+      "train_accuracy": 0.9795053812686054,
+      "val_loss": 0.7252526460062215,
+      "val_accuracy": 0.8446069469835467
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.07858454607186559,
+      "train_accuracy": 0.9817952828028395,
+      "val_loss": 0.7649107404339248,
+      "val_accuracy": 0.8372943327239488
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.06230941865501918,
+      "train_accuracy": 0.984314174490497,
+      "val_loss": 0.7765159358490101,
+      "val_accuracy": 0.840036563071298
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.05007386577763696,
+      "train_accuracy": 0.9872910464850011,
+      "val_loss": 0.8232226733533731,
+      "val_accuracy": 0.8363802559414991
+    }
+  ],
+  "training_seconds": 291.149080032,
+  "best_validation_accuracy": 0.8446069469835467,
+  "checkpoint": "checkpoints/a3/text_only/best.pt",
+  "config": {
+    "assignment": "a3",
+    "checkpoint": {
+      "root": "checkpoints"
+    },
+    "dataset": {
+      "batch_size": 32,
+      "max_length": 64,
+      "name": "rsicd",
+      "num_workers": 0
+    },
+    "device": "cuda",
+    "experiment_name": "text_only",
+    "logging": {
+      "root": "logs"
+    },
+    "model": {
+      "name": "text_only",
+      "parameters": {
+        "text_model": "distilbert/distilbert-base-uncased",
+        "image_dim": 256,
+        "text_dim": 256,
+        "fusion_dim": 256,
+        "image_pretrained": true,
+        "freeze_image": false,
+        "freeze_text": false
+      }
+    },
+    "results": {
+      "root": "results"
+    },
+    "seed": 42,
+    "task": "multimodal_classification",
+    "training": {
+      "epochs": 10,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.0
+    }
+  },
+  "dataset": {
+    "name": "rsicd",
+    "task": "multimodal_classification",
+    "num_classes": 31,
+    "class_names": [
+      "Airport",
+      "BareLand",
+      "BaseballField",
+      "Beach",
+      "Bridge",
+      "Center",
+      "Church",
+      "Commercial",
+      "DenseResidential",
+      "Desert",
+      "Farmland",
+      "Forest",
+      "Industrial",
+      "Meadow",
+      "MediumResidential",
+      "Mountain",
+      "Park",
+      "Parking",
+      "Playground",
+      "Pond",
+      "Port",
+      "RailwayStation",
+      "Resort",
+      "River",
+      "School",
+      "SparseResidential",
+      "Square",
+      "Stadium",
+      "StorageTanks",
+      "Viaduct",
+      "playfields"
+    ],
+    "input_shape": [
+      3,
+      224,
+      224
+    ],
+    "manifest_sha256": "77271203e0e09d299b120cc40785b8ca9c942b46e9cfc04308eae5e2ba11b91a",
+    "sizes": {
+      "train": 8734,
+      "val": 1094,
+      "test": 1093
+    },
+    "transform": "Compose(\n    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=True)\n    ToTensor()\n    Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225))\n)",
+    "caption_policy": "first source caption (index 0)",
+    "tokenizer": "distilbert/distilbert-base-uncased",
+    "max_length": 64
+  },
+  "device": "cuda"
+}
