@@ -138,9 +138,9 @@ Do not fabricate dataset statistics.
 
 - **Owner:** Ho?ng Thi?n Kim
 - **Feature branch:** `feature/a2-kim-data-baseline`
-- **Status:** BLOCKED; existing code is a foundation where noted.
+- **Status:** PARTIAL — implementation and focused unit testing completed; real training and evaluation blocked pending dataset and experimental protocol approval.
 - **Priority:** Normal
-- **Existing implementation:** Dependent on the work listed below; no completed result claimed.
+- **Existing implementation:** SimpleCNN reviewed and improved with batch normalization and dropout; the linear classifier interface is preserved. All five CNN-selected unit tests passed. No real-data experiment is claimed complete.
 - **Primary files:** src/models/a2/simple_cnn.py, configs/a2/simple_cnn.yaml
 - **Supporting files:** assignment README, existing tests and configs; coordinate shared files listed below.
 - **Dependencies:** A2-KIM-01/02 and approval for real training.
@@ -170,7 +170,28 @@ Requirements:
 - Batch-size-one support.
 - Shared training/evaluation integration.
 
-Add or update focused tests.
+**Implementation and test evidence**
+
+- [x] Review and improve the SimpleCNN implementation.
+- [x] Preserve configurable class count and the `nn.Linear` classifier interface.
+- [x] Verify output shapes, including batch size one, and CrossEntropyLoss backward pass.
+- [x] Verify optimizer parameter updates.
+- [x] Pass all five CNN-selected unit tests.
+- [ ] Verify shared training/evaluation integration with the approved RSICD data contract.
+- [ ] Train and evaluate on the approved split.
+- [ ] Export actual metrics, checkpoints and logs.
+
+Test command: `python -m pytest -k "cnn" -v`
+
+Observed result: **5 passed, 160 deselected in 5.28s.**
+
+- `test_cnn_shapes_and_backward[1-48]`: PASSED
+- `test_cnn_shapes_and_backward[2-64]`: PASSED
+- `test_cnn_uses_configured_dropout`: PASSED
+- `test_model_contract[cnn]`: PASSED
+- `test_cnn_optimizer_step`: PASSED
+
+These are focused unit-test results, not experimental performance metrics. Full-suite testing and real-data integration are not yet confirmed.
 
 Train and evaluate the model after the dataset and experimental protocol are approved and ready.
 
