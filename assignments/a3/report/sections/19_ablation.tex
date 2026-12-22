@@ -1,6 +1,45 @@
 % Owner: Antoine
-% TODO: Isolate a modality or fusion component; compare matched concatenation vs gated fusion and document changed/fixed factors, hypotheses and actual results.
+% Hypotheses and criteria written before the image-only, concat and gated results. Do not edit them after seeing the results.
+% TODO: Confirm that all four runs follow the fixed factors below, including the repeated text-only run; report any deviation.
 \subsection{Controlled Ablation Study}
 \label{sec:ablation}
+The ablation first changes the available modalities, then the fusion head. Table~\ref{tab:ablation_hypotheses} lists the three questions and their hypotheses.
+
+\begin{table}[H]
+\centering\small
+\caption{Ablation questions and hypotheses}
+\label{tab:ablation_hypotheses}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & Question & Hypothesis & Changed factor \\
+\midrule
+H1 & Which single modality is more useful? & Text-only outperforms image-only. & Input modality and its encoder \\
+H2 & Do two modalities help? & Each fusion model outperforms the better single-modality model. & Second modality and fusion head \\
+H3 & Does the fusion design matter? & Gated fusion outperforms concatenation. & Fusion head only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Rationale.} \textbf{H1:} the first caption contains the exact name of its scene class for 63.23\% of the images, which gives the text model a direct cue. \textbf{H2:} the image should help when the caption does not name the class, and the caption should help when two classes look similar. \textbf{H3:} the gate can weight the modalities differently for each sample, whereas concatenation applies the same weights to all samples (Section~\ref{sec:gated_fusion}).
+
+\paragraph{What was known in advance.} The hypotheses and criteria were written before any image-only, concatenation or gated result was available. However, the test scores of an initial text-only run and of the Assignment 2 ResNet18 models were already known. H1 is therefore not a fully blind prediction.
+
+\paragraph{Fixed factors.} All four models use the same image-level split, the first caption of each image, seed 42, batch size 32, Adam without weight decay, ten epochs and the checkpoint with the highest validation accuracy. New layers use a learning rate of $10^{-3}$, the ResNet18 backbone $10^{-4}$ and the DistilBERT backbone $2\times10^{-5}$. Encoder architectures and embedding sizes are also fixed.
+
+\paragraph{Metrics.} Macro-F1 is the primary metric because it gives every class the same weight. Accuracy is the secondary metric. Training time, inference time and parameter counts are reported to judge whether a gain justifies its cost.
+
+\paragraph{Decision criterion.} For each comparison, we compute the difference in test macro-F1 between the two models on the same 1,093 images. A 95\% confidence interval is obtained with a paired bootstrap: images are resampled 10,000 times within each class, and both models are always evaluated on the same resampled images.
+\begin{itemize}
+\item \textbf{Supported:} the interval lies entirely on the side predicted by the hypothesis, and the accuracy difference has the same sign.
+\item \textbf{Contradicted:} the interval lies entirely on the opposite side, and the accuracy difference has the same sign as the macro-F1 difference.
+\item \textbf{Inconclusive:} all other cases. This does not show that the two models are equivalent.
+\end{itemize}
+For H2, the better single-modality model is chosen by validation macro-F1 at the selected checkpoint, not by test score. Concatenation and gated fusion are each compared with it and judged separately.
+
+\paragraph{Secondary analysis.} If the rationale for H2 is correct, the gain from fusion should be larger on test images whose caption does not contain the class name. We will report accuracy separately for the images with and without an exact class mention. This analysis is descriptive because the two groups contain different proportions of each class.
+
+\paragraph{Limitations of the design.} H1 compares each modality together with its encoder, since ResNet18 and DistilBERT differ in size and pretraining. H3 compares two complete heads, not the gate alone (Table~\ref{tab:fusion_heads}). Each model is trained with a single seed, so the intervals reflect the choice of test images but not the variation between training runs. Small effects may also remain undetected: if two models disagree in correctness on 10\% of the test images, the 95\% interval for their accuracy difference is about $\pm1.9$ percentage points. Finally, four comparisons are made without correction for multiple testing, so an interval that barely excludes zero should be interpreted with caution.
+
+\paragraph{Results and interpretation.}
 \pending
 \input{tables/ablation}
