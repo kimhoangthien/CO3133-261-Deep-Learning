@@ -13,3 +13,13 @@ metrics, and best-validation-accuracy checkpoint rule. Report accuracy,
 macro-F1, training time, inference time, and parameter counts. No results yet.
 Dataset metadata must supply input_shape and num_classes. No RSICD source,
 labels, split or validation status is assumed by these model configs.
+
+## Evaluation outputs
+
+`python -m src.evaluate --config <config> --checkpoint <best.pt>` writes three
+files to `results/a2/<experiment_name>/`: `evaluation.json` (metrics, confusion
+matrix, total and trainable parameters), `predictions.csv` (`image_id`,
+`y_true`, `y_pred`, `confidence`) and `per_class_metrics.csv` (support,
+precision, recall, F1). Join runs on `image_id`, not on row order. Existing
+checkpoints only need to be evaluated again, not retrained. Inference time
+covers forward passes only, so compare it between models on the same hardware.
