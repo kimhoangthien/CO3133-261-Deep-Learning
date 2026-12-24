@@ -182,5 +182,5 @@ def plot_examples(rows, image_root, path, titles):
             axis.set_title(f"True: {sample['label']}", fontsize=10, color=INK, loc="left", weight="bold")
             axis.text(0, -0.03, "\n".join([*caption, *answers]), fontsize=8, color=INK,
                       va="top", transform=axis.transAxes, linespacing=1.35)
-    figure.savefig(path, dpi=200, bbox_inches="tight")
+    figure.savefig(path, dpi=120, bbox_inches="tight")
     return figure
