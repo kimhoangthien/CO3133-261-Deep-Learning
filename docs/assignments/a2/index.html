@@ -16,7 +16,7 @@
 <main id="main" class="wrap">
 <h1>Assignment 2: Deep Learning on Large-Scale Data and Specialized Tasks</h1>
 
-<p class="status">Experiments in Preparation</p>
+<p class="status">ResNet18 experiments evaluated · Group analysis in progress</p>
 
 <p>Instructor: Lê Thành Sách · <a href="../../index.html#team">G-08</a></p>
 
@@ -25,7 +25,7 @@
 <h2>Overview</h2>
 <p>Extend the shared deep-learning pipeline to one approved large-scale specialized computer-vision or language task using task-specific data, baselines, modern models, controlled experiments, and evaluation.</p>
 <p><strong>Weight:</strong> 30%</p>
-<p><strong>Task / dataset:</strong> To be determined. Dataset Proposal approval is required before main implementation begins.</p>
+<p><strong>Task / dataset:</strong> Remote-sensing scene classification using RSICD images and 31 source-mapped scene classes.</p>
 <h3>Milestones</h3>
 <ul class="milestones">
 <li><strong>M1 Dataset Proposal</strong><br><time datetime="2026-10-07">7 Oct 2026</time> · 15% of Assignment 2</li>
@@ -37,37 +37,112 @@
 <section>
 <h2>Problem Statement</h2>
 
-<p>Deep Learning on Large-Scale Data for Specialized Computer Vision or Language Tasks. The selected task and dataset are to be determined; Dataset Proposal approval is required before main implementation begins.</p>
+<p>Classify a remote-sensing image into one of 31 scene classes and study how ImageNet transfer learning performs when the ResNet18 backbone is frozen or fully fine-tuned.</p>
 </section>
 
 <section>
 <h2>Dataset Description and EDA</h2>
 
-<p>A label-free image-level manifest and hosted split are prepared; authoritative labels, provenance, license and approval remain unverified.</p>
+<p>The shared image-level manifest contains 10,921 images with labels mapped from source class lists: 8,734 training, 1,094 validation and 1,093 test images. Original-source usage terms and the documented A2 approval status remain to be confirmed.</p>
 </section>
 
 <section>
 <h2>Methodology</h2>
 
-<p>CNN and ResNet18 foundations exist; the controlled transfer-learning comparison has not run.</p>
+<p>Two ImageNet-pretrained ResNet18 configurations use the same 31-class output head. The frozen configuration trains the classifier while keeping the backbone and its batch-normalization statistics fixed; the fine-tuned configuration trains the entire network. Both produce logits for cross-entropy classification.</p>
+<h3>Transfer-learning experiment</h3>
+<p>The hypothesis was that adapting all pretrained image features would improve performance on remote-sensing scenes, at a higher training cost. The controlled change is the backbone freezing policy. Both configurations use the same architecture, data split, preprocessing, optimizer family, learning rate and training budget. The frozen run optimizes only the new classification head; the fine-tuned run updates the pretrained convolutional layers and the head.</p>
+<p>The shared classification trainer computes loss and gradients on training batches, evaluates validation loss, accuracy and macro-F1 after each epoch, and stores the first checkpoint achieving the highest validation accuracy. It writes the epoch history and separately measures training and validation time.</p>
+<h3>ResNet18 and the classification head</h3>
+<p>The implementation loads the standard ImageNet-pretrained ResNet18 weights, removes the original classifier and uses its 512-dimensional image features as input to a new linear layer with 31 outputs. These outputs are raw class logits, consumed directly by cross-entropy. The output dimension comes from the dataset metadata rather than a hard-coded ImageNet class count.</p>
+<p>With a frozen backbone, its parameters have gradients disabled and the feature extractor remains in evaluation mode even during training; this also prevents batch-normalization running statistics from changing. The new classification layer remains trainable. With full fine-tuning, the feature extractor and classifier both receive updates and the backbone follows training mode.</p>
+<h3>Training and checkpoint pipeline</h3>
+<p>The shared trainer selects parameters with gradients enabled, builds an Adam optimizer and performs one forward pass, loss calculation, backward pass and optimizer update for each training batch. It checks for non-finite loss, gradients and parameters. Validation runs without gradient updates and reports loss, accuracy and macro-F1 across the validation set.</p>
+<p>After each epoch, the trainer writes the metrics to a log and keeps the first checkpoint with the highest validation accuracy; a tie does not replace the earlier checkpoint. The saved checkpoint includes model and optimizer states, epoch, configuration and dataset metadata. The complete training history records all 10 epochs and separate training, validation and total fit times.</p>
 </section>
 
 <section>
 <h2>Experimental Setup</h2>
 
-<p>Configs and synthetic tests exist; approved dataset integration and real runs remain pending.</p>
+<p>The two runs use the same image-level split, seed 42, preprocessing, batch size 32, Adam learning rate 0.001, and a 10-epoch budget. The first checkpoint with the highest validation accuracy is evaluated on the test set; validation macro-F1 is also recorded. Both runs reported CPU execution.</p>
+<p>Input images are resized to 224 &times; 224 pixels and normalized with ImageNet channel statistics. The optimizer uses zero weight decay. The test split is held out during checkpoint selection; the reported test scores are from the selected epoch 9 checkpoint for both runs.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Controlled ResNet18 experiment settings"><table>
+<caption>Controlled transfer-learning protocol</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Frozen backbone</th><th scope="col">Full fine-tuning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pretrained initialization</th><td>ImageNet ResNet18</td><td>ImageNet ResNet18</td></tr>
+<tr><th scope="row">Trainable components</th><td>New 31-class head</td><td>Backbone and new head</td></tr>
+<tr><th scope="row">Data and preprocessing</th><td colspan="2">Same RSICD manifest, split, 224 &times; 224 resize and normalization</td></tr>
+<tr><th scope="row">Optimizer and budget</th><td colspan="2">Adam, LR 1e-3, weight decay 0, batch size 32, seed 42, 10 epochs</td></tr>
+<tr><th scope="row">Checkpoint rule</th><td colspan="2">First epoch with the highest validation accuracy</td></tr>
+</tbody></table></div>
+<p>The freezing policy is the intended changed factor. Keeping a common learning rate supports this controlled comparison, but does not establish that the same rate is optimal for both strategies.</p>
+</section>
+
+<section>
+<h2>Training Behavior and Convergence</h2>
+<p>Frozen ResNet18 reaches its best validation accuracy of 81.35% at epoch 9; full fine-tuning reaches 78.43% at the same epoch. Their minimum validation losses occur earlier, at epochs 7 and 4 respectively, showing that the loss minimum and the accuracy-based checkpoint rule select different points in training.</p>
+<p>At epoch 10, training accuracy exceeds validation accuracy by 14.67 percentage points for the frozen run and 20.67 points for fine-tuning. Validation loss also increases from its minimum to the final epoch in both runs. These patterns are consistent with overfitting. Training accuracy is measured while weights change during the epoch, whereas validation is measured afterward in evaluation mode, so the gap is a diagnostic rather than a controlled same-mode comparison.</p>
+<h3>Frozen backbone: fast initial convergence</h3>
+<p>Frozen ResNet18 improves from 74.86% validation accuracy at epoch 1 to 78.15% at epoch 2. Its lowest validation loss, 0.639, appears at epoch 7; validation accuracy reaches its maximum of 81.35% at epoch 9, so epoch 9 is selected. Validation macro-F1 is 81.42% at that checkpoint, while its maximum of 81.63% occurs at epoch 7. The trainer records macro-F1 but does not use it for selection.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Frozen ResNet18 training history"><table>
+<caption>Frozen ResNet18: selected epochs</caption>
+<thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>1.417</td><td>0.924</td><td>67.21%</td><td>74.86%</td><td>75.12%</td></tr>
+<tr><th scope="row">2</th><td>0.600</td><td>0.735</td><td>85.05%</td><td>78.15%</td><td>78.76%</td></tr>
+<tr><th scope="row">4</th><td>0.388</td><td>0.736</td><td>89.51%</td><td>77.79%</td><td>77.90%</td></tr>
+<tr><th scope="row">7</th><td>0.278</td><td>0.639</td><td>92.53%</td><td>81.17%</td><td>81.63%</td></tr>
+<tr><th scope="row">9 (selected)</th><td>0.236</td><td>0.650</td><td>93.52%</td><td>81.35%</td><td>81.42%</td></tr>
+<tr><th scope="row">10</th><td>0.219</td><td>0.741</td><td>94.10%</td><td>79.43%</td><td>79.48%</td></tr>
+</tbody></table></div>
+<p>Between epochs 7 and 10, training loss decreases from 0.278 to 0.219 while validation loss rises from 0.639 to 0.741. The final epoch has lower validation accuracy than the selected checkpoint, and the growing separation is consistent with overfitting. Accuracy and cross-entropy need not reach their best values at the same epoch because loss also depends on predicted probabilities.</p>
+<h3>Full fine-tuning: training improvement and validation variability</h3>
+<p>Fine-tuning begins at 68.28% validation accuracy and reaches 76.51% at epoch 2. Its validation accuracy subsequently varies, reaching 78.43% at epoch 9. The minimum validation loss, 0.838, occurs at epoch 4; the highest validation macro-F1, 78.42%, occurs at epoch 7. Neither changes the accuracy-based choice of epoch 9, where macro-F1 is 78.21%.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Fine-tuned ResNet18 training history"><table>
+<caption>Fine-tuned ResNet18: selected epochs</caption>
+<thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>1.118</td><td>1.242</td><td>67.59%</td><td>68.28%</td><td>68.42%</td></tr>
+<tr><th scope="row">2</th><td>0.596</td><td>0.917</td><td>81.65%</td><td>76.51%</td><td>76.08%</td></tr>
+<tr><th scope="row">4</th><td>0.306</td><td>0.838</td><td>90.42%</td><td>76.87%</td><td>77.17%</td></tr>
+<tr><th scope="row">7</th><td>0.164</td><td>1.066</td><td>94.61%</td><td>77.79%</td><td>78.42%</td></tr>
+<tr><th scope="row">9 (selected)</th><td>0.117</td><td>0.945</td><td>96.16%</td><td>78.43%</td><td>78.21%</td></tr>
+<tr><th scope="row">10</th><td>0.121</td><td>1.215</td><td>96.27%</td><td>75.59%</td><td>75.11%</td></tr>
+</tbody></table></div>
+<p>At the final epoch, training accuracy is 96.27% and validation accuracy is 75.59%, a 20.67 percentage-point gap; validation loss has risen from its minimum of 0.838 to 1.215. This is consistent with overfitting under the chosen settings, but one run does not establish why fine-tuning produced a larger gap or whether the pattern persists across seeds.</p>
+<figure class="academic-figure"><img src="../../assets/a2/training-curves.png" alt="Training and validation loss and accuracy across ten epochs for frozen and fine-tuned ResNet18"><figcaption>Training and validation histories. Dashed lines indicate the checkpoint selected by validation accuracy.</figcaption></figure>
+<figure class="academic-figure"><img src="../../assets/a2/validation-macro-f1.png" alt="Validation macro-F1 across epochs for frozen and fine-tuned ResNet18"><figcaption>Validation macro-F1; outlined markers show the checkpoints chosen by validation accuracy.</figcaption></figure>
 </section>
 
 <section>
 <h2>Results</h2>
 
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
+<p>The held-out test set contains 1,093 images. These are the two ResNet18 runs; the Simple CNN comparison is a separate team contribution.</p>
+<div class="table-wrap"><table>
+<caption>ResNet18 transfer-learning results</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Best epoch</th><th scope="col">Test accuracy</th><th scope="col">Test macro-F1</th><th scope="col">Trainable parameters</th><th scope="col">Training time</th></tr></thead>
+<tbody>
+<tr><th scope="row">Frozen backbone</th><td>9</td><td>83.17%</td><td>83.23%</td><td>15,903</td><td>61.37 min</td></tr>
+<tr><th scope="row">Full fine-tuning</th><td>9</td><td>81.15%</td><td>81.16%</td><td>11,192,415</td><td>156.36 min</td></tr>
+</tbody></table></div>
+<p>Both architectures have 11,192,415 total parameters. Times above sum training epochs only and exclude validation; they describe these individual CPU runs.</p>
 </section>
 
 <section>
 <h2>Comparison and Discussion</h2>
 
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
+<p>In this single-seed experiment, frozen ResNet18 scored 2.01 percentage points higher in test accuracy and 2.07 points higher in test macro-F1 than full fine-tuning. The result does not support the initial fine-tuning hypothesis for this run. It does not establish that freezing is generally better: the common learning rate, the 10-epoch budget and the particular dataset can all affect the outcome, and no repeated-seed uncertainty was measured.</p>
+<p>Although both models have the same architecture and total parameter count, freezing reduces the trainable set to the 31-class head. Full fine-tuning can adapt all image features, but its larger trainable set increases optimization work and may make the run more sensitive to the chosen settings. These are plausible interpretations, not established causes of the observed gap.</p>
+</section>
+
+<section>
+<h2>Compute-Cost Analysis</h2>
+<p>The frozen run has 15,903 trainable parameters out of 11,192,415; the fine-tuned run trains all 11,192,415. Recorded training-batch time is 61.37 minutes versus 156.36 minutes, about 2.55 times as long for fine-tuning. Validation took an additional 7.19 and 6.52 minutes respectively. Total elapsed fit time was 68.56 and 162.91 minutes, including validation and checkpoint work.</p>
+<p>These timings are from separate CPU runs, with no controlled benchmark of background load. They describe this experiment rather than a hardware-independent speed guarantee. The inference-cost comparison remains coordinated with Antoine.</p>
+<p>The frozen head accounts for 15,903 of 11,192,415 total parameters, about 0.14%; the fine-tuned run updates all parameters. The reported 2.55-fold training-time difference includes data handling within the training epochs, so it should not be interpreted as an isolated measurement of backward-pass cost. Validation and checkpoint writes are measured separately from the training-time bars.</p>
+<figure class="academic-figure"><img src="../../assets/a2/compute-cost.png" alt="Total and trainable parameter counts and recorded training time for frozen and fine-tuned ResNet18"><figcaption>Parameter counts and recorded training-batch time. Validation and checkpoint time are excluded from the time bars.</figcaption></figure>
+<p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/9f8f17b/assignments/a2/notebooks/training_analysis.ipynb">View the training and compute analysis notebook</a>.</p>
 </section>
 
 <section>
@@ -91,7 +166,11 @@
 <section>
 <h2>Checkpoint Reconstruction</h2>
 
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
+<p>The two saved runs use the same image-level manifest, SHA-256 <code>77271203e0e09d299b120cc40785b8ca9c942b46e9cfc04308eae5e2ba11b91a</code>. Both training records report CPU execution; the exact CPU model and library versions were not captured in those records. Training histories, test evaluations and checkpoints need to be shared separately because run artifacts are ignored by Git.</p>
+<p>With the matching dataset, local configuration and checkpoint available, the two existing checkpoints can be evaluated without retraining:</p>
+<pre><code>python -m src.evaluate --config configs/a2/resnet18_frozen.yaml --checkpoint checkpoints/a2/resnet18_frozen/best.pt
+python -m src.evaluate --config configs/a2/resnet18_finetune.yaml --checkpoint checkpoints/a2/resnet18_finetune/best.pt</code></pre>
+<p>The commands write evaluation and prediction files into their configured results directories. Preserve existing results first if needed. Regenerating the website figures with <code>python -m scripts.plot_khoa_a2_a3</code> requires the local A2 and A3 result files.</p>
 </section>
 
 <section>
@@ -109,7 +188,7 @@
 <section>
 <h2>AI Usage Disclosure</h2>
 
-<p>Codex assisted with source-base initialization and documentation, including this assignment page. Team review is pending. No experimental results have been published.</p>
+<p>Codex assisted with source-base initialization and documentation, including this assignment page. Team review of the analysis remains pending.</p>
 <p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/main/AI_USAGE.md">View details →</a></p>
 </section>
 <section><h2>Report skeleton</h2><p>Report Skeleton Prepared &mdash; Writing in Progress. <a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/tree/feature/final-audit-website-reports/assignments/a2/report">View report sources</a>.</p></section>
