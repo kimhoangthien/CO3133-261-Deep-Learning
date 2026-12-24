@@ -30,6 +30,7 @@ projection layers and the fusion classification head. The smaller backbone
 rates limit updates to pretrained representations, while the new layers can
 learn more quickly. These are starting settings, not tuned optimal values.
 Frozen backbone parameters are omitted from the optimizer. The text-only
-configuration keeps its existing single learning rate and checkpoint behavior.
-Antoine should use the same settings for concat and gated runs, record any
+configuration uses `2e-5` for the pretrained text backbone and `1e-3` for its
+new projection and classification layers. Checkpoints are selected by validation
+accuracy. Antoine should use the same settings for concat and gated runs, record any
 changes, and compare choices on validation data rather than the test set.
