@@ -4,6 +4,9 @@ from collections import Counter
 from math import comb
 from pathlib import Path
 
+import numpy as np
+
+from scripts.ablation_verdicts import bootstrap_macro_f1, macro_f1
 from scripts.compare_rsicd import check_same_test_set, format_cell, read_run, summarize
 from scripts.error_analysis_common import correct, ratio
 
@@ -57,6 +60,35 @@ def performance_and_cost(summaries):
                "inference_ms_per_sample": "Inference (ms/image)", "device": "Device"}
     return [{"Model": TITLES[row["experiment"]], **{title: format_cell(key, row[key]) for key, title in columns.items()}}
             for row in summaries]
+
+
+def macro_f1_intervals(samples, classes, titles, pairs, resamples=10_000):
+    """Macro-F1 of each model and of each paired difference, with 95% bootstrap intervals.
+
+    Same method as the A3 ablation: test images are resampled within each class.
+    """
+    index = {label: position for position, label in enumerate(classes)}
+    targets = np.array([index[s["label"]] for s in samples])
+    runs = {name: {"predictions": np.array([index[s[name]] for s in samples])} for name in titles}
+    scores = {name: macro_f1(targets[None], run["predictions"][None], len(classes))[0] for name, run in runs.items()}
+    draws = bootstrap_macro_f1(targets, runs, len(classes), resamples)
+
+    def row(label, value, values, sign=""):
+        low, high = np.percentile(values, [2.5, 97.5])
+        return {"Model or difference": label, "Macro-F1 (points)": f"{100 * value:{sign}.1f}",
+                "95% interval": f"[{100 * low:{sign}.1f}, {100 * high:{sign}.1f}]"}
+
+    return [*(row(title, scores[name], draws[name]) for name, title in titles.items()),
+            *(row(f"{titles[a]} - {titles[b]}", scores[a] - scores[b], draws[a] - draws[b], "+") for a, b in pairs)]
+
+
+def accuracy_if_merged(samples, titles, labels):
+    """Accuracy if confusions between the given classes did not count. Exploratory: nothing is retrained."""
+    def accepted(sample, name):
+        return correct(sample, name) or {sample["label"], sample[name]} <= set(labels)
+    return [{"Model": title, "Accuracy": ratio(samples, lambda s: correct(s, name)),
+             f"Accuracy with {' and '.join(labels)} merged": ratio(samples, lambda s: accepted(s, name))}
+            for name, title in titles.items()]
 
 
 def error_patterns(samples, titles):

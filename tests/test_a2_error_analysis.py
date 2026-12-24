@@ -5,6 +5,7 @@ import pytest
 import torch
 from scripts import a2_error_analysis as analysis
 from scripts import error_analysis_common as common
+from scripts.benchmark_a2_inference import time_models
 from src.tasks.classification.metrics import classification_metrics
 
 CLASSES = ["Beach", "DenseResidential", "MediumResidential"]
@@ -106,3 +107,27 @@ def test_review_uses_a_reproducible_random_sample(loaded, tmp_path):
     assert all(common.write_review(path, loaded[0], names, limit=2) for path in paths)
     assert paths[0].read_bytes() == paths[1].read_bytes()
     assert paths[0].read_text(encoding="utf-8").count(".jpg") == 2
+
+
+def test_macro_f1_intervals_contain_the_measured_scores(loaded):
+    samples, classes, titles, summaries = loaded
+    rows = analysis.macro_f1_intervals(samples, classes, titles, [(TUNED, FROZEN), (FROZEN, CNN)], resamples=200)
+    assert [row["Macro-F1 (points)"] for row in rows[:3]] == [f"{100 * s['macro_f1']:.1f}" for s in summaries]
+    assert rows[4]["Model or difference"] == "Frozen ResNet18 - Simple CNN"
+    assert float(rows[4]["Macro-F1 (points)"]) == pytest.approx(
+        100 * (summaries[1]["macro_f1"] - summaries[0]["macro_f1"]), abs=0.05)
+    for row in rows:
+        low, high = map(float, row["95% interval"].strip("[]").split(", "))
+        assert low <= float(row["Macro-F1 (points)"]) <= high
+
+
+def test_merging_classes_only_forgives_confusions_between_them(loaded):
+    rows = analysis.accuracy_if_merged(loaded[0], loaded[2], (D, M))
+    assert [row[f"Accuracy with {D} and {M} merged"].split(" ")[0] for row in rows] == ["4", "6", "6"]
+
+
+def test_inference_benchmark_times_every_model():
+    calls = []
+    models = {name: lambda images, name=name: calls.append(name) for name in "ab"}
+    times = time_models(models, torch.zeros(2, 3, 4, 4), rounds=3, warmup=1)
+    assert calls == ["a", "b"] * 4 and set(times) == {"a", "b"} and min(times.values()) >= 0
