@@ -1,17 +1,14 @@
 \begin{table}[H]
 \centering\small
-\caption{Main model comparison on the 1,093 test images. Intervals are 95\% bootstrap intervals. Inference is the forward pass per image on one laptop CPU.}
+\caption{Main model comparison (inference unit to be specified)}
 \label{tab:comparison}
 \begin{tabular}{lccccc}
 \toprule
-Model & Acc. (\%) & Macro-F1 (\%) & Params (trainable) & Train (min) & Infer. (ms) \\
+Model & Acc. & Macro-F1 & Params & Train (s) & Infer. \\
 \midrule
-Simple CNN & 54.62 & 54.38 [51.5, 56.9] & 97,695 (all) & 182$^{*}$ & 15.2 \\
-ResNet18 Frozen & 83.17 & 83.23 [81.1, 85.3] & 11,192,415 (15,903) & 69 & 23.6 \\
-ResNet18 Full Fine-tuning & 81.15 & 81.16 [78.9, 83.3] & 11,192,415 (all) & 163 & 22.8 \\
+Simple CNN & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+ResNet18 Frozen & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+ResNet18 Full Fine-tuning & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-{\footnotesize Training time includes validation. $^{*}$Measured on a different computer with irregular epoch times; not comparable.}
 \end{table}

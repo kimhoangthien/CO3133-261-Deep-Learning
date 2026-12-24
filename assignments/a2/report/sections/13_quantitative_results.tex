@@ -1,17 +1,6 @@
 % Owner: Antoine
-% Sources: results/a2/<run>/{training,evaluation}.json and predictions.csv, configs/a2/<run>.yaml,
-% results/a2/inference_benchmark.csv (scripts/benchmark_a2_inference.py), assignments/a2/notebooks/error_analysis.ipynb.
-% Manifest sha256 77271203e0e0...; checkpoints: epoch 10 (CNN), 9 (frozen), 9 (fine-tuned).
+% TODO: Use the verified main runs only. Trace every value to config, split, checkpoint, log/experiment ID and commit. Include mean and SD for multiple runs if feasible.
 \subsection{Quantitative Results}
 \label{sec:quantitative_results}
-Table~\ref{tab:comparison} reports the three main runs. They use the same split, seed 42 and ten training epochs, and each is evaluated once on the test set at the checkpoint with the highest validation accuracy. We re-ran the three checkpoints on the test images and obtained the same 1,093 predictions as the exported files. Each configuration was trained with a single seed, so we report no standard deviation across runs.
-
+\pending
 \input{tables/model_comparison}
-
-\paragraph{Uncertainty.} The macro-F1 intervals come from a bootstrap with 10,000 resamples of the test images within each class. Pairs of models are compared on the same resampled images. For accuracy, we apply the exact two-sided McNemar test to the images that only one of the two models classifies correctly. Both methods describe the choice of test images, not the variation between training runs. The three tests are not corrected for multiple comparisons.
-
-\paragraph{Pretrained models and baseline.} Both ResNet18 models clearly outperform the Simple CNN. The macro-F1 gain is 28.9 points for the frozen model (95\% interval [26.0, 32.1]) and 26.8 points for the fine-tuned model ([23.9, 30.0]), with $p<0.001$ in both McNemar tests. This gain combines the effects of depth, architecture and ImageNet pretraining, which this experiment does not separate. The baseline is also undertrained: its best epoch is the last one, with a training accuracy of 54.1\%.
-
-\paragraph{Frozen and fine-tuned models.} The frozen model scores 2.1 macro-F1 points above the fine-tuned model, but the interval [$-0.4$, 4.6] contains zero. The two models disagree in correctness on 184 images: 103 are classified correctly only by the frozen model and 81 only by the fine-tuned model ($p=0.12$). The results therefore do not support the hypothesis that full fine-tuning performs better, and they do not show that freezing performs better either.
-
-\paragraph{Cost.} On the same computer, full fine-tuning took 2.4 times longer than training the classifier alone, without a measurable gain. The inference times in Table~\ref{tab:comparison} were measured separately on one Intel Core i7-1260P CPU, with batches of 32 images and the median of 15 timed passes per model. They exclude image loading and preprocessing. The two ResNet18 models run the same network, so freezing saves training time but not inference time. The Simple CNN has 115 times fewer parameters but is only about 1.5 times faster.

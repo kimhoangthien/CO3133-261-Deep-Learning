@@ -1,32 +1,7 @@
 % Owner: Antoine
-% Source: assignments/a2/notebooks/error_analysis.ipynb, sections 2 to 8.
-% The causes come from the manual review saved in results/a2/error_analysis/error_review.csv.
+% TODO: Report confusion matrices, per-class metrics, error groups, frequencies when available, examples, plausible causes and improvement ideas.
 \subsection{Error Analysis}
 \label{sec:error_analysis}
-\paragraph{Per-class performance.} Each class has only 24 to 66 test images, so small per-class differences should not be interpreted. Figure~\ref{fig:class_f1} still shows a stable pattern. School, Church, Center, Playground and playfields stay below 70\% F1 for all three models. Beach, Parking, Forest and BaseballField, which have a distinctive texture or shape, exceed 95\% with both ResNet18 models.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.56\linewidth]{figures/class_f1.png}
-\caption{Test F1 per class, with the hardest classes first}
-\label{fig:class_f1}
-\end{figure}
-
-\paragraph{Most frequent confusions.} Figure~\ref{fig:confusion} shows the errors only. The CNN makes several systematic errors: it predicts 15 of 29 Resort images as Church and 15 of 42 Pond images as Bridge. For both ResNet18 models, the largest confusion is Playground predicted as playfields, with 15 of 37 images for the frozen model and 13 of 37 for the fine-tuned model.
-
-\figureplaceholder{figures/confusion_matrices.png}{Confusion matrices of the three models. Colors show errors as a share of the true class; the gray diagonal marks correct predictions.}{fig:confusion}
-
-\paragraph{Overlapping classes and questionable labels.} Playground and playfields come from separate class lists of the original dataset, but both show sports fields. As an exploratory check made after seeing the results, we ignored the confusions between these two classes, without retraining. Accuracy would become 85.0\% for the frozen model and 82.5\% for the fine-tuned model. The playfields class is also heterogeneous: many of its images show a small court inside a larger scene. Both ResNet18 models miss 23 of its 66 test images. Some labels are also questionable: for example, image \texttt{00703.jpg} is labeled playfields but shows a bridge. The official results keep the 31 original classes and labels.
-
-\paragraph{Broad scene types.} We grouped the 31 classes into six scene types, chosen before examining the confusions. This grouping is our own judgment and is not part of RSICD. Table~\ref{tab:scene_types} shows that the ResNet18 models mostly remove distant errors: errors outside the true scene type fall from 309 for the CNN to 95 for the frozen model and 104 for the fine-tuned model. About half of the remaining ResNet18 errors stay within the same type. Buildings and public places remain difficult, with 25.8\% errors for both ResNet18 models. A plausible reason is that classes such as School, Center and Commercial are defined by their function, which is not always visible from above.
-
-\input{tables/scene_type_errors}
-
-\paragraph{Shared errors.} All three models classify 525 images (48.0\%) correctly and miss 91 images (8.3\%). Playfields and Playground account for 35 of these 91 images. Errors shared by three different models point to the data more than to one architecture.
-
-\paragraph{Confidence.} The fine-tuned model is overconfident: 67 of its 206 errors (32.5\%) have a confidence above 90\%, against 16 of 184 (8.7\%) for the frozen model and 8 of 496 (1.6\%) for the CNN. A simple low-confidence warning would therefore miss many errors of the fine-tuned model.
-
-\paragraph{Manual review.} We drew a random sample of 60 images from the 287 test images missed by at least one ResNet18 model and assigned one main cause to each (Table~\ref{tab:errors}). A visible cause was identified for 36 images. The two most frequent are similarity between classes (11 images), such as a meadow that looks like bare land, and several scenes in one image (10 images). Five of these ten images are confusions between Playground and playfields. An unusual scale or viewpoint explains 8 images, and 7 have a questionable label. The remaining 24 images (40.0\%) are marked unclear, because the reviewer found no visible reason for the error. The causes are distributed similarly for the two models. These rates describe the sample, not the whole test set. One person did the review while seeing the labels and predictions, so the causes are judgments and not measurements.
+\pending
+\figureplaceholder{figures/confusion_matrices.png}{Confusion matrices for evaluated models}{fig:confusion}
 \input{tables/error_taxonomy}
-
-\paragraph{Possible improvements.} The following ideas are hypotheses that we did not test. A lower learning rate for the pretrained backbone may reduce overfitting, since fine-tuning used $10^{-3}$ for all layers. Data augmentation may have the same effect. A higher input resolution could help with small courts and buildings. Finally, the overlap between Playground and playfields should be clarified in the labels, because a better model alone cannot resolve it.

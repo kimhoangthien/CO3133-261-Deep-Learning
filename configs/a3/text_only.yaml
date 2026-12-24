@@ -1,10 +1,9 @@
-# Full DistilBERT fine-tuning on the approved RSICD manifest.
+# Dataset/tokenizer integration pending; no class count or split assumed.
 assignment: a3
 checkpoint:
   root: checkpoints
 dataset:
   batch_size: 32
-  max_length: 64
   name: rsicd
   num_workers: 0
 device: auto
@@ -14,7 +13,6 @@ logging:
 model:
   name: text_only
   parameters:
-    text_model: distilbert/distilbert-base-uncased
     image_dim: 256
     text_dim: 256
     fusion_dim: 256
@@ -27,5 +25,5 @@ seed: 42
 task: multimodal_classification
 training:
   epochs: 10
-  learning_rate: 0.00002
+  learning_rate: 0.001
   weight_decay: 0.0

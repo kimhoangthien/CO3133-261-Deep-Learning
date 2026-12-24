@@ -26,5 +26,4 @@ task: multimodal_classification
 training:
   epochs: 10
   learning_rate: 0.001
-  image_backbone_learning_rate: 0.0001
   weight_decay: 0.0

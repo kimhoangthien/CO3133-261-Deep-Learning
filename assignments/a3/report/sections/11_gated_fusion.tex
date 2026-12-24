@@ -1,53 +1,5 @@
 % Owner: Antoine
+% TODO: Describe learned gating, projected features, fusion operation, classifier, rationale and gradient behavior. Confirm final architecture.
 \subsection{Improved Gated Fusion}
 \label{sec:gated_fusion}
-\paragraph{Motivation.} The usefulness of each modality can change from one pair to another. A caption may omit the scene type, while two scene classes may look similar from above. The improved model therefore learns how much to use each modality for each sample, instead of applying the same combination everywhere.
-
-\paragraph{Architecture.} Starting from the same embeddings $v$ and $t$ as the concatenation baseline, the model computes
-\begin{align}
-\tilde{v}&=W_vv+b_v, & \tilde{t}&=W_tt+b_t, \label{eq:gated_projection}\\
-g&=\sigma\!\left(W_g[\tilde{v};\tilde{t}]+b_g\right), & h&=g\odot\tilde{v}+(1-g)\odot\tilde{t}, \label{eq:gate}\\
-z&=W_ch+b_c, \label{eq:gated_logits}
-\end{align}
-where $\sigma$ is the sigmoid function, $\odot$ is the elementwise product, $\tilde{v},\tilde{t},g,h\in\mathbb{R}^{256}$ and $z\in\mathbb{R}^{31}$. The gate $g$ has one value between 0 and 1 for each sample and each feature. A value close to 1 selects the image feature, and a value close to 0 selects the text feature.
-
-This design is adapted from the bimodal Gated Multimodal Unit \cite{arevalo2017}, which uses the same tied gate, $g$ for one modality and $1-g$ for the other. Two details differ: our projections are linear, whereas the original unit applies $\tanh$ to them, and our gate reads the projected features rather than the unit's input features.
-
-\paragraph{Gradient behavior.} Let $\delta=\partial\mathcal{L}/\partial h$ and let $W_{g,v}$ be the columns of $W_g$ applied to $\tilde{v}$. The gradient reaching the image projection is
-\begin{equation}
-\frac{\partial\mathcal{L}}{\partial\tilde{v}}
-=g\odot\delta+W_{g,v}^{\top}\!\left[\delta\odot(\tilde{v}-\tilde{t})\odot g\odot(1-g)\right].
-\label{eq:gated_gradient}
-\end{equation}
-The text branch has the same form, with $1-g$ in the first term and $W_{g,t}$ in the second. The first term passes through the selected feature, and the second trains the gate itself. When the gate saturates, the second term vanishes and the modality that is not selected receives little gradient. A modality ignored early in training may therefore be difficult to recover.
-
-\paragraph{Interpreting the gate.} The gate alone does not measure modality importance, because $\tilde{v}$ and $\tilde{t}$ are not normalized and may have different scales. The logits can, however, be separated exactly:
-\begin{equation}
-z=\underbrace{W_c(g\odot\tilde{v})}_{\text{image contribution}}
-+\underbrace{W_c\big((1-g)\odot\tilde{t}\big)}_{\text{text contribution}}+\,b_c.
-\label{eq:gated_contributions}
-\end{equation}
-These contributions are a safer basis than the average gate value for the analysis in Section~\ref{sec:modality_interaction}. The gate still depends on both modalities, so the two terms are not fully independent.
-
-\paragraph{Comparison with concatenation.} Table~\ref{tab:fusion_heads} summarizes the two heads. Both models use the same encoder architectures and embedding sizes. The gated head adds 131,584 parameters, which is about 0.17\% of the complete concatenation model.
-
-\begin{table}[H]
-\centering\small
-\caption{Fusion heads compared in this work}
-\label{tab:fusion_heads}
-\begin{tabular}{lcc}
-\toprule
-Property & Concatenation & Gated \\
-\midrule
-Fusion operation & $[v;t]$ & $g\odot\tilde{v}+(1-g)\odot\tilde{t}$ \\
-Sample-dependent weighting & No & Yes \\
-Nonlinearity in the head & ReLU & Sigmoid gate only \\
-Head parameters & 139,295 & 270,879 \\
-Complete model parameters & 78,006,879 & 78,138,463 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The heads differ in their fusion operation, but also in their nonlinearity and size. The experiment therefore compares two complete fusion designs. A performance difference cannot be attributed to the gate alone.
-
-\paragraph{Implementation checks.} Tests on synthetic data confirmed for both heads that the two modalities receive gradients, that a single sample gives the same output as in a batch, and that the loss and gradients remain finite for very large embeddings. Both heads also learned an exclusive-or task that neither modality can solve alone. When only one modality was informative for each sample, the gate shifted toward it. These checks validate the implementation; they do not predict performance on RSICD.
+\pending

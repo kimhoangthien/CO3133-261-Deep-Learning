@@ -1,15 +1,5 @@
 % Owner: Antoine
+% TODO: Describe modality projections, fusion stage, concatenation, classification head and tensor shapes.
 \subsection{Simple Concatenation Fusion}
 \label{sec:concat_fusion}
-Both multimodal models use intermediate fusion: each modality is first encoded separately, and the two embeddings are combined before a single classification head. Let $v,t\in\mathbb{R}^{256}$ be the projected image and text embeddings described in Sections~\ref{sec:image_encoder} and~\ref{sec:text_encoder}. The baseline concatenates them and applies a multilayer perceptron with one hidden layer:
-\begin{equation}
-u=[v;t]\in\mathbb{R}^{512},\qquad
-h=\operatorname{ReLU}(W_1u+b_1)\in\mathbb{R}^{256},\qquad
-z=W_2h+b_2\in\mathbb{R}^{31}.
-\label{eq:concat}
-\end{equation}
-The output $z$ contains one raw logit per scene class; softmax is applied only inside the loss (Section~\ref{sec:loss}). For a batch of $B$ pairs, the tensor shapes are $[B,256]$ for each embedding, $[B,512]$ after concatenation, $[B,256]$ in the hidden layer and $[B,31]$ at the output. The head has 139,295 trainable parameters and uses neither dropout nor normalization.
-
-Writing $W_1=[W_v\;W_t]$ gives $W_1u=W_vv+W_tt$. The hidden layer therefore adds one linear contribution from each modality, and the ReLU then allows interactions between them. These weights are the same for every sample: the model has no explicit mechanism to rely less on a caption that is vague or on an image that is ambiguous. This makes it a suitable baseline for the gated design in Section~\ref{sec:gated_fusion}.
-
-The model requires both modalities as input and does not handle a missing image or caption.
+\pending

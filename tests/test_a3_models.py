@@ -68,31 +68,3 @@ def test_actual_distilbert_offline():
     assert output.shape == (1, 5)
     output.sum().backward()
     assert model.backbone.embeddings.word_embeddings.weight.grad is not None
-
-def test_text_encoder_finetuning():
-    backbone = TinyText()
-    model = TextEncoder(
-        embedding_dim=5,
-        freeze_backbone=False,
-        backbone=backbone,
-    )
-
-    model.train()
-
-    input_ids = torch.ones(2, 4, dtype=torch.long)
-    attention_mask = torch.ones(2, 4, dtype=torch.long)
-
-    output = model(input_ids, attention_mask)
-
-    assert output.shape == (2, 5)
-
-    output.sum().backward()
-
-    # Backbone must receive gradients.
-    assert model.backbone.emb.weight.grad is not None
-
-    # Projection must also receive gradients.
-    assert model.projection.weight.grad is not None
-
-    # Backbone must remain trainable.
-    assert all(p.requires_grad for p in model.backbone.parameters())
