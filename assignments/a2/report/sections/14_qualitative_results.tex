@@ -1,6 +1,17 @@
 % Owner: Antoine
-% TODO: Show actual predictions and ground truth for correct, difficult-but-correct and failed cases.
+% Source: assignments/a2/notebooks/error_analysis.ipynb, section 7.
 \subsection{Qualitative Results}
 \label{sec:qualitative_results}
-\pending
-\figureplaceholder{figures/prediction_examples.png}{Representative prediction examples}{fig:predictions}
+Figure~\ref{fig:predictions} shows predictions of the frozen ResNet18, the model with the highest validation accuracy. The images are selected by the confidence of the model, with at most one image per class, and not by hand.
+
+\figureplaceholder{figures/prediction_examples.png}{Test predictions of the frozen ResNet18: most confident correct predictions, least confident correct predictions and most confident errors. Percentages are softmax confidences.}{fig:predictions}
+
+\paragraph{Confident and correct.} The viaduct, stadium, storage tanks and pond fill most of the image and have a distinctive shape.
+
+\paragraph{Correct but uncertain.} The school and the storage tanks appear in wide views that contain many other structures. The playground also resembles playfields, and the church is surrounded by dense buildings. The model is right with a confidence of only 20\% to 32\%.
+
+\paragraph{Confident but wrong.} These four errors do not all have the same nature. The first image is labeled playfields but shows a bridge over a river, so the prediction Bridge describes the visible scene better than the label. The second is a running track labeled Playground and predicted as playfields, two classes that overlap (Section~\ref{sec:error_analysis}). In the third, a large round building labeled Center is predicted as Square. In the fourth, a square with circular structures is predicted as StorageTanks, which suggests that the model relies on local round shapes.
+
+\figureplaceholder{figures/differences_resnet18_finetune_vs_resnet18_frozen.png}{Randomly selected test images, with a fixed seed, on which only one of the two ResNet18 models is correct}{fig:frozen_finetuned}
+
+Figure~\ref{fig:frozen_finetuned} compares the two ResNet18 models on images where only one is correct. The examples cover varied scenes and show no single visual pattern that separates the two models. They illustrate the disagreements and are not evidence of a general difference.

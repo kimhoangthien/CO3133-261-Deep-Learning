@@ -2,7 +2,7 @@
 
 ## Overview
 
-Multimodal Remote Sensing Scene Classification: aligned image + caption ? scene class; compare image-only, text-only, concat and gated fusion. Accuracy and macro-F1 are primary metrics; report per-class performance, errors, training/inference time and parameter counts. RSICD or a verified compatible distribution is planned; source/version/license and scene labels remain unverified, approval is pending, and the hosted split is not yet approved. Existing models and synthetic tests are foundation implementations requiring member review; no final runs are claimed. A3 tokenization/batch integration is missing.
+The team confirmed RSICD approval for A3. The four modes use the shared image-level manifest with 31 source-mapped classes. Text modes use the integrated tokenizer. Report accuracy, macro-F1, per-class performance, errors, training and inference times, and parameter counts.
 
 Read [TASKS.md](TASKS.md) for full task requirements, dependencies, files, expected outputs, and individual definitions of done, and [MODELS.md](MODELS.md) for existing architecture. The same verified manifest, class mapping and image-level split must serve both assignments. Do not infer labels from captions or split captions from one image across partitions.
 

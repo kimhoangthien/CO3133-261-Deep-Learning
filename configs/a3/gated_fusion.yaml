@@ -1,4 +1,4 @@
-# Dataset/tokenizer integration pending; no class count or split assumed.
+# Shared RSICD split and first-caption policy; compare both fusion modes identically.
 assignment: a3
 checkpoint:
   root: checkpoints
@@ -25,5 +25,10 @@ seed: 42
 task: multimodal_classification
 training:
   epochs: 10
+  # Heads and encoder projection layers start from scratch and use a higher LR.
   learning_rate: 0.001
+  # Preserve the text-only DistilBERT fine-tuning rate; avoid overwriting pretrained features.
+  text_backbone_learning_rate: 0.00002
+  # ResNet18 is also pretrained, so fine-tune its backbone more gently than the heads.
+  image_backbone_learning_rate: 0.0001
   weight_decay: 0.0
