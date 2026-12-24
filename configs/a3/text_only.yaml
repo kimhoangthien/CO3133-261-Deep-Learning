@@ -27,5 +27,7 @@ seed: 42
 task: multimodal_classification
 training:
   epochs: 10
-  learning_rate: 0.00002
+  # New projection and classifier layers learn faster than the pretrained backbone.
+  learning_rate: 0.001
+  text_backbone_learning_rate: 0.00002
   weight_decay: 0.0
