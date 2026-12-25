@@ -1,19 +1,18 @@
 \begin{table}[H]
 \centering\small
-\caption{Training configuration}
+\caption{Recorded training configuration}
 \label{tab:setup}
-\begin{tabular}{lc}
+\begin{tabularx}{\linewidth}{Xc}
 \toprule
 Setting & Value \\
 \midrule
-Seed & \missingvalue \\
-Batch size & \missingvalue \\
-Epochs & \missingvalue \\
-Learning rate & \missingvalue \\
-Optimizer & \missingvalue \\
-Scheduler & \missingvalue \\
-Checkpoint rule & \missingvalue \\
-Hardware / software & \missingvalue \\
+Seed & 42 \\
+Batch size & 32 \\
+Epochs & 10 \\
+Optimizer & Adam, weight decay 0 \\
+Learning rate & 0.001 (new layers) \\
+Checkpoint & Highest validation accuracy \\
+Device & CUDA \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

@@ -1,6 +1,3 @@
-% Owner: Kim
-% TODO: Describe exact split counts, seed, split unit, stratification, leakage checks, cleaning, transforms/augmentation, tensor shapes and one example batch.
 \subsection{Data Splitting and Preprocessing}
 \label{sec:data_pipeline}
-\pending
-\input{tables/dataset_split}
+Images are resized to $224\times224$, converted to tensors and normalized with ImageNet channel means and standard deviations. The fixed manifest controls the split. Captions are tokenized using DistilBERT, padded or truncated to 64 tokens, with attention masks.

@@ -1,5 +1,3 @@
-% Owner: Khoa
-% TODO: Describe pretrained initialization, classifier, trainable parameters and library components.
 \subsection{Pretrained ResNet18}
 \label{sec:resnet}
-\pending
+ResNet18 uses ImageNet initialization and a 512-dimensional feature vector. A new linear layer predicts 31 classes. The frozen variant disables backbone gradients and holds batch-normalization statistics fixed; only 15,903 head parameters are trained.

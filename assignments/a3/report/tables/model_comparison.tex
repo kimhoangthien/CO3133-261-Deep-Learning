@@ -1,15 +1,15 @@
 \begin{table}[H]
 \centering\small
-\caption{Main model comparison (inference unit to be specified)}
+\caption{Saved-run test results. Times are recorded run timings, not a controlled cross-device benchmark.}
 \label{tab:comparison}
-\begin{tabular}{lccccc}
+\begin{tabularx}{\linewidth}{Xccccc}
 \toprule
-Model & Acc. & Macro-F1 & Params & Train (s) & Infer. \\
+Model & Acc. (\%) & F1 (\%) & Params (M) & Train (s) & Infer. (ms) \\
 \midrule
-Image-only & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-Text-only & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-Concatenation fusion & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-Gated fusion & \missingvalue & \missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+Image-only & 86.00 & 85.83 & 11.316 & 1229.0 & 1.325 \\
+Text-only & 84.08 & 83.48 & 66.568 & 303.1 & 0.774 \\
+Concat & 93.69 & 93.29 & 78.007 & 864.9 & 2.279 \\
+Gated & 92.41 & 92.26 & 78.138 & 850.6 & 1.501 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

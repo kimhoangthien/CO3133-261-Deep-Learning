@@ -1,13 +1,14 @@
 \begin{table}[H]
 \centering\small
-\caption{Controlled experiment / ablation results}
+\caption{Observed test performance}
 \label{tab:ablation}
-\begin{tabular}{lccc}
+\begin{tabularx}{\linewidth}{Xcc}
 \toprule
-Configuration & Acc. & Macro-F1 & Train (s) \\
+Configuration & Accuracy (\%) & Macro-F1 (\%) \\
 \midrule
-ResNet18 Frozen & \missingvalue & \missingvalue & \missingvalue \\
-ResNet18 Full Fine-tuning & \missingvalue & \missingvalue & \missingvalue \\
+CNN & 54.62 & 54.38 \\
+Frozen & 83.17 & 83.23 \\
+Fine-tuned & 81.15 & 81.16 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

@@ -1,8 +1,3 @@
-% Owner: Kim
-% TODO: Insert actual EDA figures, counts and observations.
 \subsection{Exploratory Data Analysis}
 \label{sec:eda}
-\pending
-% Required EDA: Class distribution, image dimensions, imbalance, representative scenes and split integrity.
-\figureplaceholder{figures/eda.png}{Exploratory data analysis}{fig:eda}
-\figureplaceholder{figures/samples.png}{Representative dataset samples}{fig:samples}
+The manifest defines the image-level split. The class distribution is imbalanced; macro-F1 complements accuracy by weighting classes equally. Each image has five source captions. The first caption is used for the multimodal task. Exact class mentions occur in 63.23\% of first captions, a potential semantic shortcut.\input{tables/dataset_split}

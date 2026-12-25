@@ -2,6 +2,7 @@
 \centering\small
 \caption{Main cause assigned by hand to 60 randomly sampled test images missed by at least one ResNet18 model. The two model columns count the images that each model misses, so an image missed by both counts twice.}
 \label{tab:errors}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccp{0.33\linewidth}}
 \toprule
 Cause & Count & Rate & Frozen & Fine-tuned & Example \\
@@ -14,5 +15,5 @@ Unclear & 24 & 40.0\% & 14 & 14 & No visible cause identified \\
 \midrule
 All & 60 & 100\% & 38 & 39 & \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

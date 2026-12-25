@@ -1,26 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 3 | CO3133</title><link rel="stylesheet" href="../../assets/css/style.css?v=15"></head>
-
-
+<head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Assignment 3 | CO3133</title><link href="../../assets/css/style.css?v=15" rel="stylesheet"/></head>
 <body><a class="skip" href="#main">Skip to content</a>
-
 <header>
 <div class="wrap">
 <p class="eyebrow">HCMUT · VNU-HCM / Semester 261</p>
-
-<nav aria-label="Main navigation"><a href="../../index.html">Overview</a><a href="../a1/index.html">A1</a><a href="../a2/index.html">A2</a><a href="../a3/index.html" aria-current="page">A3</a></nav>
+<nav aria-label="Main navigation"><a href="../../index.html">Overview</a><a href="../a1/index.html">A1</a><a href="../a2/index.html">A2</a><a aria-current="page" href="../a3/index.html">A3</a></nav>
 </div>
 </header>
+<main class="wrap" id="main">
+<h1>Assignment 3: Multimodal Deep Learning and Fusion</h1>
+<p class="project-title">Bridging Vision and Language through Multimodal Fusion for Remote Sensing Scene Classification</p>
 
-<main id="main" class="wrap">
-<h1>Assignment 3: Multimodal Deep Learning</h1>
-
-<p class="status">Four configurations evaluated · Group analysis in progress</p>
-
+<!-- <p class="status">Experiments evaluated · Report updated · Team review pending</p> -->
 <p>Instructor: Lê Thành Sách · <a href="../../index.html#team">G-08</a></p>
-
-
 <section>
 <h2>Overview</h2>
 <p>Develop a multimodal deep-learning system using genuinely paired modalities, compare unimodal and fusion approaches, and analyze when modalities complement or conflict with one another.</p>
@@ -28,44 +22,36 @@
 <p><strong>Multimodal task / dataset:</strong> RSICD scene classification using paired remote-sensing images and captions.</p>
 <h3>Milestones</h3>
 <ul class="milestones">
-<li><strong>M1 Dataset Proposal</strong><br><time datetime="2026-11-18">18 Nov 2026</time> · 15% of Assignment 3</li>
-<li><strong>M2 Draft</strong><br><time datetime="2026-11-25">25 Nov 2026</time> · 25% of Assignment 3</li>
-<li><strong>M3 Final</strong><br><time datetime="2026-12-02">2 Dec 2026</time> · 60% of Assignment 3</li>
+<li><strong>M1 Dataset Proposal</strong><br/><time datetime="2026-11-18">18 Nov 2026</time> · 15% of Assignment 3</li>
+<li><strong>M2 Draft</strong><br/><time datetime="2026-11-25">25 Nov 2026</time> · 25% of Assignment 3</li>
+<li><strong>M3 Final</strong><br/><time datetime="2026-12-02">2 Dec 2026</time> · 60% of Assignment 3</li>
 </ul>
 </section>
-
 <section>
 <h2>Problem Statement</h2>
-
 <p>Classify remote-sensing scenes from an image, its paired caption, or both, and compare unimodal and multimodal approaches on the same held-out images.</p>
 </section>
-
 <section>
 <h2>Dataset Description and EDA</h2>
-
 <p>The team confirmed RSICD approval for A3. The shared manifest contains 31 source-mapped classes and 10,921 images: 8,734 training, 1,094 validation and 1,093 test. The first source caption is used consistently for each image. Original-source usage terms and semantic alignment review remain open.</p>
 </section>
-
 <section>
 <h2>Methodology</h2>
-
 <p>The text-only baseline tokenizes the first caption with DistilBERT base uncased, projects the first-token representation to 256 dimensions and predicts the scene class. The shared multimodal trainer supports image-only, text-only, concatenation and gated fusion, using cross-entropy classification loss.</p>
 <h3>Text encoder and baseline</h3>
 <p>The matching pretrained tokenizer produces input IDs and attention masks with a maximum length of 64 tokens. DistilBERT receives both inputs; its first-token hidden representation passes through a trainable projection and a 31-class classification head. The saved text-only run fine-tunes the backbone and the new layers together, with separate learning rates.</p>
-<p>For a batch of <em>B</em> captions, dynamic padding produces token IDs and attention masks of shape <em>B</em> &times; <em>L</em>, where <em>L</em> is at most 64. The attention mask identifies the non-padding tokens. The encoder selects the hidden state of the first token, projects it to 256 dimensions, and the linear classifier maps that vector to 31 raw logits per sample. Cross-entropy consumes the logits directly.</p>
+<p>For a batch of <em>B</em> captions, dynamic padding produces token IDs and attention masks of shape <em>B</em> × <em>L</em>, where <em>L</em> is at most 64. The attention mask identifies the non-padding tokens. The encoder selects the hidden state of the first token, projects it to 256 dimensions, and the linear classifier maps that vector to 31 raw logits per sample. Cross-entropy consumes the logits directly.</p>
 <p>The text encoder supports either frozen or fine-tuned DistilBERT weights; in the reported text-only run the backbone, projection and classifier are all trainable. A frozen backbone is kept in evaluation mode, while its projection may still be trained. The tokenizer and model use the same <code>distilbert/distilbert-base-uncased</code> identifier in the saved text-only run.</p>
 <h3>Shared multimodal training</h3>
 <p>Image-only batches supply images, text-only batches supply token IDs and attention masks, and fusion batches supply both modalities. The trainer uses one cross-entropy loss on the scene-class logits, without separate modality-specific losses. It records loss, accuracy and validation macro-F1, and saves the first checkpoint attaining the highest validation accuracy.</p>
 <p>Each training batch resets gradients, performs a forward pass, calculates loss, backpropagates and updates the trainable parameters. The trainer checks that the loss, gradients and updated parameters are finite. Validation runs without gradient updates after each epoch. Loss and accuracy are aggregated by sample count; validation also records macro-F1, which weights each class equally.</p>
 <p>The optimizer can assign separate learning rates to the pretrained image and text backbones and to the remaining trainable layers. When these groups are configured, frozen parameters are excluded. The saved checkpoint contains model and optimizer state, epoch, selected validation score, configuration and dataset metadata; the training history preserves every epoch and the elapsed training-loop time.</p>
 </section>
-
 <section>
 <h2>Experimental Setup</h2>
-
 <p>All four runs use the same manifest, seed 42, batch size 32 and a 10-epoch budget. Validation accuracy selects the first best checkpoint; validation macro-F1 is logged each epoch. For text-only, the DistilBERT backbone uses learning rate 2e-5 and the new layers use 1e-3. Fusion also uses 1e-4 for the pretrained image backbone. The recorded runs report CUDA execution.</p>
 <p>All runs use Adam with zero weight decay. The image-only run uses 1e-4 for the pretrained image backbone and 1e-3 for new layers. The fusion runs use the same three learning-rate groups. Accuracy and macro-F1 are reported on the held-out test split after selecting checkpoints on validation; they are not used to choose checkpoints.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Learning-rate settings for the saved runs"><table>
+<div aria-label="Learning-rate settings for the saved runs" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Learning rates used in the saved experiments</caption>
 <thead><tr><th scope="col">Mode</th><th scope="col">Text backbone</th><th scope="col">Image backbone</th><th scope="col">New projection and head layers</th></tr></thead>
 <tbody>
@@ -75,7 +61,6 @@
 </tbody></table></div>
 <p>The smaller backbone rates are intended to make pretrained-weight updates gentler than updates to newly initialized layers; they are chosen settings, not proven optimal values. The default <code>configs/a3/text_only.yaml</code> now uses the same two learning rates as the reported text-only rerun. Its saved run configuration records the settings used for that experiment.</p>
 </section>
-
 <section>
 <h2>Training Behavior and Convergence</h2>
 <p>For the text-only rerun, epoch 2 produced the best validation accuracy of 83.82% and validation macro-F1 of 83.34%. Its lowest validation loss occurred at epoch 1. By epoch 10, training accuracy reached 98.43% while validation accuracy was 82.08%, a 16.35 percentage-point gap.</p>
@@ -83,7 +68,7 @@
 <h3>Text-only: learning, validation and checkpoint selection</h3>
 <p>The largest early change occurs between epochs 1 and 2: training accuracy increases from 83.58% to 93.13%, while validation accuracy rises from 82.82% to 83.82%. After that, training loss continues to fall, but validation accuracy stays within 82.08%–83.82% across epochs 2–10. The narrower validation range and rising validation loss show that continued improvement on training batches did not translate into a sustained validation improvement in this run.</p>
 <p>Validation accuracy returns to the same maximum of 83.82% at epoch 8. The trainer updates the checkpoint only when accuracy is strictly higher, so it keeps the earlier epoch 2 checkpoint. Macro-F1 at epoch 2 is 83.34%, compared with 83.14% at epoch 8; macro-F1 is recorded for interpretation, not used as a tie-breaker. Training still ran all 10 epochs: checkpoint selection did not implement early stopping.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Selected text-only training epochs"><table>
+<div aria-label="Selected text-only training epochs" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Text-only training history: selected epochs from the two-learning-rate run</caption>
 <thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
 <tbody>
@@ -96,7 +81,7 @@
 <p>At epoch 10, validation accuracy is 1.74 percentage points below the selected epoch and validation macro-F1 is 1.94 points lower. The increasing train–validation gap and validation loss are consistent with overfitting. Cross-entropy also responds to prediction confidence, so a higher validation loss can occur even when accuracy changes little; the aggregate history alone does not prove why confidence or errors changed.</p>
 <h3>Image-only: rapid improvement and later fluctuation</h3>
 <p>Training accuracy increases from 79.35% at epoch 1 to 93.54% at epoch 2, while validation accuracy rises from 83.27% to its maximum of 85.83%. Epoch 2 also has the lowest validation loss, 0.550, and the highest validation macro-F1, 86.48%; the accuracy-based selection rule therefore keeps this checkpoint.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Selected image-only training epochs"><table>
+<div aria-label="Selected image-only training epochs" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Image-only training history: selected epochs</caption>
 <thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
 <tbody>
@@ -110,7 +95,7 @@
 <p>Validation accuracy recovers to 85.28% at epoch 8 but drops to 80.62% at epoch 9, where validation loss rises to 1.437. At epoch 10, validation accuracy is 2.83 percentage points below the selected epoch and the train–validation accuracy gap is 14.91 points. Rising validation loss and the final gap are consistent with overfitting, while the aggregate history alone does not identify the reason for the epoch 9 change.</p>
 <h3>Concatenation: later selected checkpoint</h3>
 <p>Concatenation starts at 89.40% validation accuracy and reaches its maximum of 91.77% at epoch 8, with 91.81% validation macro-F1. Its minimum validation loss is 0.336 at epoch 1, not at the accuracy-selected epoch. The two metrics therefore describe different aspects of the run; the implemented selection rule retains epoch 8.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Selected concatenation training epochs"><table>
+<div aria-label="Selected concatenation training epochs" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Concatenation training history: selected epochs</caption>
 <thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
 <tbody>
@@ -124,7 +109,7 @@
 <p>After reaching 91.04% at epoch 3, validation accuracy falls to 88.76% at epoch 4, then later reaches its maximum at epoch 8. By epoch 10, training accuracy is 98.67% and validation accuracy is 90.59%, an 8.09-point gap; validation loss has risen from 0.336 to 0.665. This divergence is consistent with overfitting, but the epoch-to-epoch changes and their cause cannot be established from a single history.</p>
 <h3>Gated fusion: validation dip and recovery</h3>
 <p>Gated fusion reaches 90.68% validation accuracy at epoch 3, falls to 84.73% at epoch 4 and subsequently recovers to a maximum of 92.05% at epoch 7. The epoch 7 checkpoint also records 92.10% validation macro-F1. Minimum validation loss occurs at epoch 1, when it is 0.372; the model is selected by accuracy, not by this loss minimum.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Selected gated fusion training epochs"><table>
+<div aria-label="Selected gated fusion training epochs" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Gated fusion training history: selected epochs</caption>
 <thead><tr><th scope="col">Epoch</th><th scope="col">Train loss</th><th scope="col">Validation loss</th><th scope="col">Train accuracy</th><th scope="col">Validation accuracy</th><th scope="col">Validation macro-F1</th></tr></thead>
 <tbody>
@@ -138,7 +123,7 @@
 <p>At epoch 10, validation accuracy is 3.02 percentage points below its epoch 7 maximum, and training accuracy exceeds validation accuracy by 8.52 points. Validation loss ends at 0.872, above its minimum. These observations are consistent with overfitting and validation variability; they do not establish what caused the epoch 4 dip or whether this behavior would persist across seeds.</p>
 <h3>Cross-run training summary</h3>
 <p>All four runs end with higher validation loss than their minimum and with training accuracy above validation accuracy. Training and validation metrics are collected in different modes and at different points in each epoch, so these gaps are descriptive rather than controlled same-mode estimates.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Validation checkpoint and training gap"><table>
+<div aria-label="Validation checkpoint and training gap" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Validation selection and end-of-run training behavior</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Selected epoch</th><th scope="col">Selected validation accuracy</th><th scope="col">Validation macro-F1 at selected epoch</th><th scope="col">Epoch 10 train minus validation accuracy</th></tr></thead>
 <tbody>
@@ -148,7 +133,7 @@
 <tr><th scope="row">Gated fusion</th><td>7</td><td>92.05%</td><td>92.10%</td><td>8.52 pp</td></tr>
 </tbody></table></div>
 <p>Here, <em>pp</em> means percentage points. The macro-F1 in this table is the value at the accuracy-selected epoch; the selection rule is not based on macro-F1.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Validation loss minima and final epoch"><table>
+<div aria-label="Validation loss minima and final epoch" class="table-wrap" role="region" tabindex="0"><table>
 <caption>Validation loss and the effect of checkpoint selection</caption>
 <thead><tr><th scope="col">Model</th><th scope="col">Minimum validation loss (epoch)</th><th scope="col">Epoch 10 validation loss</th><th scope="col">Selected minus epoch 10 validation accuracy</th></tr></thead>
 <tbody>
@@ -158,13 +143,11 @@
 <tr><th scope="row">Gated fusion</th><td>0.372 (1)</td><td>0.872</td><td>3.02 pp</td></tr>
 </tbody></table></div>
 <p>The minimum-loss epoch differs from the selected epoch in three of the four runs. These validation comparisons describe how the existing selection rule behaved; they do not estimate the test performance of unselected checkpoints. Since the best epoch is chosen from ten evaluations of the same validation set, its validation score can be optimistic. Independent test evaluation and repeated seeds remain necessary for a stronger assessment.</p>
-<figure class="academic-figure"><img src="../../assets/a3/training-curves.png" alt="Training and validation loss and accuracy for image-only, text-only, concatenation and gated fusion across ten epochs"><figcaption>Learning curves from the four saved histories. Dashed lines mark the validation-accuracy-selected checkpoints.</figcaption></figure>
-<figure class="academic-figure"><img src="../../assets/a3/validation-macro-f1.png" alt="Validation macro-F1 across epochs for image-only, text-only, concatenation and gated fusion"><figcaption>Validation macro-F1 across the four runs; outlined markers indicate the checkpoints chosen by validation accuracy.</figcaption></figure>
+<figure class="academic-figure"><img alt="Training and validation loss and accuracy for image-only, text-only, concatenation and gated fusion across ten epochs" src="../../assets/a3/training-curves.png"/><figcaption>Learning curves from the four saved histories. Dashed lines mark the validation-accuracy-selected checkpoints.</figcaption></figure>
+<figure class="academic-figure"><img alt="Validation macro-F1 across epochs for image-only, text-only, concatenation and gated fusion" src="../../assets/a3/validation-macro-f1.png"/><figcaption>Validation macro-F1 across the four runs; outlined markers indicate the checkpoints chosen by validation accuracy.</figcaption></figure>
 </section>
-
 <section>
 <h2>Results</h2>
-
 <p>All four saved evaluations use the same 1,093 test images. The text-only row is the two-learning-rate rerun.</p>
 <div class="table-wrap"><table>
 <caption>Unimodal and multimodal results</caption>
@@ -177,44 +160,27 @@
 </tbody></table></div>
 <p>All parameters were trainable in these runs. The recorded training timer includes training, validation and checkpoint writes, but excludes dataset and model initialization.</p>
 </section>
-
 <section>
 <h2>Comparison and Discussion</h2>
-
-<p>On this test split, the text-only baseline achieved 84.08% accuracy and 83.48% macro-F1. Concatenation achieved the highest test macro-F1 among these four saved runs, 9.82 percentage points above text-only; gated fusion scored 8.78 points above it. These descriptive differences do not establish statistical significance or the cause of the gain. Antoine's paired ablation and modality analysis are needed before drawing those conclusions.</p>
+<p>On this test split, the text-only baseline achieved 84.08% accuracy and 83.48% macro-F1. Concatenation achieved the highest test macro-F1 among these four saved runs, 9.82 percentage points above text-only; gated fusion scored 8.78 points above it. These descriptive differences do not establish statistical significance or the cause of the gain.</p>
 <p>The concat and gated models use the same image and text backbone families and learning-rate groups, but their heads differ in structure and size. Consequently, their observed score difference cannot be attributed to the gate alone. Both fusion models were evaluated on the same labelled image IDs as the unimodal baselines.</p>
-</section>
-
+<p>Paired stratified bootstrap (10,000 draws): Concat minus image-only macro-F1 +7.46 pp [5.32, 9.71]; Gated minus image-only +6.43 pp [4.11, 8.78]; Gated minus Concat −1.03 pp [−2.63, 0.56]. The fusion gains are supported, but the head comparison is inconclusive. Text-only versus image-only is also inconclusive.</p></section>
 <section>
 <h2>Compute-Cost Analysis</h2>
 <p>Text-only has 66,567,711 trainable parameters and its recorded 10-epoch run took 5.05 minutes. Concatenation has 78,006,879 and gated fusion has 78,138,463 parameters; both runs had all parameters trainable. Gated adds 131,584 parameters, or about 0.17%, relative to concatenation. Their recorded times were 14.42 and 14.18 minutes, respectively.</p>
 <p>Relative to the 5.05-minute text-only run, the observed concat and gated training-loop times were approximately 2.85 and 2.81 times as long. These ratios combine both encoders, fusion heads, data loading, validation and checkpoint activity; they do not isolate the cost of the fusion operation itself. Likewise, the total parameter difference between a multimodal model and text-only includes its image encoder as well as its fusion head.</p>
 <p>Training timers include validation, checkpoint writes and delays while loading training batches, but exclude initial dataset construction and pretrained model loading. Each value is from one CUDA run. The image-only first epoch was unusually slow, affecting its 20.48-minute total; different session conditions and I/O make these times descriptive rather than a controlled architecture-speed benchmark. Inference timing needs a common repeated measurement protocol with Antoine.</p>
-<figure class="academic-figure"><img src="../../assets/a3/compute-cost.png" alt="Parameter counts and recorded training times for image-only, text-only and two fusion models"><figcaption>Total and trainable parameter counts and recorded time for the complete 10-epoch training loop, including validation and checkpoint writes.</figcaption></figure>
+<figure class="academic-figure"><img alt="Parameter counts and recorded training times for image-only, text-only and two fusion models" src="../../assets/a3/compute-cost.png"/><figcaption>Total and trainable parameter counts and recorded time for the complete 10-epoch training loop, including validation and checkpoint writes.</figcaption></figure>
 <p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/9f8f17b/assignments/a3/notebooks/training_analysis.ipynb">View the training and compute analysis notebook</a>.</p>
 </section>
-
-<section>
-<h2>Error Analysis</h2>
-
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
-</section>
-
-<section>
-<h2>Limitations and Conclusion</h2>
-
-<p>These are single-seed results. Some captions contain scene-class terms and exact caption text repeats across splits; these factors, alongside semantic alignment and source licensing, need consideration when interpreting text and fusion performance. Formal ablation, error analysis and controlled inference timing remain group work in progress.</p>
-</section>
-
+<section><h2>Error Analysis</h2><p>Test errors are summarized in the verified result artifacts below. The confusion matrices preserve all 31 source classes.</p></section>
+<section><h2>Limitations and Conclusion</h2><p>Results are based on a single seed. Source image equivalence, dataset usage terms and fully controlled timing remain unverified. Both fusion models outperform the unimodal baselines; concatenation has the highest observed test score.</p></section>
 <section>
 <h2>Source Code</h2>
-
 <p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning">Group Repository</a></p>
 </section>
-
 <section>
 <h2>Checkpoint Reconstruction</h2>
-
 <p>The shared trainer saves the best validation-accuracy checkpoint under <code>checkpoints/a3/&lt;experiment&gt;/best.pt</code> and writes a per-epoch <code>training.json</code>. Test evaluation produces <code>evaluation.json</code>, <code>predictions.csv</code> and <code>per_class_metrics.csv</code>. The recorded text-only configuration and its two learning rates should be preserved with the checkpoint when sharing or reproducing the run.</p>
 <h3>Recorded environment and experiment identity</h3>
 <p>The saved text-only training and evaluation records report <code>cuda</code>; they do not record the GPU model, Python version, PyTorch version or Transformers version. Those details cannot be recovered reliably from the saved run artifacts and remain to be confirmed before reporting the exact environment. The experiment uses seed 42, 10 epochs, batch size 32 and the first caption for each image.</p>
@@ -225,28 +191,15 @@
 <p>The evaluator checks model configuration, seed and dataset metadata against the checkpoint. This command writes evaluation and prediction files in the configured results directory; save existing files first if they must be retained. It evaluates the existing checkpoint and does not retrain it.</p>
 <p>Datasets, run artifacts and checkpoints are ignored by Git. A collaborator needs access to the approved manifest and, for an existing run, the separately shared result and checkpoint files. Running <code>python -m scripts.plot_khoa_a2_a3</code> requires the locally stored A2 and A3 results. Exact timing and model scores may vary on a new run or different hardware.</p>
 </section>
-
-<section>
-<h2>Report / Slides</h2>
-
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
-</section>
-
-<section>
-<h2>YouTube Presentation</h2>
-
-<p>Pending: results and analysis will be added after data verification and experiments.</p>
-</section>
-
+<section><h2>Report / Slides</h2><p>Updated report source and PDF are available in the project package. Slides are not included in this revision.</p><p><a href="report.pdf">Read report PDF</a></p></section>
+<section><h2>YouTube Presentation</h2><p>Presentation recording has not been supplied.</p></section>
 <section>
 <h2>AI Usage Disclosure</h2>
-
 <p>Codex assisted with source-base initialization and documentation, including this assignment page. Team review of the analysis remains pending.</p>
 <p><a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/blob/main/AI_USAGE.md">View details →</a></p>
 </section>
-<section><h2>Report skeleton</h2><p>Report Skeleton Prepared &mdash; Writing in Progress. <a href="https://github.com/kimhoangthien/CO3133-261-Deep-Learning/tree/feature/final-audit-website-reports/assignments/a3/report">View report sources</a>.</p></section>
-</main>
 
+<section><h2>Verified result artifacts</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>Accuracy (%)</th><th>Macro-F1 (%)</th><th>Params (M)</th><th>Train (s)</th><th>Infer. (ms)</th></tr></thead><tbody><tr><td>Image-only</td><td>86.00</td><td>85.83</td><td>11.316</td><td>1229.0</td><td>1.325</td></tr><tr><td>Text-only</td><td>84.08</td><td>83.48</td><td>66.568</td><td>303.1</td><td>0.774</td></tr><tr><td>Concat</td><td>93.69</td><td>93.29</td><td>78.007</td><td>864.9</td><td>2.279</td></tr><tr><td>Gated</td><td>92.41</td><td>92.26</td><td>78.138</td><td>850.6</td><td>1.501</td></tr></tbody></table></div><p>Recorded run timings; not a controlled hardware benchmark.</p><figure class="academic-figure"><img alt="Training curves" src="../../assets/a3/learning_curves.png"/><figcaption>Recorded training histories.</figcaption></figure><figure class="academic-figure"><img alt="Confusion matrices" src="../../assets/a3/confusion_matrices.png"/><figcaption>Row-normalized test confusion matrices.</figcaption></figure></section></main>
 <footer>
 <div class="wrap">CO3133 · Deep Learning and Its Applications · Semester 261</div>
 </footer>

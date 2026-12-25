@@ -1,5 +1,3 @@
-% Owner: Team / coordinate with relevant owners
-% TODO: Report hardware/software, total/trainable parameters, training time, inference timing units/protocol and accuracy-cost trade-offs.
 \subsection{Compute-Cost Analysis}
 \label{sec:compute_analysis}
-\pending
+Table~\ref{tab:comparison} reports parameter counts, recorded training-batch time for A2 and recorded training time for A3, and evaluation forward-pass latency per sample. Hardware and timing protocols are not fully matched, so latency rankings are descriptive rather than controlled. Freezing reduces trainable parameters but does not remove the backbone at inference.

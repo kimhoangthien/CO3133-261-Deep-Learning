@@ -1,6 +1,3 @@
-% Owner: Khoa
-% TODO: Document loss, optimizer, learning rate, batch size, epochs, scheduler, regularization, early stopping, checkpoint criterion, seed, hardware/software, mixed precision and hyperparameter selection. Define accuracy and macro-F1, timing protocol and parameter counts.
 \subsection{Training Setup and Evaluation Protocol}
 \label{sec:training_setup}
-\pending
-\input{tables/training_setup}
+All runs use seed 42, batch size 32 and ten epochs. The image backbone uses $10^{-4}$ and the text backbone $2\times10^{-5}$ when present; new layers use $10^{-3}$.\input{tables/training_setup}

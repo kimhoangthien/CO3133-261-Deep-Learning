@@ -1,6 +1,3 @@
-% Owner: Team / coordinate with relevant owners
-% TODO: Insert an end-to-end diagram matching actual implementation: raw data, preprocessing, loader, model, loss, optimization, prediction and evaluation.
 \subsection{Pipeline Overview}
 \label{sec:pipeline}
-\pending
-\figureplaceholder{figures/pipeline.pdf}{End-to-end learning pipeline}{fig:pipeline}
+The pipeline loads a batch from the fixed split, computes logits, minimizes cross-entropy with Adam, and evaluates validation accuracy and macro-F1 after each epoch. The first checkpoint with the highest validation accuracy is retained for test evaluation.
