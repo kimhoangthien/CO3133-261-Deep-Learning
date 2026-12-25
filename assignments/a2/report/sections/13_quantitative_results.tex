@@ -4,7 +4,7 @@
 % Manifest sha256 77271203e0e0...; checkpoints: epoch 10 (CNN), 9 (frozen), 9 (fine-tuned).
 \subsection{Quantitative Results}
 \label{sec:quantitative_results}
-Table~\ref{tab:comparison} reports the three main runs. They use the same split, seed 42 and ten training epochs, and each is evaluated once on the test set at the checkpoint with the highest validation accuracy. We re-ran the three checkpoints on the test images and obtained the same 1,093 predictions as the exported files. Each configuration was trained with a single seed, so we report no standard deviation across runs.
+Table~\ref{tab:comparison} reports the three main runs. They use the same split, seed 42 and ten training epochs, and each is evaluated once on the test set at the checkpoint with the highest validation accuracy. This revision independently recomputed metrics from the exported predictions; checkpoints were not rerun. Each configuration was trained with a single seed, so we report no standard deviation across runs.
 
 \input{tables/model_comparison}
 
@@ -14,4 +14,4 @@ Table~\ref{tab:comparison} reports the three main runs. They use the same split,
 
 \paragraph{Frozen and fine-tuned models.} The frozen model scores 2.1 macro-F1 points above the fine-tuned model, but the interval [$-0.4$, 4.6] contains zero. The two models disagree in correctness on 184 images: 103 are classified correctly only by the frozen model and 81 only by the fine-tuned model ($p=0.12$). The results therefore do not support the hypothesis that full fine-tuning performs better, and they do not show that freezing performs better either.
 
-\paragraph{Cost.} On the same computer, full fine-tuning took 2.4 times longer than training the classifier alone, without a measurable gain. The inference times in Table~\ref{tab:comparison} were measured separately on one Intel Core i7-1260P CPU, with batches of 32 images and the median of 15 timed passes per model. They exclude image loading and preprocessing. The two ResNet18 models run the same network, so freezing saves training time but not inference time. The Simple CNN has 115 times fewer parameters but is only about 1.5 times faster.
+\paragraph{Cost.} On the same computer, full fine-tuning took 2.4 times longer than training the classifier alone, without a measurable gain. A separate benchmark documented in the original report was measured on one Intel Core i7-1260P CPU, with batches of 32 images and the median of 15 timed passes per model. They exclude image loading and preprocessing. The two ResNet18 models run the same network, so freezing saves training time but not inference time. The separate benchmark reported 15.2, 23.6 and 22.8 ms per image for CNN, frozen and fine-tuned models respectively; the table instead reports the exported evaluation timings.

@@ -1,5 +1,3 @@
-% Owner: Khoa
-% TODO: Explain frozen versus full fine-tuning including frozen BatchNorm behavior.
 \subsection{Fine-Tuning Strategy}
 \label{sec:fine_tuning}
-\pending
+Full fine-tuning updates all 11,192,415 parameters using the same learning rate and training budget. The comparison isolates the freezing policy within ResNet18, but does not optimize learning rates separately.

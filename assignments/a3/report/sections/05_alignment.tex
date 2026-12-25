@@ -1,5 +1,3 @@
-% Owner: Kim
-% TODO: Describe pairing, stable IDs, caption selection, semantic pair quality, missing modalities, tokenization, padding/truncation and fixed ontology overlap audit; distinguish shortcuts from target leakage.
 \subsection{Image--Text Alignment and Caption Policy}
 \label{sec:alignment}
-\pending
+Pairing uses stable image identifiers and the first source caption (index 0). The manifest is split by image, not by caption. Exact class mentions and repeated generic captions can provide shortcuts; neither alone proves train-test leakage. Semantic pair quality has not been independently audited.

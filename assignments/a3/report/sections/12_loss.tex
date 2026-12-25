@@ -1,5 +1,3 @@
-% Owner: Khoa
-% TODO: State per-modality losses and overall loss, or explicitly explain the single classification objective if no auxiliary losses are used. Describe missing-modality handling and pretraining/fine-tuning.
 \subsection{Multimodal Objective and Optimization}
 \label{sec:loss}
-\pending
+All models use a single 31-class cross-entropy objective on raw logits. There are no auxiliary modality losses. Fusion models require both modalities; missing-modality robustness is not established.

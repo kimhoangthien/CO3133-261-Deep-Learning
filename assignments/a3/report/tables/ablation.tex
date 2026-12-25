@@ -1,15 +1,15 @@
 \begin{table}[H]
 \centering\small
-\caption{Controlled experiment / ablation results}
+\caption{Observed test performance}
 \label{tab:ablation}
-\begin{tabular}{lccc}
+\begin{tabularx}{\linewidth}{Xcc}
 \toprule
-Configuration & Acc. & Macro-F1 & Train (s) \\
+Configuration & Accuracy (\%) & Macro-F1 (\%) \\
 \midrule
-Image-only & \missingvalue & \missingvalue & \missingvalue \\
-Text-only & \missingvalue & \missingvalue & \missingvalue \\
-Concatenation fusion & \missingvalue & \missingvalue & \missingvalue \\
-Gated fusion & \missingvalue & \missingvalue & \missingvalue \\
+Image-only & 86.00 & 85.83 \\
+Text-only & 84.08 & 83.48 \\
+Concat & 93.69 & 93.29 \\
+Gated & 92.41 & 92.26 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

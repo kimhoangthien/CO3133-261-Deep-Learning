@@ -41,5 +41,13 @@ For H2, the better single-modality model is chosen by validation macro-F1 at the
 \paragraph{Limitations of the design.} H1 compares each modality together with its encoder, since ResNet18 and DistilBERT differ in size and pretraining. H3 compares two complete heads, not the gate alone (Table~\ref{tab:fusion_heads}). Each model is trained with a single seed, so the intervals reflect the choice of test images but not the variation between training runs. Small effects may also remain undetected: if two models disagree in correctness on 10\% of the test images, the 95\% interval for their accuracy difference is about $\pm1.9$ percentage points. Finally, four comparisons are made without correction for multiple testing, so an interval that barely excludes zero should be interpreted with caution.
 
 \paragraph{Results and interpretation.}
-\pending
+Text-only minus Image-only: -2.35 percentage points, 95\% paired stratified bootstrap interval [-5.19, 0.47], exact McNemar $p=0.2085$ (116 versus 137 uniquely correct).
+
+Concat minus Image-only: 7.46 percentage points, 95\% paired stratified bootstrap interval [5.32, 9.71], exact McNemar $p=1.299e-11$ (121 versus 37 uniquely correct).
+
+Gated minus Image-only: 6.43 percentage points, 95\% paired stratified bootstrap interval [4.11, 8.78], exact McNemar $p=1.152e-07$ (122 versus 52 uniquely correct).
+
+Gated minus Concat: -1.03 percentage points, 95\% paired stratified bootstrap interval [-2.63, 0.56], exact McNemar $p=0.1354$ (31 versus 45 uniquely correct).
+
+H1 is inconclusive, H2 is supported for both fusion models, and H3 is inconclusive under the stated decision rule. These are conditional on the saved runs and do not measure seed variability.
 \input{tables/ablation}

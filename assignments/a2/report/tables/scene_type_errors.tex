@@ -2,6 +2,7 @@
 \centering\small
 \caption{Errors by broad scene type. ``Same type'' is the share of errors whose predicted class belongs to the same scene type as the true class.}
 \label{tab:scene_types}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrcccccc}
 \toprule
 & & \multicolumn{2}{c}{Simple CNN} & \multicolumn{2}{c}{ResNet18 Frozen} & \multicolumn{2}{c}{ResNet18 Fine-tuned} \\
@@ -17,5 +18,5 @@ Buildings and public places & 291 & 179 & 61.5\% & 75 & 68.0\% & 75 & 70.7\% \\
 \midrule
 All & 1,093 & 496 & 37.7\% & 184 & 48.4\% & 206 & 49.5\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

@@ -1,13 +1,13 @@
 \begin{table}[H]
 \centering\small
-\caption{Controlled experimental design}
+\caption{Comparison design}
 \label{tab:design}
-\begin{tabular}{lccc}
+\begin{tabularx}{\linewidth}{Xcc}
 \toprule
-Experiment & Changed factor & Fixed factors & Criterion \\
+Experiment & Changed factor & Fixed factors \\
 \midrule
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
-\missingvalue & \missingvalue & \missingvalue & \missingvalue \\
+Baseline comparison & Architecture & Split, seed, epochs \\
+Controlled comparison & Freezing & Backbone, split, seed \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}

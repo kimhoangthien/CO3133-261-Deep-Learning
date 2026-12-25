@@ -1,5 +1,3 @@
-% Owner: Kim
-% TODO: Describe architecture, input/output, loss, trainable parameters and implementation.
 \subsection{Simple CNN Baseline}
 \label{sec:simple_cnn}
-\pending
+The Simple CNN uses three $3\times3$ convolution blocks with 32, 64 and 128 channels, batch normalization and ReLU. The first two blocks use max pooling. Adaptive average pooling produces a 128-dimensional vector, followed by dropout 0.3 and a 31-class linear head. It has 97,695 trainable parameters.
